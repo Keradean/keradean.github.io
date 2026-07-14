@@ -1212,3 +1212,116 @@ body {
     }
   }
 }
+/*===== Workflow Section =====*/
+.workflow-section {
+  text-align: center;
+  padding: 4rem 1rem;
+
+  h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .workflow-container {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .workflow-card {
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    padding: 1.75rem 1.5rem;
+
+    h5 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent-light);
+    }
+
+    p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .workflow-section .workflow-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/*===== Skills: Game / Web Columns =====*/
+.skills-section .skills-columns {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.skills-section .skills-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  h3 {
+    text-align: center;
+    font-size: 1.25rem;
+    color: var(--accent-light);
+    margin-bottom: 0.25rem;
+  }
+}
+
+.skills-section .skill-block {
+  background-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  padding: 1.75rem 1.5rem;
+
+  h5 {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  img {
+    height: 28px;
+    width: auto;
+    margin-bottom: 1rem;
+  }
+
+  .skill-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    img {
+      margin-bottom: 1rem;
+    }
+  }
+
+  p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+}
+
+@media (min-width: 768px) {
+  .skills-section .skills-columns {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
