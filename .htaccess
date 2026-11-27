@@ -1,0 +1,41 @@
+# dennisdecol.de: Apache-Einstellungen
+# nginx gibt alle Anfragen an Apache weiter ("Intelligente Bearbeitung
+# statischer Dateien" ist in Plesk aus), deshalb greift diese Datei für alles.
+
+# ----- Fehlerseite im eigenen Design -----
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# ----- Interne Dateien nicht ausliefern -----
+# .gitignore, .htaccess, README.md, LICENSE.md und andere Markdown-Dateien
+<FilesMatch "(^\.|\.md$)">
+  Require all denied
+</FilesMatch>
+
+# ----- Sicherheits-Header -----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set X-Frame-Options "DENY"
+  # Gleiche Regeln wie das CSP-Meta-Tag, plus Schutz vor Einbetten in fremde Seiten
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+</IfModule>
+
+# ----- Cache -----
+# HTML immer frisch prüfen, CSS und JS eine Stunde (ohne Versionsnummer im
+# Dateinamen), Schriften und Bilder lange.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.(woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
