@@ -391,6 +391,16 @@ a:hover {
   font-weight: 350;
 }
 
+/* Optische Größe von Fraunces höchstens 84. Darüber wird der Querstrich
+   im e so fein, dass er je nach Bildschirm verschwindet und das e wie ein
+   c aussieht. Unter 840 px ist die Schrift kleiner als 84 px, dort regelt
+   "auto" das von selbst. */
+@media (min-width: 840px) {
+  .hero__title {
+    font-variation-settings: "opsz" 84;
+  }
+}
+
 .hero__lead {
   max-width: 34ch;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);

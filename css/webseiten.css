@@ -313,10 +313,15 @@
   color: color-mix(in srgb, var(--fg) 78%, var(--bg));
 }
 
-/* Die Überschrift ist kleiner als der Name auf der Startseite. Beim
-   vollen Display-Schnitt von Fraunces verschwindet dann der haarfeine
-   Querstrich im e, es wirkt wie ein c. opsz 84 bleibt elegant wie der
-   Name, das e bleibt lesbar. */
+/* Optische Größe höchstens 84, wie beim Namen auf der Startseite
+   (Begründung in css/index.css). Diese Überschrift erreicht 84 px erst
+   ab 1120 px Breite, darunter regelt "auto" das. */
 .offer__title {
-  font-variation-settings: "opsz" 84;
+  font-variation-settings: normal;
+}
+
+@media (min-width: 1120px) {
+  .offer__title {
+    font-variation-settings: "opsz" 84;
+  }
 }
