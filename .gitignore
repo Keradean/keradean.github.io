@@ -347,3 +347,7 @@ healthchecksdb
 
 # Backup folder for Package Reference Convert tool in Visual Studio 2017
 MigrationBackup/
+
+# Website: nicht veröffentlichen (Arbeitsanweisungen, private Notizen)
+CLAUDE.md
+.claude/

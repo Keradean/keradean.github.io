@@ -1,422 +1,377 @@
 <!DOCTYPE html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dennis De Col | Game & Multimedia Developer</title>
+  <head>
+    <!--===== Metatags =====-->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Dennis De Col" />
+    <meta name="keywords" content="Unity, programmer, Dennis De Col" />
+    <meta
+      name="description"
+      content="Portfolio Website von Dennis De Col - Game & Multimedia Developer in Ausbildung"
+    />
+    <meta name="robots" content="index, follow, noarchive, noimageindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111214" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
 
-  <!--===== SEO =====-->
-  <meta name="description" content="Portfolio von Dennis De Col, Game- und Multimedia-Entwickler. Unity, C#, Blender. Prototypen, Gameplay-Systeme und eigene Tools." />
-  <meta name="author" content="Dennis De Col" />
-  <meta name="robots" content="index, follow, noarchive, noimageindex" />
-  <link rel="canonical" href="https://dennisdecol.de/" />
+    <!--===== Resources =====-->
+    <link
+      rel="preload"
+      href="fonts/Fraunces/Fraunces-opsz.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/Inter/Inter_Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="icon" href="icons/svg/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/png/favicon-32.png" />
+    <link rel="apple-touch-icon" href="icons/png/apple-touch-icon.png" />
+    <script src="js/index.js" defer></script>
 
-  <!--===== Theme / Mobile =====-->
-  <meta name="theme-color" content="#1a1535" />
-  <meta name="color-scheme" content="dark" />
+    <title>Dennis De Col</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-  <!--===== Open Graph (Link-Vorschau) =====-->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dennis De Col | Game & Multimedia Developer" />
-  <meta property="og:description" content="Portfolio von Dennis De Col, Game- und Multimedia-Entwickler. Unity, C#, Blender." />
-  <meta property="og:url" content="https://dennisdecol.de/" />
-  <meta property="og:image" content="https://dennisdecol.de/media/images/og-preview.png" />
-  <meta property="og:locale" content="de_DE" />
-
-  <!--===== Twitter Card =====-->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dennis De Col | Game & Multimedia Developer" />
-  <meta name="twitter:image" content="https://dennisdecol.de/media/images/og-preview.png" />
-
-  <!--===== Content Security Policy =====-->
-  <meta
-          http-equiv="Content-Security-Policy"
-          content="default-src 'self'; img-src 'self' https: data:; media-src 'self' https:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https: data:;"
-  />
-
-  <!--===== Icons =====-->
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/png/logo.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/png/apple-touch-icon.png" />
-
-  <!--===== Resources =====-->
-  <link rel="stylesheet" href="css/index.css" />
-  <link rel="preload" href="fonts/Inter/Inter_Regular.ttf" as="font" type="font/ttf" crossorigin />
-  <script src="js/index.js" defer></script>
-</head>
-<body>
-<!--===== Navigation =====-->
-<header>
-  <nav class="navbar">
-    <a class="navbar-left" href="https://dennisdecol.de/">
-      <img class="svg" src="media/images/DDC Logo.png" alt="Logo von Dennis De Col" />
-    </a>
-    <button class="navbar-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navbar-menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="navbar-menu" id="navbar-menu">
-      <div class="navbar-middle">
-        <a href="#">Home</a>
-        <a href="#about">About Me</a>
-        <a href="#skills">Skills</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#projects">Projekte</a>
-        <a href="#contact">Kontakt</a>
-      </div>
-      <div class="navbar-right">
-        <a href="https://github.com/Keradean" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-            <path d="M9 18c-4.51 2-5-2-7-2"/>
-          </svg>
+    <!--===== Navigation =====-->
+    <header class="site-header">
+      <nav class="nav wrap" aria-label="Hauptnavigation">
+        <a class="nav__logo" href="#top" aria-label="Dennis De Col, zum Seitenanfang">
+          <svg class="logo-ddc" viewBox="0.0 0.0 832.7 1231.1" aria-hidden="true" focusable="false"><g transform="translate(-586.161660,1708.524045) scale(0.100000,-0.100000)"><path d="M9181 17082 c-20 -7 -12 -32 13 -42 75 -28 174 -181 219 -338 l22 -77 3 -1494 c2 -1111 5 -1498 14 -1508 6 -8 25 -20 42 -28 53 -24 160 -88 241 -142 42 -29 78 -53 80 -53 8 0 95 -61 100 -71 7 -11 45 -12 45 -1 0 4 1 723 3 1597 l2 1590 24 63 c31 82 97 156 170 190 l56 27 330 0 c409 -1 680 -27 945 -92 36 -8 79 -18 95 -20 17 -3 53 -13 80 -23 28 -10 68 -22 90 -28 42 -10 81 -23 155 -52 112 -44 164 -67 290 -128 124 -60 165 -84 330 -190 104 -67 275 -211 386 -324 228 -233 321 -368 512 -744 5 -11 14 -34 21 -51 6 -18 16 -48 22 -65 7 -18 20 -51 30 -74 11 -23 19 -48 19 -57 0 -9 9 -39 20 -67 11 -28 20 -62 20 -75 0 -14 9 -51 19 -82 11 -32 22 -86 26 -120 3 -34 13 -95 22 -135 14 -60 17 -137 17 -438 0 -252 -4 -385 -12 -430 -7 -36 -19 -104 -26 -151 -8 -47 -21 -107 -30 -133 -9 -25 -16 -57 -16 -69 0 -25 -43 -166 -65 -214 -8 -17 -15 -37 -15 -45 -1 -7 -9 -31 -20 -53 -11 -22 -19 -45 -20 -51 0 -18 -130 -265 -189 -361 -67 -109 -213 -292 -317 -397 -102 -103 -374 -326 -398 -326 -2 0 -34 -20 -70 -44 -67 -45 -316 -171 -393 -200 -24 -9 -62 -23 -85 -31 -24 -9 -57 -22 -75 -30 -17 -8 -37 -15 -45 -15 -7 0 -41 -9 -75 -20 -143 -46 -190 -59 -236 -64 -26 -3 -68 -12 -95 -20 -26 -7 -101 -21 -166 -30 -66 -8 -124 -20 -130 -26 -17 -17 8 -188 31 -212 20 -19 23 -19 143 -4 67 9 154 16 193 16 40 0 108 9 152 20 44 11 90 20 102 20 13 0 49 8 80 19 32 10 76 23 98 28 22 6 54 15 70 21 17 6 64 20 105 32 41 12 93 30 115 40 22 10 64 27 93 39 125 50 158 64 172 71 32 15 217 114 250 133 69 40 315 206 339 228 13 12 60 52 105 89 193 158 408 409 553 645 33 54 113 195 113 200 0 2 20 46 44 97 68 146 76 165 76 182 0 9 9 34 20 56 11 22 20 45 20 52 0 7 9 35 19 63 11 27 24 73 29 100 12 57 28 126 47 205 8 30 17 82 20 115 3 33 13 118 22 189 17 143 14 493 -5 626 -6 41 -16 107 -21 145 -14 103 -31 182 -52 251 -10 33 -19 74 -19 90 0 16 -9 46 -20 67 -11 20 -20 46 -20 57 0 12 -9 38 -20 60 -11 22 -20 46 -20 54 0 9 -10 37 -21 63 -82 184 -140 302 -179 363 -49 78 -53 83 -74 120 -61 110 -263 351 -421 505 -200 195 -449 366 -735 505 -58 28 -122 60 -142 71 -20 10 -42 19 -49 19 -6 0 -30 8 -53 19 -115 52 -138 61 -154 61 -9 0 -39 8 -67 19 -47 18 -120 40 -245 75 -31 9 -83 20 -115 25 -33 5 -89 16 -125 24 -97 24 -250 46 -389 58 -68 5 -127 11 -130 14 -4 2 -121 9 -261 15 -231 11 -1633 21 -1659 12z M5863 13748 c-6 -11 6 -28 20 -28 15 0 96 -76 122 -115 64 -93 105 -221 116 -355 10 -137 10 -4893 0 -5030 -8 -106 -28 -184 -62 -252 -11 -20 -19 -42 -19 -47 0 -26 -95 -132 -137 -152 -24 -12 -42 -26 -40 -33 5 -16 1882 -15 1954 1 28 7 114 17 190 23 229 18 233 21 233 188 0 127 -5 135 -67 112 -89 -32 -338 -53 -829 -71 -426 -15 -477 -10 -557 55 -73 60 -102 114 -121 225 -14 85 -16 341 -16 2478 0 2163 2 2391 16 2456 9 40 23 85 31 101 26 51 97 118 153 145 l55 26 335 -1 c192 -1 376 -7 430 -14 52 -6 138 -15 191 -20 53 -4 127 -15 165 -23 38 -9 92 -21 119 -26 82 -16 167 -37 225 -55 30 -10 84 -27 120 -38 36 -10 88 -29 115 -40 28 -11 73 -29 100 -41 48 -19 308 -146 350 -171 272 -158 536 -385 724 -621 120 -151 191 -262 275 -429 71 -141 82 -165 109 -241 8 -22 29 -78 46 -125 17 -47 31 -95 31 -108 0 -12 7 -39 15 -58 8 -20 21 -75 30 -122 8 -48 19 -107 24 -132 5 -25 13 -94 17 -155 4 -60 11 -118 16 -129 12 -22 53 -18 121 13 25 12 53 21 61 21 8 0 38 9 66 20 28 11 61 20 74 20 24 0 151 35 176 49 8 5 14 19 14 32 -5 83 -26 239 -38 283 -8 28 -20 74 -26 101 -32 141 -40 171 -49 190 -12 24 -49 128 -60 170 -4 17 -13 39 -19 50 -5 11 -23 47 -38 80 -57 125 -119 247 -131 257 -7 6 -13 15 -13 21 0 10 -39 73 -103 167 -110 161 -325 404 -452 508 -44 37 -95 80 -113 97 -37 33 -140 107 -223 160 -9 5 -36 23 -60 40 -71 47 -323 177 -429 220 -36 15 -78 32 -95 40 -79 35 -133 55 -163 60 -18 4 -45 13 -60 21 -15 8 -34 14 -42 14 -8 0 -44 9 -80 21 -127 41 -156 49 -225 59 -38 5 -83 14 -100 20 -30 10 -177 34 -315 50 -218 26 -305 32 -510 36 -389 8 -1642 9 -1647 2z M11265 10779 c-33 -5 -100 -13 -148 -18 -82 -9 -179 -28 -272 -52 -22 -6 -65 -16 -95 -24 -73 -17 -267 -83 -327 -110 -17 -8 -35 -15 -40 -15 -31 0 -473 -243 -548 -302 -273 -213 -377 -306 -519 -467 -93 -106 -232 -287 -281 -367 -46 -75 -152 -262 -172 -304 -69 -144 -103 -221 -103 -235 0 -9 -9 -33 -20 -55 -11 -22 -20 -46 -20 -55 0 -9 -7 -30 -16 -48 -9 -17 -23 -56 -30 -87 -7 -30 -22 -93 -34 -140 -12 -47 -26 -112 -31 -145 -6 -33 -20 -112 -31 -176 -18 -104 -19 -146 -15 -440 4 -253 8 -337 21 -384 8 -33 16 -77 16 -99 0 -52 42 -257 79 -386 83 -286 233 -585 421 -835 202 -268 510 -568 772 -748 38 -26 70 -47 71 -47 2 0 44 -25 93 -55 49 -30 96 -58 104 -61 8 -3 69 -32 135 -63 66 -32 136 -64 155 -71 19 -6 64 -23 100 -37 73 -27 134 -47 200 -64 25 -6 72 -19 105 -29 33 -10 89 -21 125 -25 35 -3 72 -11 81 -16 10 -5 104 -16 211 -24 106 -8 211 -17 233 -20 54 -7 435 30 515 50 190 47 229 59 272 76 26 10 54 19 63 19 9 0 33 9 53 19 20 11 57 28 81 38 24 10 71 33 105 50 33 18 75 39 93 48 18 8 69 40 115 72 46 31 102 70 126 86 63 43 238 204 312 287 36 40 70 78 76 84 16 17 138 198 152 226 7 14 22 43 34 65 34 65 82 191 91 243 l7 32 -26 -16 c-14 -10 -31 -29 -39 -44 -34 -66 -148 -204 -264 -320 -232 -231 -497 -415 -761 -528 -25 -11 -66 -29 -93 -41 -26 -11 -55 -21 -65 -21 -9 0 -29 -7 -45 -14 -28 -15 -116 -41 -197 -58 -25 -5 -72 -16 -105 -24 -33 -9 -159 -24 -279 -35 -227 -19 -217 -19 -511 11 -99 11 -202 33 -283 61 -30 11 -63 19 -74 19 -12 0 -39 8 -62 19 -23 10 -66 29 -96 41 -128 53 -259 122 -365 193 -170 113 -220 154 -363 292 -52 49 -103 95 -114 101 -31 17 -193 198 -275 308 -164 220 -282 464 -353 731 -31 118 -70 357 -61 373 5 8 3 33 -4 56 -17 56 -24 129 -34 341 -14 298 11 636 61 830 5 22 16 73 24 113 7 40 19 82 25 95 7 12 16 38 20 57 13 62 67 208 100 272 10 20 19 44 19 53 0 9 9 33 19 53 10 20 34 66 51 102 56 110 77 148 122 215 224 332 497 604 800 797 78 50 290 158 310 158 8 0 23 6 34 14 11 8 58 27 105 41 46 15 108 36 137 46 30 11 66 19 80 19 15 0 62 9 104 19 156 38 657 37 828 -3 36 -8 88 -20 115 -26 139 -32 163 -38 192 -54 18 -9 40 -16 49 -16 9 0 35 -9 58 -19 76 -35 171 -82 191 -94 269 -162 420 -332 502 -567 24 -66 27 -91 27 -212 1 -155 7 -165 62 -107 16 17 74 70 129 117 96 84 269 236 310 275 11 10 46 40 77 65 65 52 76 86 34 102 -21 8 -78 45 -226 149 -59 41 -300 203 -322 216 -140 83 -225 130 -303 167 -33 15 -77 37 -97 48 -20 11 -43 20 -50 20 -7 0 -30 9 -51 20 -20 11 -42 20 -48 20 -6 0 -25 7 -42 15 -18 8 -57 22 -87 31 -30 8 -86 25 -125 36 -38 11 -92 24 -120 30 -27 6 -86 19 -130 29 -45 10 -103 19 -130 19 -28 0 -90 7 -140 15 -99 16 -454 19 -560 4z"/></g></svg>
         </a>
-        <a href="https://linkedin.com/in/dennis-de-col" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect width="4" height="12" x="2" y="9"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-        <a href="https://keradean.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/>
-            <line x1="15" x2="15.01" y1="12" y2="12"/>
-            <line x1="18" x2="18.01" y1="10" y2="10"/>
-            <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.544-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </nav>
-</header>
-<!--===== Hero Section =====-->
-<section class="hero-section">
-  <video class="background-video" autoplay muted loop playsinline aria-hidden="true">
-    <source src="media/videos/landing.mp4" type="video/mp4"/>
-    Dein Browser unterstützt keine HTML5-Videos.
-  </video>
 
-  <div class="text-container">
-    <h1>Dennis De Col</h1>
-    <div class="flex-container">
-      <h2 id="change" aria-live="polite">Game</h2>
-      <h2>Developer</h2>
-    </div>
-  </div>
-</section>
-<main>
-  <!--===== About Me Section =====-->
-  <section id="about" class="about-me">
-    <h2>Über Mich</h2>
-    <hr>
-    <div id="about-me" class="cards-container">
-      <div class="card-left">
-        <img
-                src="media/images/pre-img01.webp"
-                alt="Porträt von Dennis De Col"
-                loading="lazy"
-        />
-      </div>
-      <div class="card-right">
-        <h6>Vom Gartencenter zur Spieleentwicklung!</h6>
-        <p>
-          Sieben Jahre lang hab ich Kunden beraten, organisiert und Probleme gelöst.
-          2024 hab ich den Absprung gewagt und meine Umschulung zum Game- und Multimedia-Entwickler gestartet.
-          Heute stecke ich täglich in Unity, C# und Blender. Was aus meinem alten Job geblieben ist?
-          Der Blick fürs Detail, ein Faible für saubere Strukturen und die Gewissheit, dass am Ende geliefert wird.
-        </p>
-      </div>
-    </div>
-  </section>
-  <!--===== Skill Section =====-->
-  <section id="skills" class="skills-section">
-    <h2>Skills</h2>
-    <hr>
-    <div class="skills-columns">
-      <!--===== Game =====-->
-      <div class="skills-group">
-        <h3>Game</h3>
-        <div class="skill-block">
-          <h5>Unity</h5>
-          <img
-                  src="https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white"
-                  alt="Unity"
-          />
-          <p>
-            Unity ist mein Spielplatz. Seit 2024 baue ich hier Prototypen und Gameplay-Mechaniken, von Movement über Gegner-KI bis zu Inventar-Systemen.
-            Ich arbeite mit Scriptable Objects, Events und Prefab-Workflows und achte zunehmend auf saubere Architektur.
-            Am meisten Spaß macht der Moment, wenn ein System zum ersten Mal so funktioniert wie gedacht.
+        <ul class="nav__links">
+          <li><a href="#ueber-mich">Über mich</a></li>
+          <li><a href="#projekte">Projekte</a></li>
+          <li><a href="#werdegang">Werdegang</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+    </header>
+
+    <main id="inhalt" tabindex="-1">
+      <!--===== Hero =====-->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero__inner">
+          <p class="label hero__label">
+            <span class="dot" aria-hidden="true"></span>Staatlich anerkannter Informatiker
           </p>
-        </div>
-        <div class="skill-block">
-          <h5>C#</h5>
-          <img
-                  src="https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white"
-                  alt="C#"
-          />
-          <p>
-            C# ist meine Sprache. Von OOP über Interfaces und Generics bis zu eigenen Editor Tools in Unity.
-            Ich schreibe lieber etwas länger an einer sauberen Lösung, als mich später durch Spaghetti Code zu wühlen.
-            Modular, lesbar, wartbar.
+          <h1 id="hero-title" class="hero__title">Dennis De&nbsp;Col</h1>
+          <p class="hero__lead">
+            Ich verbinde IT mit Kundenservice: Probleme verstehen, sauber lösen
+            und verständlich erklären.
           </p>
-        </div>
-        <div class="skill-block">
-          <h5>Blender</h5>
-          <img
-                  src="https://img.shields.io/badge/blender-%23F5792A.svg?style=for-the-badge&logo=blender&logoColor=white"
-                  alt="Blender"
-          />
-          <p>
-            In Blender bewege ich mich auf solidem Grundniveau.
-            Ich erstelle einfache 3D-Modelle, kümmere mich um UV-Mapping und baue kleine Animationen für meine Prototypen.
-            Texturing und Lighting sind die Bereiche, in denen ich gerade dazulerne. Genug, um meine Ideen umzusetzen, und mit klarem Plan,
-            wo ich noch besser werden will.
-          </p>
-        </div>
-        <div class="skill-block">
-          <h5>Aseprite</h5>
-          <img
-                  src="https://img.shields.io/badge/Aseprite-FFFFFF?style=for-the-badge&logo=Aseprite&logoColor=7D929E"
-                  alt="Aseprite"
-          />
-          <p>
-            Mit Aseprite mache ich gerade meine ersten Schritte in der Pixel-Art.
-            Ich probiere mich an Sprites, einfachen Animationen und UI-Elementen und lerne dabei Stück für Stück dazu.
-            Idle- und Walk-Animationen reizen mich besonders, und mit jedem Versuch wird das Shading ein bisschen besser.
-          </p>
-        </div>
-        <div class="skill-block">
-          <h5>MagicaVoxel</h5>
-          <img
-                  src="https://img.shields.io/badge/MagicaVoxel-7D929E?style=for-the-badge&logoColor=white"
-                  alt="MagicaVoxel"
-          />
-          <p>
-            MagicaVoxel ist mein Werkzeug für Voxel Art. Hier baue ich 3D Assets in einem klaren,
-            charmanten Würfel Stil, die ich später in meine Spiele einbinde. Schnell, intuitiv und
-            richtig gut geeignet für stimmige Game Assets ohne viel Schnickschnack.
-          </p>
-        </div>
-      </div>
-      <!--===== Web =====-->
-      <div class="skills-group">
-        <h3>Web</h3>
-        <div class="skill-block">
-          <h5>HTML &amp; CSS</h5>
-          <div class="skill-badges">
-            <img
-                    src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white"
-                    alt="HTML5"
-            />
-            <img
-                    src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white"
-                    alt="CSS3"
-            />
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#projekte">Projekte ansehen</a>
+            <a class="btn" href="#kontakt">Kontakt</a>
           </div>
-          <p>
-            Diese Seite hier ist mein Beweis: komplett von Hand gebaut, ohne Framework.
-            Über 1.200 Zeilen eigenes CSS, responsive vom Handy bis zum großen Monitor.
-            Saubere Semantik und Barrierefreiheit sind mir dabei wichtiger als schnelle Effekte.
+          <p class="label hero__meta">
+            Game- und Multimedia-Entwicklung, SRH Fachschulen Heidelberg
           </p>
+          <svg class="hero__mark" viewBox="566 271 872 1271" aria-hidden="true" focusable="false"><g class="mark__layer mark__layer--oben" data-depth="0.35"><path pathLength="1" transform="translate(0 2000) scale(0.1 -0.1)" d="M9181 17082 c-20 -7 -12 -32 13 -42 75 -28 174 -181 219 -338 l22 -77 3 -1494 c2 -1111 5 -1498 14 -1508 6 -8 25 -20 42 -28 53 -24 160 -88 241 -142 42 -29 78 -53 80 -53 8 0 95 -61 100 -71 7 -11 45 -12 45 -1 0 4 1 723 3 1597 l2 1590 24 63 c31 82 97 156 170 190 l56 27 330 0 c409 -1 680 -27 945 -92 36 -8 79 -18 95 -20 17 -3 53 -13 80 -23 28 -10 68 -22 90 -28 42 -10 81 -23 155 -52 112 -44 164 -67 290 -128 124 -60 165 -84 330 -190 104 -67 275 -211 386 -324 228 -233 321 -368 512 -744 5 -11 14 -34 21 -51 6 -18 16 -48 22 -65 7 -18 20 -51 30 -74 11 -23 19 -48 19 -57 0 -9 9 -39 20 -67 11 -28 20 -62 20 -75 0 -14 9 -51 19 -82 11 -32 22 -86 26 -120 3 -34 13 -95 22 -135 14 -60 17 -137 17 -438 0 -252 -4 -385 -12 -430 -7 -36 -19 -104 -26 -151 -8 -47 -21 -107 -30 -133 -9 -25 -16 -57 -16 -69 0 -25 -43 -166 -65 -214 -8 -17 -15 -37 -15 -45 -1 -7 -9 -31 -20 -53 -11 -22 -19 -45 -20 -51 0 -18 -130 -265 -189 -361 -67 -109 -213 -292 -317 -397 -102 -103 -374 -326 -398 -326 -2 0 -34 -20 -70 -44 -67 -45 -316 -171 -393 -200 -24 -9 -62 -23 -85 -31 -24 -9 -57 -22 -75 -30 -17 -8 -37 -15 -45 -15 -7 0 -41 -9 -75 -20 -143 -46 -190 -59 -236 -64 -26 -3 -68 -12 -95 -20 -26 -7 -101 -21 -166 -30 -66 -8 -124 -20 -130 -26 -17 -17 8 -188 31 -212 20 -19 23 -19 143 -4 67 9 154 16 193 16 40 0 108 9 152 20 44 11 90 20 102 20 13 0 49 8 80 19 32 10 76 23 98 28 22 6 54 15 70 21 17 6 64 20 105 32 41 12 93 30 115 40 22 10 64 27 93 39 125 50 158 64 172 71 32 15 217 114 250 133 69 40 315 206 339 228 13 12 60 52 105 89 193 158 408 409 553 645 33 54 113 195 113 200 0 2 20 46 44 97 68 146 76 165 76 182 0 9 9 34 20 56 11 22 20 45 20 52 0 7 9 35 19 63 11 27 24 73 29 100 12 57 28 126 47 205 8 30 17 82 20 115 3 33 13 118 22 189 17 143 14 493 -5 626 -6 41 -16 107 -21 145 -14 103 -31 182 -52 251 -10 33 -19 74 -19 90 0 16 -9 46 -20 67 -11 20 -20 46 -20 57 0 12 -9 38 -20 60 -11 22 -20 46 -20 54 0 9 -10 37 -21 63 -82 184 -140 302 -179 363 -49 78 -53 83 -74 120 -61 110 -263 351 -421 505 -200 195 -449 366 -735 505 -58 28 -122 60 -142 71 -20 10 -42 19 -49 19 -6 0 -30 8 -53 19 -115 52 -138 61 -154 61 -9 0 -39 8 -67 19 -47 18 -120 40 -245 75 -31 9 -83 20 -115 25 -33 5 -89 16 -125 24 -97 24 -250 46 -389 58 -68 5 -127 11 -130 14 -4 2 -121 9 -261 15 -231 11 -1633 21 -1659 12z"/></g><g class="mark__layer mark__layer--unten" data-depth="0.65"><path pathLength="1" transform="translate(0 2000) scale(0.1 -0.1)" d="M5863 13748 c-6 -11 6 -28 20 -28 15 0 96 -76 122 -115 64 -93 105 -221 116 -355 10 -137 10 -4893 0 -5030 -8 -106 -28 -184 -62 -252 -11 -20 -19 -42 -19 -47 0 -26 -95 -132 -137 -152 -24 -12 -42 -26 -40 -33 5 -16 1882 -15 1954 1 28 7 114 17 190 23 229 18 233 21 233 188 0 127 -5 135 -67 112 -89 -32 -338 -53 -829 -71 -426 -15 -477 -10 -557 55 -73 60 -102 114 -121 225 -14 85 -16 341 -16 2478 0 2163 2 2391 16 2456 9 40 23 85 31 101 26 51 97 118 153 145 l55 26 335 -1 c192 -1 376 -7 430 -14 52 -6 138 -15 191 -20 53 -4 127 -15 165 -23 38 -9 92 -21 119 -26 82 -16 167 -37 225 -55 30 -10 84 -27 120 -38 36 -10 88 -29 115 -40 28 -11 73 -29 100 -41 48 -19 308 -146 350 -171 272 -158 536 -385 724 -621 120 -151 191 -262 275 -429 71 -141 82 -165 109 -241 8 -22 29 -78 46 -125 17 -47 31 -95 31 -108 0 -12 7 -39 15 -58 8 -20 21 -75 30 -122 8 -48 19 -107 24 -132 5 -25 13 -94 17 -155 4 -60 11 -118 16 -129 12 -22 53 -18 121 13 25 12 53 21 61 21 8 0 38 9 66 20 28 11 61 20 74 20 24 0 151 35 176 49 8 5 14 19 14 32 -5 83 -26 239 -38 283 -8 28 -20 74 -26 101 -32 141 -40 171 -49 190 -12 24 -49 128 -60 170 -4 17 -13 39 -19 50 -5 11 -23 47 -38 80 -57 125 -119 247 -131 257 -7 6 -13 15 -13 21 0 10 -39 73 -103 167 -110 161 -325 404 -452 508 -44 37 -95 80 -113 97 -37 33 -140 107 -223 160 -9 5 -36 23 -60 40 -71 47 -323 177 -429 220 -36 15 -78 32 -95 40 -79 35 -133 55 -163 60 -18 4 -45 13 -60 21 -15 8 -34 14 -42 14 -8 0 -44 9 -80 21 -127 41 -156 49 -225 59 -38 5 -83 14 -100 20 -30 10 -177 34 -315 50 -218 26 -305 32 -510 36 -389 8 -1642 9 -1647 2z"/></g><g class="mark__layer mark__layer--c" data-depth="1"><path pathLength="1" transform="translate(0 2000) scale(0.1 -0.1)" d="M11265 10779 c-33 -5 -100 -13 -148 -18 -82 -9 -179 -28 -272 -52 -22 -6 -65 -16 -95 -24 -73 -17 -267 -83 -327 -110 -17 -8 -35 -15 -40 -15 -31 0 -473 -243 -548 -302 -273 -213 -377 -306 -519 -467 -93 -106 -232 -287 -281 -367 -46 -75 -152 -262 -172 -304 -69 -144 -103 -221 -103 -235 0 -9 -9 -33 -20 -55 -11 -22 -20 -46 -20 -55 0 -9 -7 -30 -16 -48 -9 -17 -23 -56 -30 -87 -7 -30 -22 -93 -34 -140 -12 -47 -26 -112 -31 -145 -6 -33 -20 -112 -31 -176 -18 -104 -19 -146 -15 -440 4 -253 8 -337 21 -384 8 -33 16 -77 16 -99 0 -52 42 -257 79 -386 83 -286 233 -585 421 -835 202 -268 510 -568 772 -748 38 -26 70 -47 71 -47 2 0 44 -25 93 -55 49 -30 96 -58 104 -61 8 -3 69 -32 135 -63 66 -32 136 -64 155 -71 19 -6 64 -23 100 -37 73 -27 134 -47 200 -64 25 -6 72 -19 105 -29 33 -10 89 -21 125 -25 35 -3 72 -11 81 -16 10 -5 104 -16 211 -24 106 -8 211 -17 233 -20 54 -7 435 30 515 50 190 47 229 59 272 76 26 10 54 19 63 19 9 0 33 9 53 19 20 11 57 28 81 38 24 10 71 33 105 50 33 18 75 39 93 48 18 8 69 40 115 72 46 31 102 70 126 86 63 43 238 204 312 287 36 40 70 78 76 84 16 17 138 198 152 226 7 14 22 43 34 65 34 65 82 191 91 243 l7 32 -26 -16 c-14 -10 -31 -29 -39 -44 -34 -66 -148 -204 -264 -320 -232 -231 -497 -415 -761 -528 -25 -11 -66 -29 -93 -41 -26 -11 -55 -21 -65 -21 -9 0 -29 -7 -45 -14 -28 -15 -116 -41 -197 -58 -25 -5 -72 -16 -105 -24 -33 -9 -159 -24 -279 -35 -227 -19 -217 -19 -511 11 -99 11 -202 33 -283 61 -30 11 -63 19 -74 19 -12 0 -39 8 -62 19 -23 10 -66 29 -96 41 -128 53 -259 122 -365 193 -170 113 -220 154 -363 292 -52 49 -103 95 -114 101 -31 17 -193 198 -275 308 -164 220 -282 464 -353 731 -31 118 -70 357 -61 373 5 8 3 33 -4 56 -17 56 -24 129 -34 341 -14 298 11 636 61 830 5 22 16 73 24 113 7 40 19 82 25 95 7 12 16 38 20 57 13 62 67 208 100 272 10 20 19 44 19 53 0 9 9 33 19 53 10 20 34 66 51 102 56 110 77 148 122 215 224 332 497 604 800 797 78 50 290 158 310 158 8 0 23 6 34 14 11 8 58 27 105 41 46 15 108 36 137 46 30 11 66 19 80 19 15 0 62 9 104 19 156 38 657 37 828 -3 36 -8 88 -20 115 -26 139 -32 163 -38 192 -54 18 -9 40 -16 49 -16 9 0 35 -9 58 -19 76 -35 171 -82 191 -94 269 -162 420 -332 502 -567 24 -66 27 -91 27 -212 1 -155 7 -165 62 -107 16 17 74 70 129 117 96 84 269 236 310 275 11 10 46 40 77 65 65 52 76 86 34 102 -21 8 -78 45 -226 149 -59 41 -300 203 -322 216 -140 83 -225 130 -303 167 -33 15 -77 37 -97 48 -20 11 -43 20 -50 20 -7 0 -30 9 -51 20 -20 11 -42 20 -48 20 -6 0 -25 7 -42 15 -18 8 -57 22 -87 31 -30 8 -86 25 -125 36 -38 11 -92 24 -120 30 -27 6 -86 19 -130 29 -45 10 -103 19 -130 19 -28 0 -90 7 -140 15 -99 16 -454 19 -560 4z"/></g></svg>
         </div>
-        <div class="skill-block">
-          <h5>JavaScript</h5>
-          <img
-                  src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E"
-                  alt="JavaScript"
-          />
-          <p>
-            Mit JavaScript bringe ich Bewegung in meine Seiten, von der mobilen Navigation
-            bis zum Textwechsel auf der Startseite. Gerade lerne ich, größere Logik sauber
-            zu strukturieren, statt alles in eine Datei zu kippen.
-          </p>
-        </div>
-        <div class="skill-block">
-          <h5>PHP &amp; MySQL</h5>
-          <div class="skill-badges">
-            <img
-                    src="https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white"
-                    alt="PHP"
-            />
-            <img
-                    src="https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white"
-                    alt="MySQL"
-            />
-          </div>
-          <p>
-            Meine Backend-Grundlagen aus der Umschulung: Formulare verarbeiten, Daten in MySQL
-            ablegen und wieder rausholen. Kein Hexenwerk, aber genug, um eine Anwendung
-            von vorne bis hinten zu verstehen.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!--===== Workflow Section =====-->
-  <section id="workflow" class="workflow-section">
-    <h2>Wie ich arbeite</h2>
-    <hr>
-    <div class="workflow-container">
-      <div class="workflow-card">
-        <h5>KI im Workflow</h5>
-        <p>
-          Claude und Claude Code sind fester Teil meines Entwicklungsalltags.
-          Ich nutze sie für Codegenerierung, Debugging und als Sparringspartner für Architekturfragen.
-          Eine Sache ist mir dabei wichtig: Ich übernehme nichts ungeprüft.
-          KI macht mich schneller, das Denken bleibt bei mir.
-        </p>
-      </div>
-      <div class="workflow-card">
-        <h5>Versionierung</h5>
-        <p>
-          Git gehört bei mir zu jedem Projekt, egal wie klein.
-          Ich arbeite mit Conventional Commits, damit die Historie lesbar bleibt,
-          und behalte mit GitKraken den Überblick über Branches und Merges.
-        </p>
-      </div>
-      <div class="workflow-card">
-        <h5>Planung im Team</h5>
-        <p>
-          Aufgaben plane ich über GitHub Projects. In unserem Teamprojekt Green Horizons
-          koordiniere ich damit als Team Lead die Arbeit mehrerer Entwickler:
-          Wer macht was, was ist blockiert, was kommt als Nächstes.
-        </p>
-      </div>
-      <div class="workflow-card">
-        <h5>Linux und Self-Hosting</h5>
-        <p>
-          Linux ist mein tägliches Arbeitssystem. Zuhause läuft ein eigener Server
-          mit selbst gehosteten Diensten. Wenn etwas klemmt, warte ich nicht auf Hilfe,
-          ich repariere es selbst.
-        </p>
-      </div>
-    </div>
-  </section>
-  <!--===== Projects Section =====-->
-  <section id="projects" class="projects-section">
-    <h2>Meine Projekte</h2>
-    <hr>
-    <div class="project-cards">
-      <div class="projects-container">
-        <div class="project-card-head"><h4>MechmPut</h4></div>
-        <div class="project-card-body">
-          <img src="media/images/MechmPutLogo.png" alt="Logo: MechmPut" />
-        </div>
-        <div class="project-card-footer">
-          <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-          </ul>
-        </div>
-      </div>
-      <div class="projects-container">
-        <div class="project-card-head"><h4>Green Horizons</h4></div>
-        <div class="project-card-body">
-          <img
-                  src="media/images/Green_Horizon_Logo.png"
-                  alt="Green Horizons: Nachhaltigkeits Simulator in Unity 6"
-          />
-        </div>
-        <div class="project-card-footer">
-          <ul>
-            <li>Unity 6</li>
-            <li>C#</li>
-            <li>Team Lead</li>
-          </ul>
-        </div>
-      </div>
-      <div class="projects-container">
-        <div class="project-card-head"><h4>Self-Hosting</h4></div>
-        <div class="project-card-body">
+      </section>
 
-          <img
-                  src="media/images/Dashboard.png"
-                  alt="Eigener Heimserver mit selbst gehosteten Diensten"
-          />
+      <!--===== Über mich =====-->
+      <section id="ueber-mich" class="section" aria-labelledby="ueber-mich-title">
+        <div class="wrap split">
+          <header class="section__head">
+            <p class="label">Über mich</p>
+            <h2 id="ueber-mich-title" class="reveal">Aus dem Handel in die IT.</h2>
+          </header>
+          <div class="prose">
+            <p>
+              Meine zweijährige Ausbildung in Game- und Multimedia-Entwicklung
+              an den SRH Fachschulen in Heidelberg habe ich im Oktober 2026
+              abgeschlossen.
+            </p>
+            <p>
+              Davor habe ich mehrere Jahre im Handel gearbeitet, zuletzt drei
+              Jahre im Leasing und Finanzservice bei Fahrrad XXL Kalker. Dort
+              habe ich Kundenanfragen im Ticketsystem bearbeitet, Leasinganträge
+              über B2B-Portale gestellt und mich mit Werkstatt, Leasingfirma und
+              Kundenservice abgestimmt, bis eine Lösung stand.
+            </p>
+            <p>
+              In der Ausbildung habe ich mit C# und Unity programmiert und
+              Webanwendungen mit PHP und MySQL gebaut. Privat richte ich Windows-
+              und Linux-Rechner ein und betreibe einen Heimserver mit Docker.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt class="label">Abschluss</dt>
+                <dd>Game- und Multimedia-Entwicklung, 10/2026</dd>
+              </div>
+              <div>
+                <dt class="label">Zusatz</dt>
+                <dd>Ausbildereignung (AEVO), IHK Rhein-Neckar</dd>
+              </div>
+              <div>
+                <dt class="label">Sprachen</dt>
+                <dd>Deutsch, Englisch</dd>
+              </div>
+            </dl>
+          </div>
         </div>
-        <div class="project-card-footer">
-          <ul>
-            <li>Unraid</li>
-            <li>Linux</li>
-            <li>Netzwerk</li>
+      </section>
+
+      <!--===== Was ich mitbringe =====-->
+      <section id="kenntnisse" class="section" aria-labelledby="kenntnisse-title">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="label">Was ich mitbringe</p>
+            <h2 id="kenntnisse-title" class="reveal">Technik und Menschen.</h2>
+          </header>
+          <ol class="cards cards--2">
+            <li class="card">
+              <h3>IT-Support und Systeme</h3>
+              <p>
+                Windows 10 und 11 installieren, einrichten und Fehler suchen.
+                Linux, Docker und ein eigener Heimserver.
+              </p>
+              <ul class="tags" aria-label="Stichworte">
+                <li>Windows 10 und 11</li>
+                <li>Linux</li>
+                <li>Docker</li>
+                <li>Heimserver</li>
+              </ul>
+            </li>
+            <li class="card">
+              <h3>Entwicklung</h3>
+              <p>
+                Spiele und Anwendungen in Unity mit C#, Webseiten mit HTML, CSS
+                und JavaScript, serverseitig mit PHP und MySQL.
+              </p>
+              <ul class="tags" aria-label="Stichworte">
+                <li>C#</li>
+                <li>Unity</li>
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+            </li>
+            <li class="card">
+              <h3>Kundenservice</h3>
+              <p>
+                Drei Jahre Kundenanfragen im Ticketsystem, Anträge über
+                B2B-Portale und Abstimmung mit vielen Beteiligten.
+              </p>
+              <ul class="tags" aria-label="Stichworte">
+                <li>Ticketsystem</li>
+                <li>B2B-Portale</li>
+                <li>Abstimmung</li>
+              </ul>
+            </li>
+            <li class="card">
+              <h3>Anleiten und Erklären</h3>
+              <p>
+                Ausbildereignung der IHK. Im Gartencenter bei OBI habe ich neun
+                Auszubildende betreut.
+              </p>
+              <ul class="tags" aria-label="Stichworte">
+                <li>AEVO</li>
+                <li>Neun Auszubildende</li>
+              </ul>
+            </li>
+          </ol>
+          <p class="more">
+            <span class="label">Außerdem</span>
+            Git und GitHub, Tailscale, Linux mit CachyOS und Unraid, Microsoft
+            Office, Claude und Claude Code.
+          </p>
+        </div>
+      </section>
+
+      <!--===== Projekte =====-->
+      <section id="projekte" class="section" aria-labelledby="projekte-title">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="label">Projekte</p>
+            <h2 id="projekte-title" class="reveal">Woran ich gearbeitet habe.</h2>
+          </header>
+          <ol class="cards cards--projects">
+            <li class="card card--wide">
+              <p class="label card__kind">Teamprojekt in der Ausbildung</p>
+              <h3>Green Horizons</h3>
+              <p>
+                Serious Game im Team aus fünf Personen: eine Städtebau-Simulation
+                zum Thema Nachhaltigkeit. Meine Teile waren das Straßensystem mit
+                ScriptableObjects, die Steuerung der Spielphasen und das
+                Tutorial-System.
+              </p>
+              <ul class="tags" aria-label="Technik">
+                <li>Unity 6</li>
+                <li>C#</li>
+                <li>ScriptableObjects</li>
+              </ul>
+            </li>
+            <li class="card">
+              <p class="label card__kind">Open Source</p>
+              <h3>KickoffKit</h3>
+              <p>
+                Kostenloser Projekt-Starter für Unity, veröffentlicht am
+                24.10.2026 unter MIT-Lizenz.
+              </p>
+              <ul class="tags" aria-label="Technik">
+                <li>Unity</li>
+                <li>MIT-Lizenz</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://keradean.itch.io/kickoffkit" rel="noopener">itch.io<span class="visually-hidden">: KickoffKit</span></a>
+                <a href="https://github.com/Keradean/KickoffKit" rel="noopener">GitHub<span class="visually-hidden">: KickoffKit</span></a>
+              </p>
+            </li>
+            <li class="card">
+              <p class="label card__kind">Game Jam</p>
+              <h3>CANARYGRAVE</h3>
+              <p>
+                Roguelike im Cyberpunk-Stil zum Thema „Destroy the System“,
+                entstanden beim Vierfacher Questpresso Game Jam 2026 im Team aus
+                acht Personen. Ich war Lead Programmer, unter anderem für das
+                Knotennetz der Bewegung und die Spielerfigur.
+              </p>
+              <ul class="tags" aria-label="Technik">
+                <li>Unity</li>
+                <li>C#</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://panpoleon.itch.io/canarygrave" rel="noopener">Auf itch.io spielen<span class="visually-hidden">: CANARYGRAVE</span></a>
+              </p>
+            </li>
+            <li class="card">
+              <p class="label card__kind">Privat</p>
+              <h3>Heimserver</h3>
+              <p>
+                Unraid und Docker mit Fotoverwaltung (Immich), Wiki (BookStack
+                mit MariaDB), TeamSpeak und zwei Spieleservern für Familie und
+                Freunde, Fernzugriff über Tailscale. Nach einer
+                Laufwerksmigration habe ich die Fotoverwaltung über Pfade und
+                Berechtigungen repariert.
+              </p>
+              <ul class="tags" aria-label="Technik">
+                <li>Unraid</li>
+                <li>Docker</li>
+                <li>Tailscale</li>
+                <li>MariaDB</li>
+              </ul>
+            </li>
+            <li class="card">
+              <p class="label card__kind">Diese Seite</p>
+              <h3>dennisdecol.de</h3>
+              <p>
+                Selbst gestaltet und programmiert, ohne Framework und ohne
+                externe Dienste.
+              </p>
+              <ul class="tags" aria-label="Technik">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <p class="card__links">
+                <a href="https://github.com/Keradean/keradean.github.io" rel="noopener">Quellcode auf GitHub</a>
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!--===== Werdegang =====-->
+      <section id="werdegang" class="section" aria-labelledby="werdegang-title">
+        <div class="wrap split">
+          <header class="section__head">
+            <p class="label">Werdegang</p>
+            <h2 id="werdegang-title" class="reveal">Stationen.</h2>
+          </header>
+          <ol class="timeline">
+            <li>
+              <p class="label timeline__date">10/2024 bis 10/2026</p>
+              <h3>Staatlich anerkannter Informatiker für Game- und Multimedia-Entwicklung</h3>
+              <p class="timeline__org">SRH Fachschulen, Berufsfachschule für Informatik, Heidelberg</p>
+            </li>
+            <li>
+              <p class="label timeline__date">08/2020 bis 08/2023</p>
+              <h3>Mitarbeiter im Leasing und Finanzservice</h3>
+              <p class="timeline__org">Fahrrad XXL Kalker</p>
+              <p>
+                Kundenanfragen im Ticketsystem, täglich etwa 20 bis 30
+                Online-Anträge über B2B-Portale, Rechnungen an
+                Leasinggesellschaften, Finanzierungsanfragen über die Hausbank.
+                Abstimmung mit Werkstatt, Leasingfirma, Kundenservice und
+                Fahrradausgabe.
+              </p>
+            </li>
+            <li>
+              <p class="label timeline__date">08/2019 bis 08/2020</p>
+              <h3>Fachverkäufer und Ausbilder, Gartencenter</h3>
+              <p class="timeline__org">OBI</p>
+              <p>Kundenberatung, Betreuung von neun Auszubildenden.</p>
+            </li>
+            <li>
+              <p class="label timeline__date">07/2019</p>
+              <h3>Ausbildereignung (AEVO)</h3>
+              <p class="timeline__org">IHK Rhein-Neckar</p>
+            </li>
+            <li>
+              <p class="label timeline__date">08/2017 bis 07/2019</p>
+              <h3>Kaufmann im Einzelhandel mit Zusatzqualifikation Handelsassistent (IHK)</h3>
+              <p class="timeline__org">Duale Ausbildung</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!--===== Kontakt =====-->
+      <section id="kontakt" class="section contact" aria-labelledby="kontakt-title">
+        <div class="wrap">
+          <header class="section__head">
+            <p class="label">Kontakt</p>
+            <h2 id="kontakt-title" class="reveal">Schreiben Sie mir.</h2>
+          </header>
+          <p class="contact__lead">
+            Am schnellsten erreichen Sie mich per E-Mail.
+          </p>
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="mailto:dennis.decol@murena.io">E-Mail schreiben</a>
+            <button class="btn copy-mail" type="button" data-copy="dennis.decol@murena.io" hidden>
+              <span class="copy-mail__text" aria-live="polite">Adresse kopieren</span>
+            </button>
+            <p class="contact__mail">dennis.decol@murena.io</p>
+          </div>
+          <ul class="contact__links">
+            <li><a href="https://github.com/Keradean" rel="noopener me">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/dennis-de-col" rel="noopener me">LinkedIn</a></li>
+            <!-- XING: Link folgt von Dennis -->
           </ul>
         </div>
+      </section>
+    </main>
+
+    <!--===== Footer =====-->
+    <footer class="site-footer">
+      <div class="wrap footer">
+        <p class="footer__copy">© 2026 Dennis De Col</p>
+        <ul class="footer__links">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+        <p class="footer__side">
+          <a href="webseiten.html">Webseiten für Betriebe und Vereine</a>
+        </p>
       </div>
-      <div class="projects-container">
-        <div class="project-card-head"><h4>Riesenrad</h4></div>
-        <div class="project-card-body">
-          <video class="background-video" autoplay muted loop playsinline>
-            <source
-                    src="media/videos/DeCol_Freizeitpark.mp4"
-                    type="video/mp4"
-            />
-            Dein Browser unterstützt keine HTML5-Videos.
-          </video>
-        </div>
-        <div class="project-card-footer">
-          <ul>
-            <li>Blender</li>
-            <li>GitHub Link</li>
-            <li>Live Demo</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="contact" class=" contact-section">
-    <h2>Kontakt</h2>
-    <hr>
-    <div class="contact-card">
-      <h3>Lass uns reden</h3>
-      <p>
-        Du suchst einen motivierten Unity Entwickler, hast ein Projekt im Kopf
-        oder willst einfach Hallo sagen? Schreib mir, ich antworte so schnell ich kann.
-      </p>
-      <a class="mail-button" href="mailto:dennis.decol@murena.io">E-Mail schreiben</a>
-      <span class="contact-divider">oder direkt hier</span>
-      <div class="contact-socials">
-        <a href="https://github.com/Keradean" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-            <path d="M9 18c-4.51 2-5-2-7-2"/>
-          </svg>
-        </a>
-        <a href="https://linkedin.com/in/dennis-de-col" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-            <rect width="4" height="12" x="2" y="9"/>
-            <circle cx="4" cy="4" r="2"/>
-          </svg>
-        </a>
-        <a href="https://keradean.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/>
-            <line x1="15" x2="15.01" y1="12" y2="12"/>
-            <line x1="18" x2="18.01" y1="10" y2="10"/>
-            <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.544-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-</main>
-<footer>
-  <a class="footer-left" href="index.html">
-    <img class="svg" src="media/images/DDC Logo.png" alt="Logo von Dennis De Col" />
-  </a>
-  <div class="footer-center">
-    <a href="impressum.html">Impressum</a>
-  </div>
-  <div class="footer-right">
-  </div>
-</footer>
-</body>
+    </footer>
+  </body>
 </html>

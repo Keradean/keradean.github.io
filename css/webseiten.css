@@ -1,0 +1,322 @@
+/* Ergänzungen für webseiten.html. Grundlage ist css/index.css. */
+
+.offer__title {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 7.5vw, 6rem);
+}
+
+@media (min-width: 900px) {
+  .cards--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 899px) {
+  .cards--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/*===== Pakete =====*/
+/* Kopf der Karte mittig, Leistungsliste bleibt linksbündig (besser lesbar) */
+.package > .label,
+.package > h3,
+.package > .package__price {
+  text-align: center;
+}
+
+.package h3 {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.card p.package__price {
+  color: var(--fg);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+
+.package__list {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.98rem;
+  color: color-mix(in srgb, var(--fg) 82%, var(--bg));
+}
+
+.package__list li {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+/* Häkchen, nur mit CSS gezeichnet */
+.package__list li {
+  padding-left: 1.6rem;
+}
+
+.package__list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.32em;
+  width: 0.38rem;
+  height: 0.72rem;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+.packages__note {
+  max-width: 60ch;
+  margin-top: 1.75rem;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: 1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.extras__price {
+  color: var(--fg);
+}
+
+/*===== Wartung =====*/
+.care {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 600px) {
+  .care {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.care__item {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.care__item h3 {
+  font-size: 1.5rem;
+}
+
+.packages__tax {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.card p.package__price {
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  line-height: 1.1;
+}
+
+/* Hochzählende Preise: gleich breite Ziffern, kurzer "Einrasten"-Effekt am Ende */
+.count {
+  display: inline-block;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.count.is-done {
+  animation: settle 0.6s var(--ease);
+}
+
+@keyframes settle {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); color: var(--accent); }
+  100% { transform: scale(1); }
+}
+
+.package--featured .count.is-done {
+  animation-name: settle-dark;
+}
+
+@keyframes settle-dark {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.care__price span:not(.count) {
+  color: var(--mute);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
+.prose .care__price {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+}
+
+/* Mittlere Karte hell hervorgehoben */
+.package--featured {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.package--featured:hover {
+  border-color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 92%, var(--bg));
+}
+
+.package--featured .label {
+  color: color-mix(in srgb, var(--bg) 70%, var(--fg));
+}
+
+.package--featured .package__list {
+  color: color-mix(in srgb, var(--bg) 85%, var(--fg));
+}
+
+.package--featured .package__list li::before {
+  border-color: var(--bg);
+}
+
+.package--featured p.package__price {
+  color: var(--bg);
+  border-top-color: color-mix(in srgb, var(--bg) 18%, var(--fg));
+}
+
+.package--featured :focus-visible {
+  outline-color: var(--bg);
+}
+
+/*===== Ablauf =====*/
+.steps {
+  display: grid;
+  gap: 2rem;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.steps li:first-child {
+  border-top-color: var(--accent);
+}
+
+.steps p {
+  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/*===== Beispiele =====*/
+.badge {
+  align-self: flex-start;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.example__preview {
+  aspect-ratio: 16 / 10;
+  border: 1px dashed var(--line);
+  border-radius: calc(var(--radius) / 2);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 12px,
+      color-mix(in srgb, var(--fg) 3%, transparent) 12px 13px
+    );
+}
+
+.example h3 {
+  margin-top: 0.5rem;
+}
+
+/*===== FAQ =====*/
+.faq {
+  border-top: 1px solid var(--line);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding-block: 1rem;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  flex: none;
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  transition: transform 0.3s var(--ease);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--accent);
+}
+
+.faq details p {
+  padding-bottom: 1.25rem;
+  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+}
+
+/* Die Überschrift ist kleiner als der Name auf der Startseite. Beim
+   vollen Display-Schnitt von Fraunces verschwindet dann der haarfeine
+   Querstrich im e, es wirkt wie ein c. opsz 84 bleibt elegant wie der
+   Name, das e bleibt lesbar. */
+.offer__title {
+  font-variation-settings: "opsz" 84;
+}
