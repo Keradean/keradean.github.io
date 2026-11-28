@@ -284,7 +284,11 @@
       }
       if (!ok && mail) ok = legacyCopy(mail);
 
-      if (status) status.textContent = ok ? "Kopiert" : "Markiert, bitte Strg+C";
+      if (status) {
+        status.textContent = ok
+          ? btn.dataset.copied || "Kopiert"
+          : btn.dataset.failed || "Markiert, bitte Strg+C";
+      }
       btn.classList.toggle("is-copied", ok);
 
       clearTimeout(timer);
