@@ -1,5 +1,3 @@
-/* Ergänzungen für webseiten.html. Grundlage ist css/index.css. */
-
 .offer__title {
   max-width: 16ch;
   font-size: clamp(2.6rem, 7.5vw, 6rem);
@@ -20,7 +18,7 @@
 }
 
 /*===== Pakete =====*/
-/* Kopf der Karte mittig, Leistungsliste bleibt linksbündig (besser lesbar) */
+/* Kopf mittig, Liste linksbündig */
 .package > .label,
 .package > h3,
 .package > .package__price {
@@ -53,7 +51,7 @@
   padding-left: 1.35rem;
 }
 
-/* Häkchen, nur mit CSS gezeichnet */
+/* Häkchen in CSS */
 .package__list li {
   padding-left: 1.6rem;
 }
@@ -130,7 +128,7 @@
   line-height: 1.1;
 }
 
-/* Hochzählende Preise: gleich breite Ziffern, kurzer "Einrasten"-Effekt am Ende */
+/* hochzählende Preise */
 .count {
   display: inline-block;
   font-variant-numeric: tabular-nums lining-nums;
@@ -170,7 +168,7 @@
   font-size: 1.2rem;
 }
 
-/* Mittlere Karte hell hervorgehoben */
+/* mittlere Karte hell */
 .package--featured {
   border-color: var(--fg);
   background: var(--fg);
@@ -313,9 +311,7 @@
   color: color-mix(in srgb, var(--fg) 78%, var(--bg));
 }
 
-/* Optische Größe höchstens 84, wie beim Namen auf der Startseite
-   (Begründung in css/index.css). Diese Überschrift erreicht 84 px erst
-   ab 1120 px Breite, darunter regelt "auto" das. */
+/* opsz max. 84, wie beim Namen auf der Startseite */
 .offer__title {
   font-variation-settings: normal;
 }

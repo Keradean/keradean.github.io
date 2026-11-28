@@ -1,13 +1,8 @@
-/* =========================================================
-   dennisdecol.de
-   Alle Gestaltungswerte stehen in :root. Dort drehen.
-   ========================================================= */
-
 /*===== Tokens =====*/
 :root {
   --bg: #111214;          /* fast Schwarz, leicht kühl */
   --fg: #ece9e2;          /* warmes Off-White */
-  --accent: #7aa7f0;      /* ruhiges Blau, Kontrast zu --bg 7,7:1 */
+  --accent: #7aa7f0;      /* ruhiges Blau */
   --mute: color-mix(in srgb, var(--fg) 55%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 12%, var(--bg));
   --card: color-mix(in srgb, var(--fg) 4%, var(--bg));
@@ -25,7 +20,7 @@
   --section-space: clamp(5rem, 12vw, 9rem);
 }
 
-/*===== Schriften (lokal, SIL Open Font License) =====*/
+/*===== Fonts =====*/
 @font-face {
   font-family: "Inter";
   src: url("../fonts/Inter/Inter_Regular.woff2") format("woff2");
@@ -156,7 +151,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 
-/* Kleines Label in Mono: "01 / PROJEKTE" */
+/* kleines Label in Mono */
 .label {
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -345,7 +340,7 @@ a:hover {
     font-size: 0.95rem;
   }
 
-  /* Ohne Button rechts: Links an den rechten Rand */
+  /* ohne Button: Links nach rechts */
   .nav:not(:has(.nav__cta)) {
     grid-template-columns: auto 1fr;
     grid-template-areas: "logo links";
@@ -391,10 +386,7 @@ a:hover {
   font-weight: 350;
 }
 
-/* Optische Größe von Fraunces höchstens 84. Darüber wird der Querstrich
-   im e so fein, dass er je nach Bildschirm verschwindet und das e wie ein
-   c aussieht. Unter 840 px ist die Schrift kleiner als 84 px, dort regelt
-   "auto" das von selbst. */
+/* opsz max. 84, sonst sieht das e wie ein c aus */
 @media (min-width: 840px) {
   .hero__title {
     font-variation-settings: "opsz" 84;
@@ -416,7 +408,7 @@ a:hover {
   margin-top: clamp(2rem, 4vw, 2.75rem);
 }
 
-/* Großes Monogramm rechts, nur auf breiten Bildschirmen */
+/* Monogramm rechts, nur Desktop */
 .hero__mark {
   display: none;
 }
@@ -468,7 +460,7 @@ a:hover {
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
 }
 
-/* Abschnitts-Label: die eine Akzent-Stelle pro Abschnitt */
+/* Label in Akzentfarbe */
 .section__head > .label,
 .legal__head > .label {
   color: var(--accent);
@@ -704,33 +696,69 @@ a:hover {
 }
 
 .contact__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-family: var(--mono);
   font-size: 0.9rem;
   color: var(--mute);
+}
+
+.contact__mail-text {
   user-select: all;
 }
 
-/* Kopier-Button: erscheint nur mit JavaScript und Zwischenablage */
+/* Kopier-Icon, nur mit JS sichtbar */
+.copy-mail {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  transition: color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
 .copy-mail[hidden] {
   display: none;
 }
 
-.copy-mail.is-copied,
-.copy-mail.is-copied:hover {
-  border-color: var(--accent);
+.copy-mail:hover {
+  color: var(--fg);
+  background: var(--card-hover);
+}
+
+.copy-mail svg {
+  grid-area: 1 / 1;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.copy-mail__done,
+.copy-mail.is-copied .copy-mail__icon {
+  visibility: hidden;
+}
+
+.copy-mail.is-copied .copy-mail__done {
+  visibility: visible;
+}
+
+.copy-mail.is-copied {
   color: var(--accent);
 }
 
-.copy-mail.is-copied .copy-mail__text::before {
-  content: "";
-  display: inline-block;
-  width: 0.35em;
-  height: 0.7em;
-  margin-right: 0.55em;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  translate: 0 -0.12em;
-  rotate: 45deg;
+.copy-mail__status {
+  color: var(--accent);
+  font-size: 0.8rem;
 }
 
 .contact__links {
@@ -873,7 +901,7 @@ a:hover {
   font-size: 0.95rem;
 }
 
-/* Platzhalter, vor Veröffentlichung ersetzen */
+/* Platzhalter */
 mark.ph {
   padding: 0.05em 0.3em;
   border-radius: 4px;
@@ -882,8 +910,7 @@ mark.ph {
 }
 
 /*===== Lichtschein am Mauszeiger =====*/
-/* Wird von js/index.js nur im Hero angelegt, nur bei Maus und erlaubter Bewegung.
-   Liegt hinter dem Inhalt (z-index -1 im isolierten Hero). */
+/* wird von js/index.js angelegt, liegt hinter dem Inhalt */
 .hero {
   position: relative;
   overflow: hidden;
@@ -899,7 +926,7 @@ mark.ph {
   width: var(--glow-size);
   height: var(--glow-size);
   margin: calc(var(--glow-size) / -2) 0 0 calc(var(--glow-size) / -2);
-  /* viele Stufen, damit keine sichtbare Kante (kein "Ring") entsteht */
+  /* viele Stufen, sonst sieht man einen Ring */
   background: radial-gradient(
     circle closest-side,
     color-mix(in srgb, var(--accent) 15%, transparent) 0%,
@@ -939,7 +966,7 @@ mark.ph {
 }
 
 /*===== Einblenden =====*/
-/* Hero beim Laden: nur CSS, kein JavaScript nötig */
+/* Hero beim Laden */
 @keyframes rise {
   from {
     opacity: 0;
@@ -955,7 +982,7 @@ mark.ph {
   animation: rise 0.9s var(--ease) both;
 }
 
-/* Die große Überschrift ist sofort sichtbar (schneller LCP), sie gleitet nur leicht nach oben */
+/* Überschrift sofort sichtbar, gleitet nur leicht hoch */
 @keyframes rise-soft {
   from {
     transform: translateY(14px);
@@ -974,8 +1001,7 @@ mark.ph {
 .hero__inner > :nth-child(4) { animation-delay: 0.24s; }
 .hero__inner > :nth-child(5) { animation-delay: 0.32s; }
 
-/* Monogramm: zeichnet sich beim Laden wie mit einer Feder, füllt sich dann.
-   Die Tiefe (Ebenen verschieben sich mit der Maus) kommt aus js/index.js. */
+/* Monogramm zeichnet sich und füllt sich dann */
 .hero__inner > .hero__mark {
   animation: none;
   overflow: visible;
@@ -1014,9 +1040,7 @@ mark.ph {
   }
 }
 
-/* Einblenden beim Scrollen: nur wenn JavaScript läuft und Bewegung erwünscht ist.
-   Die Liste muss zu REVEAL in js/index.js passen.
-   Genutzt wird "translate", damit "transform" frei bleibt für den Hover der Karten. */
+/* Einblenden beim Scrollen, Liste muss zu REVEAL in js/index.js passen */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   :is(
     .reveal,
@@ -1048,7 +1072,7 @@ mark.ph {
       border-color 0.45s var(--ease);
   }
 
-  /* doppelte Klasse für höhere Spezifität als die Liste oben */
+  /* dreifache Klasse, damit sie die Liste oben schlägt */
   .is-visible.is-visible.is-visible {
     opacity: 1;
     translate: none;

@@ -8,7 +8,7 @@
       name="description"
       content="Webseiten für Betriebe und Vereine: individuell gebaut, feste Preise, ein persönlicher Ansprechpartner."
     />
-    <!-- Bis zur Gewerbeanmeldung nicht indexieren und nicht in die Sitemap -->
+    <!-- noindex bis zur Gewerbeanmeldung -->
     <meta name="robots" content="noindex, follow" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#111214" />
@@ -166,7 +166,7 @@
             Datenschutzerklärung lege ich als Seiten an, die Texte dafür kommen
             von Ihnen oder aus einem Generator.
           </p>
-          <!-- Kleinunternehmerregelung. Falls das Finanzamt sie nicht bestätigt: Preise inkl. 19 % MwSt. angeben. -->
+          <!-- Kleinunternehmer, sonst Preise inkl. 19 % MwSt. -->
           <p class="packages__tax">Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
           <ul class="extras" aria-label="Zusatzleistungen">
             <li>Weitere Änderungsrunde: <span class="extras__price">90&nbsp;€</span></li>
@@ -247,8 +247,7 @@
       </section>
 
       <!--===== Beispiele =====
-      Ausgeblendet, bis echte Musterseiten fertig sind.
-      Zum Einblenden diesen Kommentar entfernen.
+      ausgeblendet, bis die Musterseiten fertig sind
       <section id="beispiele" class="section" aria-labelledby="beispiele-title">
         <div class="wrap">
           <header class="section__head">
@@ -334,10 +333,14 @@
           </p>
           <div class="contact__actions">
             <a class="btn btn--primary" href="mailto:dennis.decol@murena.io?subject=Anfrage%20Webseite">E-Mail schreiben</a>
-            <button class="btn copy-mail" type="button" data-copy="dennis.decol@murena.io" hidden>
-              <span class="copy-mail__text" aria-live="polite">Adresse kopieren</span>
-            </button>
-            <p class="contact__mail">dennis.decol@murena.io</p>
+            <p class="contact__mail">
+              <span class="contact__mail-text">dennis.decol@murena.io</span>
+              <button class="copy-mail" type="button" data-copy="dennis.decol@murena.io" aria-label="E-Mail-Adresse kopieren" title="Adresse kopieren" hidden>
+                <svg class="copy-mail__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+                <svg class="copy-mail__done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              </button>
+              <span class="copy-mail__status" role="status" aria-live="polite"></span>
+            </p>
           </div>
         </div>
       </section>

@@ -1,13 +1,8 @@
-// dennisdecol.de
-// Einblend-Effekte, aktive Navigation und Lesefortschritt.
-// Ohne JavaScript bleibt alles sichtbar und benutzbar.
-
 (() => {
   const root = document.documentElement;
 
-  /* ----- Inhalte weich einblenden -----
-     Das Ausblenden vorab regelt das CSS (@media scripting und reduced-motion).
-     Die Liste muss zur Liste in css/index.css passen. */
+  // ===== Einblenden beim Scrollen =====
+  // Liste muss zur Liste in css/index.css passen
   const REVEAL = [
     ".reveal",
     ".section__head > .label",
@@ -24,7 +19,7 @@
   ].join(",");
   const revealItems = document.querySelectorAll(REVEAL);
 
-  // Geschwister nacheinander einblenden (Karten, Zeitleiste, FAQ ...)
+  // Karten nacheinander einblenden
   revealItems.forEach((el) => {
     const siblings = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
     const i = siblings.indexOf(el);
@@ -49,7 +44,7 @@
     revealItems.forEach((el) => revealObserver.observe(el));
   }
 
-  /* ----- Aktiven Abschnitt in der Navigation markieren ----- */
+  // ===== Aktiver Link in der Navigation =====
   const navLinks = [...document.querySelectorAll(".nav__links a[href^='#']")];
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
@@ -72,14 +67,14 @@
           if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
-      // Ein Abschnitt gilt als aktiv, wenn er die Mitte des Bildschirms kreuzt.
+      // aktiv, sobald der Abschnitt die Bildschirmmitte erreicht
       { rootMargin: "-50% 0px -50% 0px" }
     );
 
     sections.forEach((section) => navObserver.observe(section));
   }
 
-  /* ----- Lesefortschritt ----- */
+  // ===== Lesefortschritt =====
   const bar = document.querySelector(".progress__bar");
 
   if (bar) {
@@ -104,8 +99,8 @@
     onScroll();
   }
 
-  /* ----- Lichtschein am Mauszeiger -----
-     Nur mit echter Maus und ohne "Bewegung reduzieren". */
+  // ===== Lichtschein am Mauszeiger =====
+  // nur mit Maus und ohne "Bewegung reduzieren"
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -120,7 +115,7 @@
     let x = 0, y = 0, tx = 0, ty = 0, running = false;
 
     const tick = () => {
-      // weich hinterherziehen
+      // zieht weich hinterher
       x += (tx - x) * 0.25;
       y += (ty - y) * 0.25;
       glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
@@ -153,13 +148,12 @@
     hero.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
   }
 
-  /* ----- Monogramm mit Tiefe -----
-     Die drei Buchstaben verschieben sich je nach Mausposition unterschiedlich
-     stark (data-depth). Das hintere D wenig, das C vorne am meisten. */
+  // ===== Monogramm mit Tiefe =====
+  // jeder Buchstabe bewegt sich unterschiedlich stark (data-depth)
   const layers = hero ? [...hero.querySelectorAll(".mark__layer")] : [];
 
   if (layers.length && finePointer && !calm) {
-    const strength = 60; // maximale Verschiebung in SVG-Einheiten
+    const strength = 60; // max. Verschiebung
     let nx = 0, ny = 0, cx = 0, cy = 0, moving = false;
 
     const drift = () => {
@@ -187,7 +181,7 @@
       "pointermove",
       (e) => {
         const box = hero.getBoundingClientRect();
-        // -1 bis 1, Mitte des Hero ist 0
+        // -1 bis 1, Mitte = 0
         nx = ((e.clientX - box.left) / box.width - 0.5) * 2;
         ny = ((e.clientY - box.top) / box.height - 0.5) * 2;
         start();
@@ -202,9 +196,8 @@
     });
   }
 
-  /* ----- Preise hochzählen -----
-     Im HTML steht immer der echte Preis. Ohne JavaScript oder bei
-     "Bewegung reduzieren" bleibt er einfach stehen. */
+  // ===== Preise hochzählen =====
+  // ohne JS steht der echte Preis im HTML
   const counters = document.querySelectorAll(".count[data-to]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -213,7 +206,7 @@
     const easeOut = (t) => 1 - Math.pow(1 - t, 4);
 
     const duration = 700;
-    const groupEnds = new Map(); // je Gruppe: wann die letzte Zahl fertig ist
+    const groupEnds = new Map(); // wann die letzte Zahl je Gruppe fertig ist
 
     const run = (el, delay) => {
       const target = Number(el.dataset.to);
@@ -238,8 +231,7 @@
           if (!entry.isIntersecting) continue;
           const el = entry.target;
           countObserver.unobserve(el);
-          // Nacheinander wie eine Treppe: eine Zahl startet erst,
-          // wenn die vorherige derselben Gruppe fertig ist.
+          // eine Zahl nach der anderen
           const group = el.closest("ol, .care") || el;
           const now = performance.now();
           const startAt = Math.max(now, groupEnds.get(group) || 0);
@@ -256,13 +248,11 @@
     });
   }
 
-  /* ----- E-Mail-Adresse kopieren -----
-     Für Besucher ohne Mailprogramm (z. B. nur Webmail).
-     Der Button ist im HTML versteckt und erscheint nur mit JavaScript.
-     Erst die moderne Zwischenablage, sonst Adresse markieren und
-     auf dem alten Weg kopieren. */
+  // ===== E-Mail-Adresse kopieren =====
+  // für Leute ohne Mailprogramm, Icon erscheint nur mit JS
   const copyButtons = document.querySelectorAll(".copy-mail[data-copy]");
 
+  // Fallback für ältere Browser
   const legacyCopy = (node) => {
     const range = document.createRange();
     range.selectNodeContents(node);
@@ -277,9 +267,8 @@
   };
 
   copyButtons.forEach((btn) => {
-    const text = btn.querySelector(".copy-mail__text");
-    const mail = btn.parentElement.querySelector(".contact__mail");
-    const label = text.textContent;
+    const status = btn.parentElement.querySelector(".copy-mail__status");
+    const mail = btn.parentElement.querySelector(".contact__mail-text");
     let timer;
     btn.hidden = false;
 
@@ -295,12 +284,12 @@
       }
       if (!ok && mail) ok = legacyCopy(mail);
 
-      text.textContent = ok ? "Kopiert" : "Markiert, bitte Strg+C";
+      if (status) status.textContent = ok ? "Kopiert" : "Markiert, bitte Strg+C";
       btn.classList.toggle("is-copied", ok);
 
       clearTimeout(timer);
       timer = setTimeout(() => {
-        text.textContent = label;
+        if (status) status.textContent = "";
         btn.classList.remove("is-copied");
       }, 2500);
     });

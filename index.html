@@ -348,16 +348,19 @@
           </p>
           <div class="contact__actions">
             <a class="btn btn--primary" href="mailto:dennis.decol@murena.io">E-Mail schreiben</a>
-            <button class="btn copy-mail" type="button" data-copy="dennis.decol@murena.io" hidden>
-              <span class="copy-mail__text" aria-live="polite">Adresse kopieren</span>
-            </button>
             <a class="btn" href="media/Lebenslauf_Dennis_De_Col.pdf" type="application/pdf">Lebenslauf als PDF</a>
-            <p class="contact__mail">dennis.decol@murena.io</p>
+            <p class="contact__mail">
+              <span class="contact__mail-text">dennis.decol@murena.io</span>
+              <button class="copy-mail" type="button" data-copy="dennis.decol@murena.io" aria-label="E-Mail-Adresse kopieren" title="Adresse kopieren" hidden>
+                <svg class="copy-mail__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+                <svg class="copy-mail__done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              </button>
+              <span class="copy-mail__status" role="status" aria-live="polite"></span>
+            </p>
           </div>
           <ul class="contact__links">
             <li><a href="https://github.com/Keradean" rel="noopener me">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/dennis-de-col" rel="noopener me">LinkedIn</a></li>
-            <!-- XING: Link folgt von Dennis -->
           </ul>
         </div>
       </section>
