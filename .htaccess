@@ -18,6 +18,13 @@ ErrorDocument 403 /404.html
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
 </IfModule>
 
+# ===== PDFs nicht in Suchmaschinen =====
+<IfModule mod_headers.c>
+  <FilesMatch "\.pdf$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
+
 # ===== Cache =====
 # HTML immer prüfen, CSS/JS 1 Stunde, Fonts und Bilder lange
 <IfModule mod_headers.c>
