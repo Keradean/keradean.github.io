@@ -452,8 +452,9 @@
       const want = window.scrollY > 12 && wide.matches;
       if (want === docked) return;
       docked = want;
-      if (calm) instant(want);
-      else fly(want);
+      // Hochscrollen: kein Rückflug, das Label ist einfach wieder im Hero da
+      if (calm || !want) instant(want);
+      else fly(true);
     };
 
     window.addEventListener("scroll", onDock, { passive: true });
