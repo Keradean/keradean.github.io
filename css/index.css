@@ -14,11 +14,25 @@
   --mono: "JetBrains Mono", ui-monospace, monospace;
   --sans: "Inter", system-ui, sans-serif;
   --head: var(--serif);   /* für Inter in Überschriften: var(--sans) */
-  --wrap: 1120px;
+  --wrap: 70rem;          /* = 1120px bei 16px, wächst mit der Grundschrift */
   --pill-w: 62rem;
   --radius: 1.25rem;
   --radius-s: 0.75rem;
   --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* Schriftskala, alle font-size im Projekt nutzen nur diese Stufen */
+  --fs-xs: 0.75rem;                              /* Labels, Tags */
+  --fs-sm: 0.875rem;                             /* kleine Bedienelemente, Fuß */
+  --fs-base: 1rem;                               /* Kartentexte, Listen */
+  --fs-md: 1.0625rem;                            /* Fließtext */
+  --fs-lg: clamp(1.1rem, 1.8vw, 1.3rem);         /* Einleitungen */
+  --fs-lead: clamp(1.1rem, 2vw, 1.4rem);         /* Satz unter dem Namen */
+  --fs-xl: clamp(1.3rem, 2.2vw, 1.55rem);        /* H3 */
+  --fs-2xl: clamp(1.75rem, 3vw, 2.25rem);
+  --fs-3xl: clamp(2.2rem, 4.8vw, 3.25rem);       /* H2 */
+  --fs-4xl: clamp(2.2rem, 6vw, 4rem);
+  --fs-5xl: clamp(2.6rem, 7.5vw, 5.5rem);
+  --fs-hero: clamp(3.1rem, 11vw, 7.5rem);        /* Name im Hero */
 
   /* abgeleitet */
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
@@ -90,7 +104,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--sans);
-  font-size: 1.0625rem;
+  font-size: var(--fs-md);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -130,16 +144,16 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(3.1rem, 11vw, 7.5rem);
+  font-size: var(--fs-hero);
   letter-spacing: -0.03em;
 }
 
 h2 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: var(--fs-3xl);
 }
 
 h3 {
-  font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+  font-size: var(--fs-xl);
   line-height: 1.2;
 }
 
@@ -160,7 +174,7 @@ a:hover {
 /* kleines Label in Mono */
 .label {
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -178,7 +192,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 999px;
   background: color-mix(in srgb, var(--fg) 4%, transparent);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.14em;
 }
 
@@ -253,7 +267,7 @@ a:hover {
   background: color-mix(in srgb, var(--fg) 4%, transparent);
   color: var(--fg);
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
@@ -321,7 +335,7 @@ a:hover {
 .btn--small {
   min-height: 2.5rem;
   padding: 0.55rem 1.1rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
 }
 
 /*===== Navigation =====*/
@@ -407,7 +421,7 @@ a:hover {
   padding-inline: 0.7rem;
   border-radius: 999px;
   color: var(--mute);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   text-decoration: none;
   transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
@@ -440,7 +454,7 @@ a:hover {
   border-radius: 999px;
   color: var(--mute);
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -472,7 +486,7 @@ a:hover {
 
   .nav__links a {
     padding-inline: 0.85rem;
-    font-size: 0.92rem;
+    font-size: var(--fs-sm);
   }
 }
 
@@ -538,7 +552,7 @@ a:hover {
   max-width: 36ch;
   margin-top: clamp(1.25rem, 3vw, 2rem);
   color: var(--mute);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-size: var(--fs-lead);
   line-height: 1.5;
 }
 
@@ -598,7 +612,7 @@ a:hover {
   border-radius: var(--radius-s);
   background: color-mix(in srgb, var(--fg) 4%, transparent);
   color: color-mix(in srgb, var(--fg) 80%, var(--bg));
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -668,7 +682,7 @@ a:hover {
   gap: 1.25rem;
   max-width: 46rem;
   margin-inline: auto;
-  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  font-size: var(--fs-lg);
 }
 
 .prose p:first-child {
@@ -683,7 +697,7 @@ a:hover {
   display: grid;
   gap: 0.75rem;
   margin-top: 1.5rem;
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 @media (min-width: 700px) {
@@ -767,7 +781,7 @@ a:hover {
 
 .card__num {
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.1em;
   color: var(--mute);
 }
@@ -778,11 +792,11 @@ a:hover {
 
 .card p:not(.label) {
   color: color-mix(in srgb, var(--fg) 78%, var(--bg));
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 .card--wide p:not(.label) {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-size: var(--fs-md);
 }
 
 .tags {
@@ -800,7 +814,7 @@ a:hover {
   background: color-mix(in srgb, var(--fg) 3%, transparent);
   color: var(--mute);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -817,7 +831,7 @@ a:hover {
   gap: 0.35rem;
   min-height: 2.75rem;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
 }
 
 .card__links a::after {
@@ -839,7 +853,7 @@ a:hover {
   max-width: none;
   margin-top: 2rem;
   color: var(--mute);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   text-align: center;
 }
 
@@ -879,19 +893,19 @@ a:hover {
 }
 
 .timeline h3 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: var(--fs-xl);
 }
 
 .timeline__org {
   color: var(--fg);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
 }
 
 .timeline p:not(.label):not(.timeline__org) {
   margin-top: 0.35rem;
   color: color-mix(in srgb, var(--fg) 78%, var(--bg));
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 /*===== Kontakt als große Karte =====*/
@@ -909,14 +923,14 @@ a:hover {
 }
 
 .contact h2 {
-  font-size: clamp(2.1rem, 6vw, 4rem);
+  font-size: var(--fs-4xl);
   max-width: 18ch;
 }
 
 .contact__lead {
   margin-inline: auto;
   color: var(--mute);
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-size: var(--fs-lg);
 }
 
 .contact__actions {
@@ -933,7 +947,7 @@ a:hover {
   align-items: center;
   gap: 0.35rem;
   font-family: var(--mono);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--mute);
 }
 
@@ -995,7 +1009,7 @@ a:hover {
 
 .copy-mail__status {
   color: var(--accent);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 
 .contact__links {
@@ -1039,7 +1053,7 @@ a:hover {
   border-top: 1px solid var(--line);
   background: color-mix(in srgb, var(--fg) 2%, var(--bg));
   color: var(--mute);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 .footer {
@@ -1057,7 +1071,7 @@ a:hover {
 .footer__name {
   color: var(--fg);
   font-family: var(--head);
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   line-height: 1.2;
 }
 
@@ -1069,7 +1083,7 @@ a:hover {
   margin-bottom: 0.6rem;
   color: var(--fg);
   font-family: var(--sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -1124,7 +1138,7 @@ a:hover {
   border-radius: 999px;
   color: var(--mute);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   text-decoration: none;
   transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
@@ -1155,7 +1169,7 @@ a:hover {
 }
 
 .legal h1 {
-  font-size: clamp(2.3rem, 7vw, 4rem);
+  font-size: var(--fs-4xl);
   hyphens: manual;
 }
 
@@ -1170,13 +1184,13 @@ a:hover {
 }
 
 .legal h2 {
-  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  font-size: var(--fs-xl);
 }
 
 .legal p,
 .legal li {
   color: color-mix(in srgb, var(--fg) 82%, var(--bg));
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 .legal__list {
@@ -1206,7 +1220,7 @@ a:hover {
   border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--bg));
   border-radius: calc(var(--radius) / 2);
   background: color-mix(in srgb, var(--accent) 8%, var(--bg));
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
 }
 
 /* Platzhalter */
@@ -1271,7 +1285,8 @@ mark.ph {
 /* Seite blendet ein, beim Verlassen blendet sie aus und oben läuft ein Balken */
 @keyframes page-in {
   from {
-    opacity: 0;
+    /* nicht ganz 0, sonst zählt der Browser den Inhalt erst nach dem Einblenden als geladen */
+    opacity: 0.01;
     transform: translateY(10px);
   }
 }
@@ -1487,14 +1502,14 @@ html.is-leaving .site-footer {
 
   .nav__links a {
     padding-inline: 0.45rem;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
   }
 }
 
 @media (max-width: 480px) {
   .hero__label {
     padding-inline: 0.75rem;
-    font-size: 0.66rem;
+    font-size: var(--fs-xs);
     letter-spacing: 0.1em;
   }
 }
@@ -1504,7 +1519,7 @@ html.is-leaving .site-footer {
   max-width: 40ch;
   margin-top: 1rem;
   color: var(--fg);
-  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  font-size: var(--fs-md);
   line-height: 1.5;
 }
 
@@ -1562,7 +1577,7 @@ html.is-leaving .site-footer {
   }
 
   .legal:not(.legal--center) h1 {
-    font-size: clamp(2rem, 3.6vw, 3.2rem);
+    font-size: var(--fs-3xl);
   }
 
   .legal__head .legal-switch {
@@ -1713,7 +1728,7 @@ html.is-leaving .page-logo path {
     opacity: 0;
     visibility: hidden;
     color: var(--fg);
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     line-height: 1;
     text-decoration: none;
@@ -1739,5 +1754,56 @@ html.is-leaving .page-logo path {
 
   .nav__status:hover {
     background: color-mix(in srgb, var(--fg) 7%, transparent);
+  }
+}
+
+
+/*===== Lesefortschritt sitzt am unteren Rand der Menüleiste =====*/
+/* der Balken wandert mit der Leiste mit und folgt ihrer Breite (siehe Tag im HTML: .progress liegt im .nav) */
+.nav {
+  position: relative;
+}
+
+.progress {
+  position: absolute;
+  top: auto;
+  bottom: -1px;
+  left: 1.1rem;
+  right: 1.1rem;
+  z-index: 1;
+  height: 2px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress__bar {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/*===== Große und breite Bildschirme =====*/
+/* Die Grundschrift wächst stufenweise mit. Breiten (--wrap, --pill-w) und alle Schriften
+   sind in rem, sie skalieren also mit. Auf einem Bildschirm mit 3840 Pixeln Breite
+   ist die Seite so rund anderthalbmal so groß wie am Laptop. */
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 2400px) {
+  html {
+    font-size: 125%;
+  }
+}
+
+@media (min-width: 3000px) {
+  html {
+    font-size: 150%;
+  }
+}
+
+@media (min-width: 4200px) {
+  html {
+    font-size: 175%;
   }
 }

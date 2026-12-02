@@ -1,7 +1,7 @@
 /*===== Angebotsseite im Stil der Startseite =====*/
 .offer__title {
   max-width: 16ch;
-  font-size: clamp(2.6rem, 7.5vw, 5.5rem);
+  font-size: var(--fs-5xl);
 }
 
 @media (min-width: 900px) {
@@ -32,7 +32,7 @@
 
 .package h3 {
   margin-top: 0;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: var(--fs-2xl);
 }
 
 .card p.package__price {
@@ -41,7 +41,7 @@
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
   font-family: var(--head);
-  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  font-size: var(--fs-3xl);
   line-height: 1.1;
   max-width: none;
 }
@@ -49,7 +49,7 @@
 .package__list {
   display: grid;
   gap: 0.6rem;
-  font-size: 0.98rem;
+  font-size: var(--fs-base);
   color: color-mix(in srgb, var(--fg) 82%, var(--bg));
 }
 
@@ -75,13 +75,13 @@
   max-width: 60ch;
   margin: 1.75rem auto 0;
   color: var(--mute);
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
   text-align: center;
 }
 
 .packages__tax {
   margin: 1rem auto 0;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   text-align: center;
 }
 
@@ -92,7 +92,7 @@
   gap: 0.5rem 2rem;
   margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mute);
@@ -147,7 +147,7 @@
 }
 
 .care__item h3 {
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
 }
 
 /* hochzählende Preise */
@@ -179,7 +179,7 @@
 .care__price span:not(.count) {
   color: var(--mute);
   font-family: var(--sans);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .prose .care__price {
@@ -187,7 +187,7 @@
   border-bottom: 1px solid var(--line);
   color: var(--fg);
   font-family: var(--head);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
 }
 
 /*===== Ablauf =====*/
@@ -216,7 +216,7 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--fg) 6%, var(--bg));
   color: var(--fg);
-  font-size: 0.95rem;
+  font-size: var(--fs-base);
 }
 
 .steps li:first-child .card__num {
@@ -226,7 +226,7 @@
 
 .steps p {
   color: color-mix(in srgb, var(--fg) 78%, var(--bg));
-  font-size: 1rem;
+  font-size: var(--fs-base);
 }
 
 @media (min-width: 768px) {
@@ -265,7 +265,7 @@
   border-radius: 999px;
   color: var(--accent);
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -314,7 +314,7 @@
   min-height: 3.5rem;
   padding: 0.9rem 1.25rem;
   font-family: var(--sans);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   font-weight: 600;
   cursor: pointer;
   list-style: none;

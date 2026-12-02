@@ -12,6 +12,27 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
+    <link
+      rel="preload"
+      href="/fonts/Fraunces/Fraunces-opsz.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Inter/Inter_Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/JetBrainsMono/JetBrainsMono-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/css/index.css" />
     <link rel="icon" href="/assets/icons/svg/favicon.svg" type="image/svg+xml" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/png/favicon-32.png" />
@@ -38,8 +59,8 @@
         <div class="nav__end">
           <a class="btn btn--small nav__cta" href="/">Zur Startseite</a>
         </div>
+        <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
       </nav>
-      <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
     </header>
 
     <main id="inhalt" tabindex="-1">
