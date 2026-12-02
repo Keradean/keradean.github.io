@@ -594,13 +594,14 @@ a:hover {
 
 .marquee__track {
   display: flex;
-  gap: 0.75rem;
   width: max-content;
 }
 
+/* Abstand als Innenabstand statt gap: so ist die Hälfte der Spur exakt gleich breit und die Schleife springt nicht */
 .marquee__track ul {
   display: flex;
   gap: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 .chip {
@@ -615,15 +616,24 @@ a:hover {
   font-size: var(--fs-sm);
   font-weight: 500;
   white-space: nowrap;
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+/* das Band läuft immer weiter, ein Chip hebt sich beim Drüberfahren nur leicht ab */
+.chip:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--fg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .marquee__track {
     animation: marquee 45s linear infinite;
-  }
-
-  .marquee:hover .marquee__track {
-    animation-play-state: paused;
   }
 }
 
@@ -1848,4 +1858,19 @@ html.is-leaving .page-logo path {
 
 .label-ghost:not(.chip-ghost) {
   opacity: 0;
+}
+
+/*===== Mauslicht läuft unten weich aus =====*/
+.cursor-glow-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), transparent);
+}
+
+.cursor-glow-layer > .cursor-glow {
+  z-index: auto;
 }

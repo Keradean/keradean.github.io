@@ -110,9 +110,15 @@
     const glow = document.createElement("div");
     glow.className = "cursor-glow";
     glow.setAttribute("aria-hidden", "true");
-    hero.prepend(glow);
+    // eigene Ebene mit weichem Auslaufen am unteren Rand, kein harter Schnitt zum Kenntnisse-Band
+    const glowLayer = document.createElement("div");
+    glowLayer.className = "cursor-glow-layer";
+    glowLayer.setAttribute("aria-hidden", "true");
+    glowLayer.appendChild(glow);
+    hero.prepend(glowLayer);
 
     let x = 0, y = 0, tx = 0, ty = 0, running = false;
+    let cx = 0, cy = 0; // letzte Mausposition im Fenster
 
     const tick = () => {
       // zieht weich hinterher
@@ -129,9 +135,11 @@
     hero.addEventListener(
       "pointermove",
       (e) => {
+        cx = e.clientX;
+        cy = e.clientY;
         const box = hero.getBoundingClientRect();
-        tx = e.clientX - box.left;
-        ty = e.clientY - box.top;
+        tx = cx - box.left;
+        ty = cy - box.top;
         if (!glow.classList.contains("is-on")) {
           x = tx;
           y = ty;
@@ -146,6 +154,22 @@
     );
 
     hero.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
+
+    // Beim Scrollen ohne Mausbewegung bleibt der Schein an der Maus (Hero wandert, Maus nicht)
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!glow.classList.contains("is-on")) return;
+        const box = hero.getBoundingClientRect();
+        tx = cx - box.left;
+        ty = cy - box.top;
+        if (!running) {
+          running = true;
+          window.requestAnimationFrame(tick);
+        }
+      },
+      { passive: true }
+    );
   }
 
   // ===== Monogramm mit Tiefe =====
