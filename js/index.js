@@ -302,7 +302,7 @@
   const header = document.querySelector(".site-header");
 
   if (header) {
-    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
     window.addEventListener("scroll", onHeaderScroll, { passive: true });
     onHeaderScroll();
   }
@@ -397,8 +397,35 @@
   loader.innerHTML = "<span></span>";
   document.body.append(loader);
 
+  // DDC-Logo in der Mitte: zeichnet sich beim Verlassen, blendet auf der neuen Seite aus
+  const LEAVE_MS = 600; // so lange läuft die Animation, bevor die nächste Seite geladen wird
+  const logoSvg = document.querySelector(".nav__logo svg");
+  const veil = document.createElement("div");
+  veil.className = "page-logo";
+  veil.setAttribute("aria-hidden", "true");
+  if (logoSvg) veil.append(logoSvg.cloneNode(true));
+  document.body.append(veil);
+
+  let comingFromSite = false;
+  try {
+    comingFromSite = sessionStorage.getItem("ddc-nav") === "1";
+    sessionStorage.removeItem("ddc-nav");
+  } catch {
+    comingFromSite = false;
+  }
+
+  // kam man von einer Seite dieser Website, steht das gefüllte Logo kurz da und blendet aus
+  if (comingFromSite && !calm) {
+    veil.classList.add("is-entering");
+    // Timer statt Animationsframe, damit es auch in Hintergrund-Tabs weiterläuft
+    setTimeout(() => veil.classList.remove("is-entering"), 220);
+  }
+
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) root.classList.remove("is-leaving");
+    if (e.persisted) {
+      root.classList.remove("is-leaving");
+      veil.classList.remove("is-entering");
+    }
   });
 
   if (!calm) {
@@ -418,9 +445,14 @@
 
       e.preventDefault();
       root.classList.add("is-leaving");
+      try {
+        sessionStorage.setItem("ddc-nav", "1");
+      } catch {
+        /* ohne Speicher geht es auch, nur ohne Einblenden */
+      }
       setTimeout(() => {
         location.href = url.href;
-      }, 240);
+      }, LEAVE_MS);
     });
   }
 })();

@@ -1507,3 +1507,188 @@ html.is-leaving .site-footer {
   font-size: clamp(1rem, 1.6vw, 1.1rem);
   line-height: 1.5;
 }
+
+
+/*===== Mitlaufende Kopfspalte =====*/
+/* Ab Desktop steht die Überschrift links und läuft mit, bis der Abschnitt zu Ende ist */
+@media (min-width: 900px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .split > .section__head {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    justify-items: start;
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .split > .section__head h2 {
+    max-width: none;
+  }
+
+  .split .prose,
+  .split .timeline,
+  .split .faq {
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  /* Rechtstexte: Titel und Umschalter links, Abschnitte rechts */
+  .legal:not(.legal--center) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    max-width: calc(var(--wrap) + 2 * var(--gutter));
+  }
+
+  .legal:not(.legal--center) > .legal__head {
+    grid-column: 1;
+    grid-row: 1 / span 40;
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    justify-items: start;
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .legal:not(.legal--center) > :not(.legal__head) {
+    grid-column: 2;
+  }
+
+  .legal:not(.legal--center) h1 {
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
+  }
+
+  .legal__head .legal-switch {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+}
+
+.legal__head .legal-switch {
+  margin-top: 0.75rem;
+}
+
+/*===== Kopfleiste: oben flach, beim Scrollen wird sie zur Pille =====*/
+/* ganz oben fügt sie sich in die Seite ein, ab dem ersten Scrollen verwandelt sie sich.
+   js/index.js setzt dafür .is-scrolled am Header. */
+.nav {
+  max-width: var(--wrap);
+  padding: 0.45rem 0.1rem 0.4rem;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  backdrop-filter: blur(0px) saturate(1);
+  transition:
+    max-width 0.55s var(--ease),
+    padding 0.55s var(--ease),
+    background-color 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease),
+    backdrop-filter 0.4s var(--ease),
+    -webkit-backdrop-filter 0.4s var(--ease);
+}
+
+.nav__links {
+  border-top-color: transparent;
+  transition: border-color 0.4s var(--ease);
+}
+
+.site-header.is-scrolled .nav {
+  max-width: var(--pill-w);
+  padding: 0.45rem 0.6rem 0.4rem 0.9rem;
+  border-color: color-mix(in srgb, var(--fg) 18%, var(--bg));
+  background: color-mix(in srgb, #15161a 90%, transparent);
+  box-shadow: 0 10px 40px -14px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  animation: nav-settle 0.5s var(--ease);
+}
+
+.site-header.is-scrolled .nav__links {
+  border-top-color: var(--line);
+}
+
+@keyframes nav-settle {
+  from {
+    transform: translateY(-8px) scale(0.985);
+  }
+}
+
+/* ohne JavaScript bleibt die Pille immer sichtbar, sonst wäre der Text darunter schlecht lesbar */
+@media (scripting: none) {
+  .nav {
+    max-width: var(--pill-w);
+    padding: 0.45rem 0.6rem 0.4rem 0.9rem;
+    border-color: color-mix(in srgb, var(--fg) 18%, var(--bg));
+    background: color-mix(in srgb, #15161a 90%, transparent);
+    box-shadow: 0 10px 40px -14px rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav__links {
+    border-top-color: var(--line);
+  }
+}
+
+
+/*===== Seitenwechsel mit DDC-Logo =====*/
+.page-logo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.page-logo svg {
+  width: auto;
+  height: clamp(5rem, 14vh, 8rem);
+  fill: var(--fg);
+  overflow: visible;
+}
+
+.page-logo path {
+  stroke: var(--fg);
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+}
+
+/* beim Verlassen: Fläche blendet ein, Logo zeichnet sich */
+html.is-leaving .page-logo {
+  opacity: 1;
+  transition-duration: 0.2s;
+}
+
+html.is-leaving .page-logo path {
+  animation:
+    draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    fill-in 0.35s var(--ease) 0.4s forwards;
+}
+
+/* auf der neuen Seite: Logo steht gefüllt da und blendet dann aus */
+.page-logo.is-entering {
+  opacity: 1;
+  transition: none;
+}
+
+.page-logo.is-entering path {
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+  stroke-opacity: 0;
+}
