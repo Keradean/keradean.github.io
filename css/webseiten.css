@@ -1,6 +1,7 @@
+/*===== Angebotsseite im Stil der Startseite =====*/
 .offer__title {
   max-width: 16ch;
-  font-size: clamp(2.6rem, 7.5vw, 6rem);
+  font-size: clamp(2.6rem, 7.5vw, 5.5rem);
 }
 
 @media (min-width: 900px) {
@@ -25,6 +26,10 @@
   text-align: center;
 }
 
+.package > .label {
+  align-self: center;
+}
+
 .package h3 {
   margin-top: 0;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
@@ -35,8 +40,10 @@
   margin-top: 1.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  font-family: var(--serif);
-  font-size: 1.5rem;
+  font-family: var(--head);
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  max-width: none;
 }
 
 .package__list {
@@ -46,13 +53,9 @@
   color: color-mix(in srgb, var(--fg) 82%, var(--bg));
 }
 
-.package__list li {
-  position: relative;
-  padding-left: 1.35rem;
-}
-
 /* Häkchen in CSS */
 .package__list li {
+  position: relative;
   padding-left: 1.6rem;
 }
 
@@ -70,14 +73,22 @@
 
 .packages__note {
   max-width: 60ch;
-  margin-top: 1.75rem;
+  margin: 1.75rem auto 0;
   color: var(--mute);
   font-size: 0.95rem;
+  text-align: center;
+}
+
+.packages__tax {
+  margin: 1rem auto 0;
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .extras {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem 2rem;
   margin-top: 1rem;
   font-family: var(--mono);
@@ -89,6 +100,27 @@
 
 .extras__price {
   color: var(--fg);
+}
+
+/* mittlere Karte in Blau abgesetzt, wie die Preiskarte der Vorlage */
+.package--featured {
+  border-color: color-mix(in srgb, var(--blue-hi) 60%, var(--bg));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--blue) 42%, var(--bg)), color-mix(in srgb, var(--blue) 8%, var(--bg)) 75%),
+    var(--bg);
+  box-shadow: 0 20px 50px -24px rgba(74, 134, 224, 0.55), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+}
+
+.package--featured:hover {
+  border-color: var(--blue-hi);
+}
+
+.package--featured .label {
+  color: color-mix(in srgb, var(--fg) 85%, var(--bg));
+}
+
+.package--featured .package__list li::before {
+  border-color: #fff;
 }
 
 /*===== Wartung =====*/
@@ -118,16 +150,6 @@
   font-size: 1.5rem;
 }
 
-.packages__tax {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-}
-
-.card p.package__price {
-  font-size: clamp(2.25rem, 4vw, 2.75rem);
-  line-height: 1.1;
-}
-
 /* hochzählende Preise */
 .count {
   display: inline-block;
@@ -145,10 +167,10 @@
 }
 
 .package--featured .count.is-done {
-  animation-name: settle-dark;
+  animation-name: settle-soft;
 }
 
-@keyframes settle-dark {
+@keyframes settle-soft {
   0% { transform: scale(1); }
   40% { transform: scale(1.08); }
   100% { transform: scale(1); }
@@ -164,59 +186,42 @@
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--line);
   color: var(--fg);
-  font-family: var(--serif);
+  font-family: var(--head);
   font-size: 1.2rem;
 }
 
-/* mittlere Karte hell */
-.package--featured {
-  border-color: var(--fg);
-  background: var(--fg);
-  color: var(--bg);
-}
-
-.package--featured:hover {
-  border-color: var(--fg);
-  background: color-mix(in srgb, var(--fg) 92%, var(--bg));
-}
-
-.package--featured .label {
-  color: color-mix(in srgb, var(--bg) 70%, var(--fg));
-}
-
-.package--featured .package__list {
-  color: color-mix(in srgb, var(--bg) 85%, var(--fg));
-}
-
-.package--featured .package__list li::before {
-  border-color: var(--bg);
-}
-
-.package--featured p.package__price {
-  color: var(--bg);
-  border-top-color: color-mix(in srgb, var(--bg) 18%, var(--fg));
-}
-
-.package--featured :focus-visible {
-  outline-color: var(--bg);
-}
-
 /*===== Ablauf =====*/
+/* Nummern als Kreise, durch eine Linie verbunden */
 .steps {
+  position: relative;
   display: grid;
   gap: 2rem;
   counter-reset: step;
 }
 
 .steps li {
+  position: relative;
   display: grid;
+  justify-items: center;
   gap: 0.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+  text-align: center;
 }
 
-.steps li:first-child {
-  border-top-color: var(--accent);
+.steps .card__num {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+  color: var(--fg);
+  font-size: 0.95rem;
+}
+
+.steps li:first-child .card__num {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .steps p {
@@ -234,6 +239,21 @@
 @media (min-width: 1024px) {
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 1.75rem;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .steps .card__num {
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -266,13 +286,24 @@
   margin-top: 0.5rem;
 }
 
-/*===== FAQ =====*/
+/*===== FAQ als einzelne Karten =====*/
 .faq {
-  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.6rem;
+  max-width: 46rem;
+  margin-inline: auto;
 }
 
 .faq details {
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fg) 4%, transparent), color-mix(in srgb, var(--fg) 1%, transparent)), var(--bg);
+  transition: border-color 0.3s var(--ease);
+}
+
+.faq details:hover,
+.faq details[open] {
+  border-color: color-mix(in srgb, var(--fg) 22%, var(--bg));
 }
 
 .faq summary {
@@ -281,9 +312,10 @@
   align-items: center;
   gap: 1rem;
   min-height: 3.5rem;
-  padding-block: 1rem;
-  font-family: var(--serif);
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  padding: 0.9rem 1.25rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
   list-style: none;
 }
@@ -293,21 +325,23 @@
 }
 
 .faq summary::after {
-  content: "+";
+  content: "";
   flex: none;
-  color: var(--mute);
-  font-family: var(--mono);
-  font-size: 1.1rem;
-  transition: transform 0.3s var(--ease);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--mute);
+  border-bottom: 2px solid var(--mute);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease);
 }
 
 .faq details[open] summary::after {
-  transform: rotate(45deg);
-  color: var(--accent);
+  transform: rotate(225deg) translate(-2px, -2px);
+  border-color: var(--accent);
 }
 
 .faq details p {
-  padding-bottom: 1.25rem;
+  padding: 0 1.25rem 1.25rem;
   color: color-mix(in srgb, var(--fg) 78%, var(--bg));
 }
 

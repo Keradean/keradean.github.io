@@ -298,4 +298,129 @@
       }, 2500);
     });
   });
+  // ===== Kopfleiste wird beim Scrollen etwas dunkler =====
+  const header = document.querySelector(".site-header");
+
+  if (header) {
+    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onHeaderScroll, { passive: true });
+    onHeaderScroll();
+  }
+
+  // ===== Logo zeichnet sich neu, wenn man nach oben scrollt =====
+  // Werte oben anpassen: wie weit hoch, und wie lange Pause bis zum nächsten Mal
+  const LOGO_UP_DISTANCE = 160; // px nach oben, bevor es startet
+  const LOGO_COOLDOWN = 2500;   // ms
+  const logo = document.querySelector(".nav__logo");
+
+  if (logo && !calm) {
+    let lastY = window.scrollY;
+    let upDistance = 0;
+    let lastRun = -Infinity;
+
+    const redraw = () => {
+      logo.classList.remove("is-drawing");
+      void logo.getBoundingClientRect(); // Animation neu starten
+      logo.classList.add("is-drawing");
+      lastRun = performance.now();
+    };
+
+    logo.addEventListener("animationend", (e) => {
+      if (e.animationName === "fill-in") logo.classList.remove("is-drawing");
+    });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const y = window.scrollY;
+        const delta = y - lastY;
+        lastY = y;
+        if (delta < 0) {
+          upDistance += -delta;
+          // nur wenn man schon ein Stück unten war
+          if (upDistance >= LOGO_UP_DISTANCE && y > 200 && performance.now() - lastRun > LOGO_COOLDOWN) {
+            redraw();
+            upDistance = 0;
+          }
+        } else {
+          upDistance = 0;
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // ===== Buttons folgen dem Zeiger leicht, Karten bekommen einen Lichtfleck =====
+  // nur mit Maus und ohne "Bewegung reduzieren"
+  if (finePointer && !calm) {
+    const MAGNET = 0.18; // Anteil des Abstands zur Mitte
+    const MAX_PULL = 7;  // px
+
+    document.querySelectorAll(".btn").forEach((btn) => {
+      btn.addEventListener(
+        "pointermove",
+        (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          const clamp = (v) => Math.max(-MAX_PULL, Math.min(MAX_PULL, v));
+          btn.style.setProperty("--mx", `${clamp(dx * MAGNET)}px`);
+          btn.style.setProperty("--my", `${clamp(dy * MAGNET)}px`);
+        },
+        { passive: true }
+      );
+      btn.addEventListener("pointerleave", () => {
+        btn.style.removeProperty("--mx");
+        btn.style.removeProperty("--my");
+      });
+    });
+
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener(
+        "pointermove",
+        (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--px", `${e.clientX - r.left}px`);
+          card.style.setProperty("--py", `${e.clientY - r.top}px`);
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  // ===== Seitenwechsel =====
+  // Seite blendet aus, oben läuft ein Balken, dann geht es weiter.
+  // Alles andere (Anker, PDF, externe Links, Strg+Klick) bleibt wie im Browser.
+  const loader = document.createElement("div");
+  loader.className = "page-loader";
+  loader.setAttribute("aria-hidden", "true");
+  loader.innerHTML = "<span></span>";
+  document.body.append(loader);
+
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) root.classList.remove("is-leaving");
+  });
+
+  if (!calm) {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href]");
+      if (!a || e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (a.target && a.target !== "_self") return;
+      if (a.hasAttribute("download")) return;
+
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      if (!/^https?:$/.test(url.protocol)) return;
+      if (/\.(pdf|zip|png|jpe?g|webp|svg)$/i.test(url.pathname)) return;
+      // gleiche Seite, nur anderer Anker
+      if (url.pathname === location.pathname && url.search === location.search) return;
+
+      e.preventDefault();
+      root.classList.add("is-leaving");
+      setTimeout(() => {
+        location.href = url.href;
+      }, 240);
+    });
+  }
 })();
