@@ -1878,8 +1878,10 @@ html.is-leaving .page-logo path {
 
 @media (min-width: 768px) {
   /* gleich breite Außenspalten, dadurch liegt das Menü in der Mitte der Leiste und nicht links davon */
+  /* Menü mittig, solange rechts genug Platz ist. Wird die rechte Seite breiter (Chip), bekommt sie ihre volle
+     Breite und das Menü rückt etwas nach links, statt dass EN über Kontakt rutscht */
   .nav {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
   }
 
   .nav__end {
