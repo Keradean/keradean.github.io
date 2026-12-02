@@ -1874,3 +1874,19 @@ html.is-leaving .page-logo path {
 .cursor-glow-layer > .cursor-glow {
   z-index: auto;
 }
+
+/*===== Kopfleiste: Menü wirklich mittig, weniger Abstand nach oben =====*/
+.site-header {
+  padding-top: 0.4rem;
+}
+
+@media (min-width: 768px) {
+  /* gleich breite Außenspalten, dadurch liegt das Menü in der Mitte der Leiste und nicht links davon */
+  .nav {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .nav__end {
+    justify-self: end;
+  }
+}
