@@ -1760,6 +1760,11 @@ html.is-leaving .page-logo path {
     transition-delay: 0s;
   }
 
+  /* beim Landen des Labels erscheint der Chip ohne Überblenden, sonst steht der Text kurz doppelt da */
+  .site-header.chip-snap .nav__status {
+    transition: none;
+  }
+
   .nav__status:hover {
     background: color-mix(in srgb, var(--fg) 7%, transparent);
   }
@@ -1878,10 +1883,9 @@ html.is-leaving .page-logo path {
 
 @media (min-width: 768px) {
   /* gleich breite Außenspalten, dadurch liegt das Menü in der Mitte der Leiste und nicht links davon */
-  /* Menü mittig, solange rechts genug Platz ist. Wird die rechte Seite breiter (Chip), bekommt sie ihre volle
-     Breite und das Menü rückt etwas nach links, statt dass EN über Kontakt rutscht */
+  /* Menü liegt mittig zwischen Logo und rechtem Block, die Abstände links und rechts sind gleich groß */
   .nav {
-    grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 
   .nav__end {

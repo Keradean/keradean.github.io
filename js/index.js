@@ -434,7 +434,12 @@
       }
       flying = true;
       if (forward) heroLabel.classList.add("is-docked");
-      else header.classList.remove("chip-on");
+      else {
+        // Chip verschwindet sofort, die fliegende Kopie übernimmt an derselben Stelle
+        header.classList.add("chip-snap");
+        header.classList.remove("chip-on");
+        setTimeout(() => header.classList.remove("chip-snap"), 80);
+      }
 
       const from = { cx: pos.cx, cy: pos.cy, w: pos.w };
       const t0 = performance.now();
@@ -454,13 +459,14 @@
           e,
           forward
         );
-        if (forward && t > 0.9) header.classList.add("chip-on");
         if (t < 1) {
           requestAnimationFrame(step);
         } else {
           if (forward) {
-            // kurz überlappen lassen, damit nichts aufblitzt
-            setTimeout(() => { if (my === token) hideGhosts(); }, 300);
+            // Chip und Kopie wechseln im selben Moment, nichts steht doppelt da
+            header.classList.add("chip-snap", "chip-on");
+            hideGhosts();
+            setTimeout(() => header.classList.remove("chip-snap"), 80);
           } else {
             hideGhosts();
             heroLabel.classList.remove("is-docked");
