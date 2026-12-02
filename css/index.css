@@ -1812,12 +1812,9 @@ html.is-leaving .page-logo path {
 
 
 /*===== Label fliegt beim Scrollen aus dem Hero in die Kopfleiste =====*/
-.hero__label {
-  transition: opacity 0.2s var(--ease);
-}
-
+/* visibility statt opacity: die Einblend-Animation (rise, fill both) hält opacity sonst auf 1 fest */
 .hero__label.is-docked {
-  opacity: 0;
+  visibility: hidden;
 }
 
 .label-ghost {
