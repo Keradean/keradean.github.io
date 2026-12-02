@@ -335,7 +335,8 @@
   }
 
   // ===== Label "Ab sofort verfügbar" fliegt beim Scrollen in die Kopfleiste =====
-  // Nur ab 900 px Breite, dort gibt es den Chip in der Leiste
+  // Nur ab 900 px Breite, dort gibt es den Chip in der Leiste.
+  // Unterwegs wird die Label-Optik (Mono, Großbuchstaben) weich in die Chip-Optik (Inter) überblendet.
   const FLY_MS = 750;
   const heroLabel = document.querySelector(".hero__label");
   const chip = document.querySelector(".nav__status");
@@ -344,46 +345,68 @@
   if (header && heroLabel && chip) {
     let docked = false;
     let token = 0;
-    let ghost = null;
-    let pos = null; // {x, y, s} der fliegenden Kopie
+    let gLabel = null; // fliegende Kopie in Label-Optik
+    let gChip = null;  // fliegende Kopie in Chip-Optik
+    let pos = null;    // {cx, cy, w}: Mitte und angezeigte Breite
     let chipRect = null; // letzte Lage des Chips, solange er offen ist
+    let flying = false;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
     const rememberChip = () => {
       if (header.classList.contains("is-scrolled")) {
         const r = chip.getBoundingClientRect();
-        if (r.width > 20) chipRect = { left: r.left, top: r.top, width: r.width };
+        if (r.width > 20) chipRect = { left: r.left, top: r.top, width: r.width, height: r.height };
       }
     };
-    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const centerOf = (r) => ({ cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width });
 
-    const setPos = (p) => {
+    const build = () => {
+      if (gLabel) return;
+      gLabel = heroLabel.cloneNode(true);
+      gLabel.classList.add("label-ghost");
+      gChip = document.createElement("span");
+      gChip.className = "label-ghost chip-ghost";
+      gChip.innerHTML = '<span class="dot" aria-hidden="true"></span>' + chip.textContent.trim();
+      [gLabel, gChip].forEach((g) => {
+        g.setAttribute("aria-hidden", "true");
+        document.body.appendChild(g);
+      });
+    };
+
+    const draw = (p, t, forward) => {
       pos = p;
-      ghost.style.transform = "translate(" + p.x + "px," + p.y + "px) scale(" + p.s + ")";
+      const w0 = heroLabel.offsetWidth;
+      const h0 = heroLabel.offsetHeight;
+      const cw = gChip.offsetWidth;
+      const ch = gChip.offsetHeight;
+      // vorwärts: erst Label, dann Chip; rückwärts umgekehrt
+      const mix = clamp01((forward ? t : 1 - t) * 1.6 - 0.3); // 0 = Label, 1 = Chip
+      const s1 = p.w / w0;
+      const s2 = p.w / cw;
+      gLabel.style.transform = "translate(" + (p.cx - (w0 * s1) / 2) + "px," + (p.cy - (h0 * s1) / 2) + "px) scale(" + s1 + ")";
+      gChip.style.transform = "translate(" + (p.cx - (cw * s2) / 2) + "px," + (p.cy - (ch * s2) / 2) + "px) scale(" + s2 + ")";
+      gLabel.style.opacity = String(1 - mix);
+      gChip.style.opacity = String(mix);
+    };
+
+    const hideGhosts = () => {
+      flying = false;
+      if (gLabel) { gLabel.style.opacity = "0"; gChip.style.opacity = "0"; }
     };
 
     const fly = (forward) => {
       const my = ++token;
-      const w0 = heroLabel.offsetWidth;
-      const h0 = heroLabel.offsetHeight;
-      if (!ghost) {
-        ghost = heroLabel.cloneNode(true);
-        ghost.classList.add("label-ghost");
-        ghost.setAttribute("aria-hidden", "true");
-        document.body.appendChild(ghost);
-      }
-      ghost.style.width = w0 + "px";
-      ghost.style.height = h0 + "px";
-      ghost.style.opacity = "1";
-      ghost.hidden = false;
-
-      if (!pos || !ghost.isConnected || ghost.dataset.live !== "1") {
+      build();
+      if (!flying) {
         const r = forward ? heroLabel.getBoundingClientRect() : chipRect || chip.getBoundingClientRect();
-        setPos({ x: r.left, y: r.top, s: r.width / w0 });
+        pos = centerOf(r);
       }
-      ghost.dataset.live = "1";
+      flying = true;
       if (forward) heroLabel.classList.add("is-docked");
       else header.classList.remove("chip-on");
 
-      const from = { x: pos.x, y: pos.y, s: pos.s };
+      const from = { cx: pos.cx, cy: pos.cy, w: pos.w };
       const t0 = performance.now();
       const step = (now) => {
         if (my !== token) return;
@@ -391,20 +414,27 @@
         const e = ease(t);
         if (forward) rememberChip();
         const target = forward ? chipRect || chip.getBoundingClientRect() : heroLabel.getBoundingClientRect();
-        const to = { x: target.left, y: target.top, s: target.width / w0 };
-        setPos({
-          x: from.x + (to.x - from.x) * e,
-          y: from.y + (to.y - from.y) * e,
-          s: from.s + (to.s - from.s) * e,
-        });
-        if (forward && t > 0.8) header.classList.add("chip-on");
-        ghost.style.opacity = t > 0.8 ? String(1 - (t - 0.8) / 0.2) : "1";
+        const to = centerOf(target);
+        draw(
+          {
+            cx: from.cx + (to.cx - from.cx) * e,
+            cy: from.cy + (to.cy - from.cy) * e,
+            w: from.w + (to.w - from.w) * e,
+          },
+          e,
+          forward
+        );
+        if (forward && t > 0.9) header.classList.add("chip-on");
         if (t < 1) {
           requestAnimationFrame(step);
         } else {
-          ghost.hidden = true;
-          ghost.dataset.live = "0";
-          if (!forward) heroLabel.classList.remove("is-docked");
+          if (forward) {
+            // kurz überlappen lassen, damit nichts aufblitzt
+            setTimeout(() => { if (my === token) hideGhosts(); }, 300);
+          } else {
+            hideGhosts();
+            heroLabel.classList.remove("is-docked");
+          }
         }
       };
       requestAnimationFrame(step);
@@ -412,7 +442,7 @@
 
     const instant = (on) => {
       token++;
-      if (ghost) { ghost.hidden = true; ghost.dataset.live = "0"; }
+      hideGhosts();
       heroLabel.classList.toggle("is-docked", on);
       header.classList.toggle("chip-on", on);
     };
