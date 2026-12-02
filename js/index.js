@@ -377,11 +377,16 @@
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
+    // Ziel des Flugs: rechts neben dem Lebenslauf-Button, in der Endgröße des Chips.
+    // Der Chip selbst wächst beim Scrollen erst auf, daher wird sein Platz hier berechnet.
+    const cta = document.querySelector(".nav__cta");
     const rememberChip = () => {
-      if (header.classList.contains("is-scrolled")) {
-        const r = chip.getBoundingClientRect();
-        if (r.width > 20) chipRect = { left: r.left, top: r.top, width: r.width, height: r.height };
-      }
+      if (!cta || !header.classList.contains("is-scrolled")) return;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const gap = parseFloat(getComputedStyle(chip.parentElement).columnGap) || 0;
+      const fw = chip.scrollWidth + 1.6 * rem + 2;
+      const c = cta.getBoundingClientRect();
+      chipRect = { left: c.left - gap - fw, top: c.top + c.height / 2 - 1.125 * rem, width: fw, height: 2.25 * rem };
     };
     const centerOf = (r) => ({ cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width });
 
