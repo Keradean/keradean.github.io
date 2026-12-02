@@ -384,7 +384,9 @@
       if (!cta || !header.classList.contains("is-scrolled")) return;
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       const gap = parseFloat(getComputedStyle(chip.parentElement).columnGap) || 0;
-      const fw = chip.scrollWidth + 1.6 * rem + 2;
+      const cs = getComputedStyle(chip);
+      // scrollWidth enthält den gerade laufenden Innenabstand, der wird durch den Endwert (2 × 0,8 rem) ersetzt
+      const fw = chip.scrollWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1.6 * rem + 2;
       const c = cta.getBoundingClientRect();
       chipRect = { left: c.left - gap - fw, top: c.top + c.height / 2 - 1.125 * rem, width: fw, height: 2.25 * rem };
     };
