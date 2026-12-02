@@ -386,8 +386,9 @@
       const s2 = p.w / cw;
       gLabel.style.transform = "translate(" + (p.cx - (w0 * s1) / 2) + "px," + (p.cy - (h0 * s1) / 2) + "px) scale(" + s1 + ")";
       gChip.style.transform = "translate(" + (p.cx - (cw * s2) / 2) + "px," + (p.cy - (ch * s2) / 2) + "px) scale(" + s2 + ")";
-      gLabel.style.opacity = String(1 - mix);
-      gChip.style.opacity = String(mix);
+      // beide Kopien liegen deckend übereinander, so wird es unterwegs nie blass oder unsichtbar
+      gLabel.style.opacity = String(clamp01(2 - mix * 2));
+      gChip.style.opacity = String(clamp01(mix * 2));
     };
 
     const hideGhosts = () => {
@@ -438,6 +439,15 @@
         }
       };
       requestAnimationFrame(step);
+      // Sicherung: wird der Tab gedrosselt, soll das Label trotzdem nie versteckt bleiben
+      if (!forward) {
+        setTimeout(() => {
+          if (my === token && flying) {
+            hideGhosts();
+            heroLabel.classList.remove("is-docked");
+          }
+        }, FLY_MS + 150);
+      }
     };
 
     const instant = (on) => {
@@ -452,9 +462,8 @@
       const want = window.scrollY > 12 && wide.matches;
       if (want === docked) return;
       docked = want;
-      // Hochscrollen: kein Rückflug, das Label ist einfach wieder im Hero da
-      if (calm || !want) instant(want);
-      else fly(true);
+      if (calm) instant(want);
+      else fly(want);
     };
 
     window.addEventListener("scroll", onDock, { passive: true });
