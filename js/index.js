@@ -359,12 +359,12 @@
   }
 
   // ===== Label "Ab sofort verfügbar" fliegt beim Scrollen in die Kopfleiste =====
-  // Nur ab 900 px Breite, dort gibt es den Chip in der Leiste.
+  // Nur ab 1200 px Breite, dort gibt es den Chip in der Leiste.
   // Unterwegs wird die Label-Optik (Mono, Großbuchstaben) weich in die Chip-Optik (Inter) überblendet.
   const FLY_MS = 750;
   const heroLabel = document.querySelector(".hero__label");
   const chip = document.querySelector(".nav__status");
-  const wide = window.matchMedia("(min-width: 900px)");
+  const wide = window.matchMedia("(min-width: 1200px)");
 
   if (header && heroLabel && chip) {
     let docked = false;

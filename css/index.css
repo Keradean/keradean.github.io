@@ -15,7 +15,7 @@
   --sans: "Inter", system-ui, sans-serif;
   --head: var(--serif);   /* für Inter in Überschriften: var(--sans) */
   --wrap: 70rem;          /* = 1120px bei 16px, wächst mit der Grundschrift */
-  --pill-w: 62rem;
+  --pill-w: 70rem; /* so breit wie der Inhalt, damit das Menü mit Chip mittig bleibt */
   --radius: 1.25rem;
   --radius-s: 0.75rem;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -1718,7 +1718,7 @@ html.is-leaving .page-logo path {
   display: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .nav__status {
     display: inline-flex;
     align-items: center;
@@ -1883,9 +1883,9 @@ html.is-leaving .page-logo path {
 
 @media (min-width: 768px) {
   /* gleich breite Außenspalten, dadurch liegt das Menü in der Mitte der Leiste und nicht links davon */
-  /* Menü liegt mittig zwischen Logo und rechtem Block, die Abstände links und rechts sind gleich groß */
+  /* gleich breite Außenspalten: das Menü liegt genau in der Mitte der Leiste */
   .nav {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
 
   .nav__end {
