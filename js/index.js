@@ -196,6 +196,33 @@
     });
   }
 
+  // ===== Hero-Monogramm zeichnet sich neu, wenn man zum Anfang zurückscrollt =====
+  // wie beim Laden: erst die Umrisse, dann die Füllung
+  const heroMark = hero ? hero.querySelector(".hero__mark") : null;
+
+  if (heroMark && !calm && "IntersectionObserver" in window) {
+    const markPaths = [...heroMark.querySelectorAll("path")];
+    let wasAway = false;
+
+    const redrawMark = () => {
+      markPaths.forEach((path) => (path.style.animation = "none"));
+      void heroMark.getBoundingClientRect(); // Animation neu starten
+      markPaths.forEach((path) => (path.style.animation = ""));
+    };
+
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio === 0) {
+          wasAway = true;
+        } else if (wasAway && entry.intersectionRatio >= 0.4) {
+          wasAway = false;
+          redrawMark();
+        }
+      },
+      { threshold: [0, 0.4] }
+    ).observe(heroMark);
+  }
+
   // ===== Preise hochzählen =====
   // ohne JS steht der echte Preis im HTML
   const counters = document.querySelectorAll(".count[data-to]");
