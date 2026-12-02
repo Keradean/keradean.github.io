@@ -334,6 +334,103 @@
     onHeaderScroll();
   }
 
+  // ===== Label "Ab sofort verfügbar" fliegt beim Scrollen in die Kopfleiste =====
+  // Nur ab 900 px Breite, dort gibt es den Chip in der Leiste
+  const FLY_MS = 750;
+  const heroLabel = document.querySelector(".hero__label");
+  const chip = document.querySelector(".nav__status");
+  const wide = window.matchMedia("(min-width: 900px)");
+
+  if (header && heroLabel && chip) {
+    let docked = false;
+    let token = 0;
+    let ghost = null;
+    let pos = null; // {x, y, s} der fliegenden Kopie
+    let chipRect = null; // letzte Lage des Chips, solange er offen ist
+    const rememberChip = () => {
+      if (header.classList.contains("is-scrolled")) {
+        const r = chip.getBoundingClientRect();
+        if (r.width > 20) chipRect = { left: r.left, top: r.top, width: r.width };
+      }
+    };
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+    const setPos = (p) => {
+      pos = p;
+      ghost.style.transform = "translate(" + p.x + "px," + p.y + "px) scale(" + p.s + ")";
+    };
+
+    const fly = (forward) => {
+      const my = ++token;
+      const w0 = heroLabel.offsetWidth;
+      const h0 = heroLabel.offsetHeight;
+      if (!ghost) {
+        ghost = heroLabel.cloneNode(true);
+        ghost.classList.add("label-ghost");
+        ghost.setAttribute("aria-hidden", "true");
+        document.body.appendChild(ghost);
+      }
+      ghost.style.width = w0 + "px";
+      ghost.style.height = h0 + "px";
+      ghost.style.opacity = "1";
+      ghost.hidden = false;
+
+      if (!pos || !ghost.isConnected || ghost.dataset.live !== "1") {
+        const r = forward ? heroLabel.getBoundingClientRect() : chipRect || chip.getBoundingClientRect();
+        setPos({ x: r.left, y: r.top, s: r.width / w0 });
+      }
+      ghost.dataset.live = "1";
+      if (forward) heroLabel.classList.add("is-docked");
+      else header.classList.remove("chip-on");
+
+      const from = { x: pos.x, y: pos.y, s: pos.s };
+      const t0 = performance.now();
+      const step = (now) => {
+        if (my !== token) return;
+        const t = Math.min(1, (now - t0) / FLY_MS);
+        const e = ease(t);
+        if (forward) rememberChip();
+        const target = forward ? chipRect || chip.getBoundingClientRect() : heroLabel.getBoundingClientRect();
+        const to = { x: target.left, y: target.top, s: target.width / w0 };
+        setPos({
+          x: from.x + (to.x - from.x) * e,
+          y: from.y + (to.y - from.y) * e,
+          s: from.s + (to.s - from.s) * e,
+        });
+        if (forward && t > 0.8) header.classList.add("chip-on");
+        ghost.style.opacity = t > 0.8 ? String(1 - (t - 0.8) / 0.2) : "1";
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          ghost.hidden = true;
+          ghost.dataset.live = "0";
+          if (!forward) heroLabel.classList.remove("is-docked");
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const instant = (on) => {
+      token++;
+      if (ghost) { ghost.hidden = true; ghost.dataset.live = "0"; }
+      heroLabel.classList.toggle("is-docked", on);
+      header.classList.toggle("chip-on", on);
+    };
+
+    const onDock = () => {
+      if (docked) rememberChip();
+      const want = window.scrollY > 12 && wide.matches;
+      if (want === docked) return;
+      docked = want;
+      if (calm) instant(want);
+      else fly(want);
+    };
+
+    window.addEventListener("scroll", onDock, { passive: true });
+    wide.addEventListener("change", () => { docked = false; instant(false); onDock(); });
+    if (window.scrollY > 12 && wide.matches) { docked = true; instant(true); }
+  }
+
   // ===== Logo zeichnet sich neu, wenn man nach oben scrollt =====
   // Werte oben anpassen: wie weit hoch, und wie lange Pause bis zum nächsten Mal
   const LOGO_UP_DISTANCE = 160; // px nach oben, bevor es startet

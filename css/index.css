@@ -1735,18 +1735,20 @@ html.is-leaving .page-logo path {
     white-space: nowrap;
     min-height: 2.25rem;
     transition:
-      max-width 0.5s var(--ease),
-      padding 0.5s var(--ease),
-      opacity 0.35s var(--ease),
+      opacity 0.3s var(--ease),
       border-color 0.3s var(--ease),
       background-color 0.3s var(--ease),
-      visibility 0s linear 0.5s;
+      visibility 0s linear 0.3s;
   }
 
+  /* Platz wird beim Scrollen frei, sichtbar wird der Chip erst, wenn das Label aus dem Hero angekommen ist (.chip-on, siehe js/index.js) */
   .site-header.is-scrolled .nav__status {
     max-width: 14rem;
     padding-inline: 0.8rem;
     border-color: var(--line);
+  }
+
+  .site-header.is-scrolled.chip-on .nav__status {
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
@@ -1806,4 +1808,26 @@ html.is-leaving .page-logo path {
   html {
     font-size: 175%;
   }
+}
+
+
+/*===== Label fliegt beim Scrollen aus dem Hero in die Kopfleiste =====*/
+.hero__label {
+  transition: opacity 0.2s var(--ease);
+}
+
+.hero__label.is-docked {
+  opacity: 0;
+}
+
+.label-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  margin: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  white-space: nowrap;
 }
