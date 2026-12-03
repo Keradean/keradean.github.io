@@ -552,7 +552,7 @@ a:hover {
 .hero__lead {
   max-width: 36ch;
   margin-top: clamp(1.25rem, 3vw, 2rem);
-  color: var(--mute);
+  color: color-mix(in srgb, var(--fg) 90%, var(--bg));
   font-size: var(--fs-lead);
   line-height: 1.5;
 }
@@ -1529,7 +1529,7 @@ html.is-leaving .site-footer {
 .hero__goal {
   max-width: 40ch;
   margin-top: 1rem;
-  color: var(--fg);
+  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
   font-size: var(--fs-md);
   line-height: 1.5;
 }
@@ -1910,4 +1910,29 @@ html.is-leaving .page-logo path {
 .chip:hover {
   border-color: color-mix(in srgb, var(--signal) 60%, var(--line));
   background: color-mix(in srgb, var(--signal) 8%, transparent);
+}
+
+/*===== Breite Projektkarte: Text links, Technik als Liste rechts =====*/
+/* so bleibt die Karte am Rechner auch ohne Bild ausgewogen */
+@media (min-width: 900px) {
+  .card--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(2rem, 6vw, 4.5rem);
+    align-items: start;
+  }
+
+  .card--wide > .card__kind,
+  .card--wide > h3,
+  .card--wide > p {
+    grid-column: 1;
+  }
+
+  .card--wide > .tags {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: center;
+  }
 }
