@@ -108,7 +108,7 @@
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--blue) 42%, var(--bg)), color-mix(in srgb, var(--blue) 8%, var(--bg)) 75%),
     var(--bg);
-  box-shadow: 0 20px 50px -24px rgba(74, 134, 224, 0.55), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--blue-hi) 55%, transparent), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
 }
 
 .package--featured:hover {
