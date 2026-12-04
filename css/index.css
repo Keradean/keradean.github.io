@@ -892,6 +892,20 @@ a:hover {
   height: auto;
 }
 
+.shot__link {
+  display: block;
+}
+
+@media (hover: hover) {
+  .shot__link img {
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .shot__link:hover img {
+    opacity: 0.85;
+  }
+}
+
 /* Fallstudie: großes Fenster neben dem Text */
 .card__body {
   display: flex;
