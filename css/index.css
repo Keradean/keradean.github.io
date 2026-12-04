@@ -831,6 +831,128 @@ a:hover {
   font-size: var(--fs-md);
 }
 
+/* Projektkarten: je eine eigene Farbe (Linie oben, zarter Schein, Label) */
+.cards--projects > .card {
+  --tone: var(--accent);
+  background:
+    radial-gradient(70% 110% at 0% 0%, color-mix(in srgb, var(--tone) 10%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--fg) 5%, transparent), color-mix(in srgb, var(--fg) 1.5%, transparent)),
+    var(--bg);
+}
+
+.cards--projects > .tone-gh { --tone: #6fcf97; } /* Green Horizons */
+.cards--projects > .tone-kk { --tone: var(--accent); } /* KickoffKit */
+.cards--projects > .tone-cg { --tone: #e06fc0; } /* CANARYGRAVE */
+.cards--projects > .tone-wl { --tone: var(--signal); } /* why.Lars */
+.cards--projects > .tone-hs { --tone: #4fc4c0; } /* Heimserver */
+.cards--projects > .tone-ds { --tone: #a99bf5; } /* diese Seite */
+
+.cards--projects > .card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  /* folgt der runden Kartenform, nur der oberste Streifen bleibt sichtbar */
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--tone), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 2px no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% 2px no-repeat;
+  pointer-events: none;
+}
+
+.cards--projects > .card::before {
+  background: radial-gradient(380px circle at var(--px, 50%) var(--py, 0%), color-mix(in srgb, var(--tone) 16%, transparent), transparent 60%);
+}
+
+.cards--projects > .card .card__kind {
+  color: color-mix(in srgb, var(--tone) 75%, var(--fg));
+}
+
+/* Screenshot im Browserfenster */
+.shot {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.shot__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+}
+
+.shot__bar i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 18%, var(--bg));
+}
+
+.shot__bar span {
+  margin-left: 0.6rem;
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Fallstudie: großes Fenster neben dem Text */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .cards--projects > .card--case {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  /* Label steht über beiden Spalten */
+  .cards--projects > .card--case > .card__kind {
+    grid-column: 1 / -1;
+    margin-bottom: -0.5rem;
+  }
+}
+
+/* eigenes Monogramm neben dem Titel */
+.card__title--mark {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.card__mark {
+  width: auto;
+  height: 2.75rem;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--tone, var(--accent)) 40%, transparent));
+}
+
+/* Logo des Kunden statt Screenshot */
+.card__logo {
+  align-self: flex-start;
+  display: block;
+  width: min(14rem, 65%);
+  height: auto;
+  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--tone, var(--accent)) 45%, transparent));
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
