@@ -293,15 +293,18 @@ a:hover {
   transition: transform 0.7s var(--ease);
 }
 
-.btn:hover {
-  border-color: color-mix(in srgb, var(--fg) 35%, var(--bg));
-  background: var(--card-hover);
-  transform: translateY(-2px);
-  text-decoration: none;
-}
+/* Hover-Bewegung nur mit Maus, auf Touch bleibt sonst der Zustand nach dem Tippen hängen */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    border-color: color-mix(in srgb, var(--fg) 35%, var(--bg));
+    background: var(--card-hover);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
 
-.btn:hover::before {
-  transform: translateX(120%);
+  .btn:hover::before {
+    transform: translateX(120%);
+  }
 }
 
 .btn:active {
@@ -316,10 +319,12 @@ a:hover {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 24px -12px color-mix(in srgb, var(--blue-hi) 70%, transparent);
 }
 
-.btn--primary:hover {
-  border-color: var(--blue-hi);
-  background: linear-gradient(180deg, var(--blue-hi), var(--blue));
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 14px 34px -10px color-mix(in srgb, var(--blue-hi) 85%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover {
+    border-color: var(--blue-hi);
+    background: linear-gradient(180deg, var(--blue-hi), var(--blue));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 14px 34px -10px color-mix(in srgb, var(--blue-hi) 85%, transparent);
+  }
 }
 
 /* kleiner Pfeil, der beim Hover nach rechts rutscht */
@@ -329,12 +334,14 @@ a:hover {
   transition: transform 0.3s var(--ease);
 }
 
-.btn--primary:not(.btn--small):hover::after {
-  transform: translateX(4px);
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:not(.btn--small):hover::after {
+    transform: translateX(4px);
+  }
 }
 
 .btn--small {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.55rem 1.1rem;
   font-size: var(--fs-sm);
 }
@@ -416,6 +423,7 @@ a:hover {
 }
 
 .nav__links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 2.5rem;
@@ -426,6 +434,14 @@ a:hover {
   font-weight: 500;
   text-decoration: none;
   transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+/* Tippfläche 44 px hoch, ohne dass die Leiste größer wird */
+.nav__links a::after,
+.nav__lang::after {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
 }
 
 .nav__links a:hover {
@@ -448,6 +464,7 @@ a:hover {
 }
 
 .nav__lang {
+  position: relative;
   display: inline-grid;
   place-items: center;
   min-width: 2.75rem;
@@ -625,11 +642,13 @@ a:hover {
 }
 
 /* das Band läuft immer weiter, ein Chip hebt sich beim Drüberfahren nur leicht ab */
-.chip:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--fg);
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--fg);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -758,9 +777,9 @@ a:hover {
     var(--bg);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
   transition:
-    transform 0.45s var(--ease),
-    background-color 0.45s var(--ease),
-    border-color 0.45s var(--ease);
+    transform 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 
 /* Lichtfleck folgt dem Zeiger (--px, --py setzt js/index.js) */
@@ -781,13 +800,15 @@ a:hover {
   z-index: 1;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--fg) 22%, var(--bg));
-}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--fg) 22%, var(--bg));
+  }
 
-.card:hover::before {
-  opacity: 1;
+  .card:hover::before {
+    opacity: 1;
+  }
 }
 
 .card__num {
@@ -851,8 +872,10 @@ a:hover {
   transition: transform 0.3s var(--ease);
 }
 
-.card__links a:hover::after {
-  transform: translate(2px, -2px);
+@media (hover: hover) and (pointer: fine) {
+  .card__links a:hover::after {
+    transform: translate(2px, -2px);
+  }
 }
 
 .more {
@@ -970,8 +993,8 @@ a:hover {
 .copy-mail {
   display: inline-grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -1052,10 +1075,12 @@ a:hover {
   font-weight: 400;
 }
 
-.contact__links a:hover {
-  border-color: color-mix(in srgb, var(--fg) 35%, var(--bg));
-  background: var(--card-hover);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .contact__links a:hover {
+    border-color: color-mix(in srgb, var(--fg) 35%, var(--bg));
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
 }
 
 /*===== Footer =====*/
@@ -1107,7 +1132,7 @@ a:hover {
 .footer a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   color: var(--mute);
   text-decoration: none;
   transition: color 0.25s var(--ease), transform 0.25s var(--ease);
@@ -1450,9 +1475,9 @@ html.is-leaving .site-footer {
     transition:
       opacity 0.6s var(--ease) var(--delay, 0s),
       translate 0.6s var(--ease) var(--delay, 0s),
-      transform 0.45s var(--ease),
-      background-color 0.45s var(--ease),
-      border-color 0.45s var(--ease);
+      transform 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
   }
 
   /* dreifache Klasse, damit sie die Liste oben schlägt */
@@ -1907,9 +1932,11 @@ html.is-leaving .page-logo path {
 }
 
 /* Kenntnisse-Chips: beim Drüberfahren leicht orange */
-.chip:hover {
-  border-color: color-mix(in srgb, var(--signal) 60%, var(--line));
-  background: color-mix(in srgb, var(--signal) 8%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover {
+    border-color: color-mix(in srgb, var(--signal) 60%, var(--line));
+    background: color-mix(in srgb, var(--signal) 8%, transparent);
+  }
 }
 
 /*===== Breite Projektkarte: Text links, Technik als Liste rechts =====*/
