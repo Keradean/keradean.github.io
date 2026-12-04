@@ -398,21 +398,6 @@ a:hover {
   overflow: visible;
 }
 
-/* Logo zeichnet sich neu, wenn man nach oben scrollt (js/index.js setzt die Klasse) */
-@media (prefers-reduced-motion: no-preference) {
-  .nav__logo.is-drawing path {
-    stroke: var(--fg);
-    stroke-width: 1.4;
-    vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    fill-opacity: 0;
-    animation:
-      draw 1s cubic-bezier(0.65, 0, 0.35, 1) forwards,
-      fill-in 0.6s var(--ease) 0.8s forwards;
-  }
-}
-
 .nav__links {
   grid-area: links;
   display: flex;

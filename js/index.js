@@ -511,49 +511,6 @@
     if (window.scrollY > 12 && wide.matches) { docked = true; instant(true); }
   }
 
-  // ===== Logo zeichnet sich neu, wenn man nach oben scrollt =====
-  // Werte oben anpassen: wie weit hoch, und wie lange Pause bis zum nächsten Mal
-  const LOGO_UP_DISTANCE = 160; // px nach oben, bevor es startet
-  const LOGO_COOLDOWN = 2500;   // ms
-  const logo = document.querySelector(".nav__logo");
-
-  if (logo && !calm) {
-    let lastY = window.scrollY;
-    let upDistance = 0;
-    let lastRun = -Infinity;
-
-    const redraw = () => {
-      logo.classList.remove("is-drawing");
-      void logo.getBoundingClientRect(); // Animation neu starten
-      logo.classList.add("is-drawing");
-      lastRun = performance.now();
-    };
-
-    logo.addEventListener("animationend", (e) => {
-      if (e.animationName === "fill-in") logo.classList.remove("is-drawing");
-    });
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        const y = window.scrollY;
-        const delta = y - lastY;
-        lastY = y;
-        if (delta < 0) {
-          upDistance += -delta;
-          // nur wenn man schon ein Stück unten war
-          if (upDistance >= LOGO_UP_DISTANCE && y > 200 && performance.now() - lastRun > LOGO_COOLDOWN) {
-            redraw();
-            upDistance = 0;
-          }
-        } else {
-          upDistance = 0;
-        }
-      },
-      { passive: true }
-    );
-  }
-
   // ===== Buttons folgen dem Zeiger leicht, Karten bekommen einen Lichtfleck =====
   // nur mit Maus und ohne "Bewegung reduzieren"
   if (finePointer && !calm) {
