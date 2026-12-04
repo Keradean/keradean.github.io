@@ -1792,18 +1792,6 @@ html.is-leaving .site-footer {
   border-top-color: var(--line);
 }
 
-/* Kopfleiste fährt beim Runterscrollen weg, beim Hochscrollen kommt sie zurück (.nav-hidden setzt js/index.js).
-   Mit Tastaturfokus in der Leiste bleibt sie sichtbar. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .site-header {
-    transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .site-header.nav-hidden:not(:focus-within) {
-    translate: 0 -140%;
-  }
-}
-
 /* ohne JavaScript bleibt die Pille immer sichtbar, sonst wäre der Text darunter schlecht lesbar */
 @media (scripting: none) {
   .nav {

@@ -356,17 +356,7 @@
   const header = document.querySelector(".site-header");
 
   if (header) {
-    // Kopfleiste fährt beim Runterscrollen weg und beim Hochscrollen sofort wieder herein
-    let lastY = window.scrollY;
-    const onHeaderScroll = () => {
-      const y = window.scrollY;
-      header.classList.toggle("is-scrolled", y > 12);
-      const delta = y - lastY;
-      if (Math.abs(delta) > 6) {
-        header.classList.toggle("nav-hidden", delta > 0 && y > 400);
-        lastY = y;
-      }
-    };
+    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
     window.addEventListener("scroll", onHeaderScroll, { passive: true });
     onHeaderScroll();
   }
