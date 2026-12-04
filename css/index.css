@@ -1587,16 +1587,19 @@ html.is-leaving .site-footer {
     .packages__note
   ) {
     opacity: 0;
-    translate: 0 20px;
+    translate: 0 48px;
+    scale: 0.96;
     transition:
-      opacity 0.6s var(--ease) var(--delay, 0s),
-      translate 0.6s var(--ease) var(--delay, 0s);
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
+      translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
+      scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s);
   }
 
   .cards > li.card {
     transition:
-      opacity 0.6s var(--ease) var(--delay, 0s),
-      translate 0.6s var(--ease) var(--delay, 0s),
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
+      translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
+      scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
       transform 0.25s var(--ease),
       background-color 0.25s var(--ease),
       border-color 0.25s var(--ease);
@@ -1606,6 +1609,7 @@ html.is-leaving .site-footer {
   .is-visible.is-visible.is-visible {
     opacity: 1;
     translate: none;
+    scale: none;
   }
 }
 
@@ -1786,6 +1790,18 @@ html.is-leaving .site-footer {
 
 .site-header.is-scrolled .nav__links {
   border-top-color: var(--line);
+}
+
+/* Kopfleiste fährt beim Runterscrollen weg, beim Hochscrollen kommt sie zurück (.nav-hidden setzt js/index.js).
+   Mit Tastaturfokus in der Leiste bleibt sie sichtbar. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .site-header.nav-hidden:not(:focus-within) {
+    translate: 0 -140%;
+  }
 }
 
 /* ohne JavaScript bleibt die Pille immer sichtbar, sonst wäre der Text darunter schlecht lesbar */

@@ -23,7 +23,7 @@
   revealItems.forEach((el) => {
     const siblings = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
     const i = siblings.indexOf(el);
-    if (i > 0) el.style.setProperty("--delay", `${Math.min(i, 4) * 60}ms`);
+    if (i > 0) el.style.setProperty("--delay", `${Math.min(i, 5) * 90}ms`);
   });
 
   if (!("IntersectionObserver" in window)) {
@@ -34,7 +34,10 @@
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
+          } else if (entry.boundingClientRect.top > 0) {
+            // unten aus dem Bild gescrollt (man scrollt hoch): zurücksetzen, beim nächsten Mal steigt es wieder auf.
+            // Oben herausgescrollte Elemente bleiben sichtbar.
+            entry.target.classList.remove("is-visible");
           }
         }
       },
@@ -353,7 +356,17 @@
   const header = document.querySelector(".site-header");
 
   if (header) {
-    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    // Kopfleiste fährt beim Runterscrollen weg und beim Hochscrollen sofort wieder herein
+    let lastY = window.scrollY;
+    const onHeaderScroll = () => {
+      const y = window.scrollY;
+      header.classList.toggle("is-scrolled", y > 12);
+      const delta = y - lastY;
+      if (Math.abs(delta) > 6) {
+        header.classList.toggle("nav-hidden", delta > 0 && y > 400);
+        lastY = y;
+      }
+    };
     window.addEventListener("scroll", onHeaderScroll, { passive: true });
     onHeaderScroll();
   }
