@@ -855,6 +855,7 @@ a:hover {
 
 /* Screenshot im Browserfenster */
 .shot {
+  position: relative;
   margin: 0;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -886,7 +887,8 @@ a:hover {
   letter-spacing: 0.04em;
 }
 
-.shot img {
+.shot img,
+.shot video {
   display: block;
   width: 100%;
   height: auto;
@@ -894,6 +896,41 @@ a:hover {
 
 .shot__link {
   display: block;
+}
+
+/* Pause-Knopf für den Screencast, erst mit JavaScript sichtbar */
+.shot__toggle {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.shot__toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.7rem;
+  height: 0.8rem;
+  background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%);
+}
+
+.shot__toggle.is-paused::before {
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.shot__toggle[hidden] {
+  display: none;
 }
 
 @media (hover: hover) {

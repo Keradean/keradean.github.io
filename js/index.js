@@ -511,6 +511,37 @@
     if (window.scrollY > 12 && wide.matches) { docked = true; instant(true); }
   }
 
+  // ===== Screencast auf der why.Lars-Karte =====
+  // läuft nur im Sichtbereich, nicht bei "Bewegung reduzieren" oder Datensparmodus, lässt sich anhalten
+  document.querySelectorAll(".shot__video").forEach((video) => {
+    const button = video.closest(".shot")?.querySelector(".shot__toggle");
+    if (!button || calm || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
+
+    let wanted = true;
+    let visible = false;
+    const sync = () => {
+      if (wanted && visible) video.play().catch(() => {});
+      else video.pause();
+    };
+    const label = () => {
+      button.classList.toggle("is-paused", !wanted);
+      button.setAttribute("aria-label", wanted ? button.dataset.pause : button.dataset.play);
+    };
+
+    button.addEventListener("click", () => {
+      wanted = !wanted;
+      label();
+      sync();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.3 }).observe(video);
+
+    button.hidden = false;
+    label();
+  });
+
   // ===== Buttons folgen dem Zeiger leicht, Karten bekommen einen Lichtfleck =====
   // nur mit Maus und ohne "Bewegung reduzieren"
   if (finePointer && !calm) {
