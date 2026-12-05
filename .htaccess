@@ -27,7 +27,7 @@ ErrorDocument 403 /404.html
 </IfModule>
 
 # ===== Cache =====
-# HTML immer prüfen, CSS/JS 1 Stunde, Fonts und Bilder lange
+# HTML immer prüfen, CSS/JS 1 Stunde, Fonts, Bilder und Videos lange
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
@@ -38,7 +38,7 @@ ErrorDocument 403 /404.html
   <FilesMatch "\.(woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.(png|webp|svg|ico)$">
+  <FilesMatch "\.(png|webp|svg|ico|mp4|webm)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>

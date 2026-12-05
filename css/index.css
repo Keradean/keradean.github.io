@@ -6,7 +6,7 @@
   --blue: #004afd;        /* Electric Blue, Fläche für Hauptbuttons, weiß darauf etwa 6 zu 1 (als Text zu dunkel, dafür gibt es --accent) */
   --blue-hi: #1f5cff;
   --signal: #ff7a2f;      /* Signal-Orange, kleiner warmer Farbtupfer (Punkte, Balken, Auswahl), Kontrast auf dem Hintergrund etwa 7 zu 1 */
-  --mute: color-mix(in srgb, var(--fg) 55%, var(--bg));
+  --mute: color-mix(in srgb, var(--fg) 57%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 12%, var(--bg));
   --card: color-mix(in srgb, var(--fg) 4%, var(--bg));
   --card-hover: color-mix(in srgb, var(--fg) 8%, var(--bg));
