@@ -1,59 +1,76 @@
 (() => {
   const root = document.documentElement;
 
+  // Werte, die an mehreren Stellen gelten
+  const HEADER_SCROLL_PX = 12; // ab dieser Scrolltiefe gilt die Kopfleiste als gescrollt
+  const NAV_FLAG_KEY = "ddc-nav"; // merkt sich einen Seitenwechsel innerhalb der Website
+  const ENTER_FADE_MS = 220; // so lange steht das Logo nach einem Seitenwechsel
+
+  // Gemeinsame Abfragen für mehrere Abschnitte
+  const FLY_MS = 750;
+  const LEAVE_MS = 600; // so lange läuft die Animation, bevor die nächste Seite geladen wird
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = document.querySelector(".hero");
+  const header = document.querySelector(".site-header");
+
   // ===== Einblenden beim Scrollen =====
   // Liste muss zur Liste in css/index.css passen
-  const REVEAL = [
-    ".reveal",
-    ".section__head > .label",
-    ".prose > *",
-    ".cards > li",
-    ".timeline > li",
-    ".steps > li",
-    ".faq details",
-    ".more",
-    ".contact__lead",
-    ".contact__actions",
-    ".contact__links",
-    ".packages__note",
-  ].join(",");
-  const revealItems = document.querySelectorAll(REVEAL);
+  const initReveal = () => {
+    const REVEAL = [
+      ".reveal",
+      ".section__head > .label",
+      ".prose > *",
+      ".cards > li",
+      ".timeline > li",
+      ".steps > li",
+      ".faq details",
+      ".more",
+      ".contact__lead",
+      ".contact__actions",
+      ".contact__links",
+      ".packages__note",
+    ].join(",");
+    const revealItems = document.querySelectorAll(REVEAL);
 
-  // Karten nacheinander einblenden
-  revealItems.forEach((el) => {
-    const siblings = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
-    const i = siblings.indexOf(el);
-    if (i > 0) el.style.setProperty("--delay", `${Math.min(i, 5) * 90}ms`);
-  });
+    // Karten nacheinander einblenden
+    revealItems.forEach((el) => {
+      const siblings = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
+      const i = siblings.indexOf(el);
+      if (i > 0) el.style.setProperty("--delay", `${Math.min(i, 5) * 90}ms`);
+    });
 
-  if (!("IntersectionObserver" in window)) {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
-  } else {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-          } else if (entry.boundingClientRect.top > 0) {
-            // unten aus dem Bild gescrollt (man scrollt hoch): zurücksetzen, beim nächsten Mal steigt es wieder auf.
-            // Oben herausgescrollte Elemente bleiben sichtbar.
-            entry.target.classList.remove("is-visible");
+    if (!("IntersectionObserver" in window)) {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            } else if (entry.boundingClientRect.top > 0) {
+              // unten aus dem Bild gescrollt (man scrollt hoch): zurücksetzen, beim nächsten Mal steigt es wieder auf.
+              // Oben herausgescrollte Elemente bleiben sichtbar.
+              entry.target.classList.remove("is-visible");
+            }
           }
-        }
-      },
-      { rootMargin: "0px 0px -4% 0px", threshold: 0.05 }
-    );
+        },
+        { rootMargin: "0px 0px -4% 0px", threshold: 0.05 }
+      );
 
-    revealItems.forEach((el) => revealObserver.observe(el));
-  }
+      revealItems.forEach((el) => revealObserver.observe(el));
+    }
+  };
 
   // ===== Aktiver Link in der Navigation =====
-  const navLinks = [...document.querySelectorAll(".nav__links a[href^='#']")];
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  const initNavHighlight = () => {
+    const navLinks = [...document.querySelectorAll(".nav__links a[href^='#']")];
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
 
-  if ("IntersectionObserver" in window && sections.length) {
+    if (!("IntersectionObserver" in window) || !sections.length) return;
+
     const setActive = (id) => {
       navLinks.forEach((link) => {
         if (link.getAttribute("href") === `#${id}`) {
@@ -75,12 +92,14 @@
     );
 
     sections.forEach((section) => navObserver.observe(section));
-  }
+  };
 
   // ===== Lesefortschritt =====
-  const bar = document.querySelector(".progress__bar");
+  const initProgress = () => {
+    const bar = document.querySelector(".progress__bar");
 
-  if (bar) {
+    if (!bar) return;
+
     let ticking = false;
 
     const update = () => {
@@ -100,16 +119,13 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     onScroll();
-  }
+  };
 
   // ===== Lichtschein am Mauszeiger =====
   // nur mit Maus und ohne "Bewegung reduzieren"
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const initCursorGlow = () => {
+    if (!hero || !finePointer || prefersReducedMotion) return;
 
-  const hero = document.querySelector(".hero");
-
-  if (hero && finePointer && !calm) {
     const glow = document.createElement("div");
     glow.className = "cursor-glow";
     glow.setAttribute("aria-hidden", "true");
@@ -173,13 +189,15 @@
       },
       { passive: true }
     );
-  }
+  };
 
   // ===== Monogramm mit Tiefe =====
   // jeder Buchstabe bewegt sich unterschiedlich stark (data-depth)
-  const layers = hero ? [...hero.querySelectorAll(".mark__layer")] : [];
+  const initMonogramDepth = () => {
+    const layers = hero ? [...hero.querySelectorAll(".mark__layer")] : [];
 
-  if (layers.length && finePointer && !calm) {
+    if (!layers.length || !finePointer || prefersReducedMotion) return;
+
     const strength = 60; // max. Verschiebung
     let nx = 0, ny = 0, cx = 0, cy = 0, moving = false;
 
@@ -221,19 +239,21 @@
       ny = 0;
       start();
     });
-  }
+  };
 
   // ===== Hero-Monogramm zeichnet sich neu, wenn man zum Anfang zurückscrollt =====
   // wie beim Laden: erst die Umrisse, dann die Füllung
-  const heroMark = hero ? hero.querySelector(".hero__mark") : null;
+  const initMarkRedraw = () => {
+    const heroMark = hero ? hero.querySelector(".hero__mark") : null;
 
-  if (heroMark && !calm && "IntersectionObserver" in window) {
+    if (!heroMark || prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
     const markPaths = [...heroMark.querySelectorAll("path")];
     let wasAway = false;
 
     const redrawMark = () => {
       markPaths.forEach((path) => (path.style.animation = "none"));
-      void heroMark.getBoundingClientRect(); // Animation neu starten
+      void heroMark.getBoundingClientRect(); // erzwingt Layout, sonst startet die Animation nach dem Zurücksetzen nicht neu
       markPaths.forEach((path) => (path.style.animation = ""));
     };
 
@@ -248,14 +268,15 @@
       },
       { threshold: [0, 0.4] }
     ).observe(heroMark);
-  }
+  };
 
   // ===== Preise hochzählen =====
   // ohne JS steht der echte Preis im HTML
-  const counters = document.querySelectorAll(".count[data-to]");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const initPriceCounters = () => {
+    const counters = document.querySelectorAll(".count[data-to]");
 
-  if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
+    if (!counters.length || !("IntersectionObserver" in window) || prefersReducedMotion) return;
+
     const format = new Intl.NumberFormat("de-DE");
     const easeOut = (t) => 1 - Math.pow(1 - t, 4);
 
@@ -300,76 +321,80 @@
       el.textContent = "0";
       countObserver.observe(el);
     });
-  }
+  };
 
   // ===== E-Mail-Adresse kopieren =====
   // für Leute ohne Mailprogramm, Icon erscheint nur mit JS
-  const copyButtons = document.querySelectorAll(".copy-mail[data-copy]");
+  const initCopyMail = () => {
+    const copyButtons = document.querySelectorAll(".copy-mail[data-copy]");
 
-  // Fallback für ältere Browser
-  const legacyCopy = (node) => {
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-    try {
-      return document.execCommand("copy");
-    } catch {
-      return false;
-    }
+    // Fallback für ältere Browser
+    const legacyCopy = (node) => {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try {
+        return document.execCommand("copy");
+      } catch {
+        return false;
+      }
+    };
+
+    copyButtons.forEach((btn) => {
+      const status = btn.parentElement.querySelector(".copy-mail__status");
+      const mail = btn.parentElement.querySelector(".contact__mail-text");
+      let timer;
+      btn.hidden = false;
+
+      btn.addEventListener("click", async () => {
+        let ok = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            ok = true;
+          } catch {
+            ok = false;
+          }
+        }
+        if (!ok && mail) ok = legacyCopy(mail);
+
+        if (status) {
+          status.textContent = ok
+            ? btn.dataset.copied || "Kopiert"
+            : btn.dataset.failed || "Markiert, bitte Strg+C";
+        }
+        btn.classList.toggle("is-copied", ok);
+
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (status) status.textContent = "";
+          btn.classList.remove("is-copied");
+        }, 2500);
+      });
+    });
   };
 
-  copyButtons.forEach((btn) => {
-    const status = btn.parentElement.querySelector(".copy-mail__status");
-    const mail = btn.parentElement.querySelector(".contact__mail-text");
-    let timer;
-    btn.hidden = false;
-
-    btn.addEventListener("click", async () => {
-      let ok = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(btn.dataset.copy);
-          ok = true;
-        } catch {
-          ok = false;
-        }
-      }
-      if (!ok && mail) ok = legacyCopy(mail);
-
-      if (status) {
-        status.textContent = ok
-          ? btn.dataset.copied || "Kopiert"
-          : btn.dataset.failed || "Markiert, bitte Strg+C";
-      }
-      btn.classList.toggle("is-copied", ok);
-
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (status) status.textContent = "";
-        btn.classList.remove("is-copied");
-      }, 2500);
-    });
-  });
   // ===== Kopfleiste wird beim Scrollen etwas dunkler =====
-  const header = document.querySelector(".site-header");
+  const initHeaderScrolled = () => {
+    if (!header) return;
 
-  if (header) {
-    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+    const onHeaderScroll = () => header.classList.toggle("is-scrolled", window.scrollY > HEADER_SCROLL_PX);
     window.addEventListener("scroll", onHeaderScroll, { passive: true });
     onHeaderScroll();
-  }
+  };
 
   // ===== Label "Ab sofort verfügbar" fliegt beim Scrollen in die Kopfleiste =====
   // Nur ab 1200 px Breite, dort gibt es den Chip in der Leiste.
   // Unterwegs wird die Label-Optik (Mono, Großbuchstaben) weich in die Chip-Optik (Inter) überblendet.
-  const FLY_MS = 750;
-  const heroLabel = document.querySelector(".hero__label");
-  const chip = document.querySelector(".nav__status");
-  const wide = window.matchMedia("(min-width: 1200px)");
+  const initLabelDock = () => {
+    const heroLabel = document.querySelector(".hero__label");
+    const chip = document.querySelector(".nav__status");
+    const wide = window.matchMedia("(min-width: 1200px)");
 
-  if (header && heroLabel && chip) {
+    if (!header || !heroLabel || !chip) return;
+
     let docked = false;
     let token = 0;
     let gLabel = null; // fliegende Kopie in Label-Optik
@@ -499,52 +524,56 @@
 
     const onDock = () => {
       if (docked) rememberChip();
-      const want = window.scrollY > 12 && wide.matches;
+      const want = window.scrollY > HEADER_SCROLL_PX && wide.matches;
       if (want === docked) return;
       docked = want;
-      if (calm) instant(want);
+      if (prefersReducedMotion) instant(want);
       else fly(want);
     };
 
     window.addEventListener("scroll", onDock, { passive: true });
     wide.addEventListener("change", () => { docked = false; instant(false); onDock(); });
-    if (window.scrollY > 12 && wide.matches) { docked = true; instant(true); }
-  }
+    if (window.scrollY > HEADER_SCROLL_PX && wide.matches) { docked = true; instant(true); }
+  };
 
   // ===== Screencast auf der why.Lars-Karte =====
   // läuft nur im Sichtbereich, nicht bei "Bewegung reduzieren" oder Datensparmodus, lässt sich anhalten
-  document.querySelectorAll(".shot__video").forEach((video) => {
-    const button = video.closest(".shot")?.querySelector(".shot__toggle");
-    if (!button || calm || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
+  const initScreencast = () => {
+    document.querySelectorAll(".shot__video").forEach((video) => {
+      const button = video.closest(".shot")?.querySelector(".shot__toggle");
+      if (!button || prefersReducedMotion || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
 
-    let wanted = true;
-    let visible = false;
-    const sync = () => {
-      if (wanted && visible) video.play().catch(() => {});
-      else video.pause();
-    };
-    const label = () => {
-      button.classList.toggle("is-paused", !wanted);
-      button.setAttribute("aria-label", wanted ? button.dataset.pause : button.dataset.play);
-    };
+      let wanted = true;
+      let visible = false;
+      const sync = () => {
+        if (wanted && visible) video.play().catch(() => {});
+        else video.pause();
+      };
+      const label = () => {
+        button.classList.toggle("is-paused", !wanted);
+        button.setAttribute("aria-label", wanted ? button.dataset.pause : button.dataset.play);
+      };
 
-    button.addEventListener("click", () => {
-      wanted = !wanted;
+      button.addEventListener("click", () => {
+        wanted = !wanted;
+        label();
+        sync();
+      });
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }, { threshold: 0.3 }).observe(video);
+
+      button.hidden = false;
       label();
-      sync();
     });
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    }, { threshold: 0.3 }).observe(video);
-
-    button.hidden = false;
-    label();
-  });
+  };
 
   // ===== Buttons folgen dem Zeiger leicht, Karten bekommen einen Lichtfleck =====
   // nur mit Maus und ohne "Bewegung reduzieren"
-  if (finePointer && !calm) {
+  const initPointerEffects = () => {
+    if (!finePointer || prefersReducedMotion) return;
+
     const MAGNET = 0.18; // Anteil des Abstands zur Mitte
     const MAX_PULL = 7;  // px
 
@@ -578,73 +607,89 @@
         { passive: true }
       );
     });
-  }
+  };
 
   // ===== Seitenwechsel =====
   // Seite blendet aus, oben läuft ein Balken, dann geht es weiter.
   // Alles andere (Anker, PDF, externe Links, Strg+Klick) bleibt wie im Browser.
-  const loader = document.createElement("div");
-  loader.className = "page-loader";
-  loader.setAttribute("aria-hidden", "true");
-  loader.innerHTML = "<span></span>";
-  document.body.append(loader);
+  const initPageTransition = () => {
+    const loader = document.createElement("div");
+    loader.className = "page-loader";
+    loader.setAttribute("aria-hidden", "true");
+    loader.innerHTML = "<span></span>";
+    document.body.append(loader);
 
-  // DDC-Logo in der Mitte: zeichnet sich beim Verlassen, blendet auf der neuen Seite aus
-  const LEAVE_MS = 600; // so lange läuft die Animation, bevor die nächste Seite geladen wird
-  const logoSvg = document.querySelector(".nav__logo svg");
-  const veil = document.createElement("div");
-  veil.className = "page-logo";
-  veil.setAttribute("aria-hidden", "true");
-  if (logoSvg) veil.append(logoSvg.cloneNode(true));
-  document.body.append(veil);
+    // DDC-Logo in der Mitte: zeichnet sich beim Verlassen, blendet auf der neuen Seite aus
+    const logoSvg = document.querySelector(".nav__logo svg");
+    const veil = document.createElement("div");
+    veil.className = "page-logo";
+    veil.setAttribute("aria-hidden", "true");
+    if (logoSvg) veil.append(logoSvg.cloneNode(true));
+    document.body.append(veil);
 
-  let comingFromSite = false;
-  try {
-    comingFromSite = sessionStorage.getItem("ddc-nav") === "1";
-    sessionStorage.removeItem("ddc-nav");
-  } catch {
-    comingFromSite = false;
-  }
-
-  // kam man von einer Seite dieser Website, steht das gefüllte Logo kurz da und blendet aus
-  if (comingFromSite && !calm) {
-    veil.classList.add("is-entering");
-    // Timer statt Animationsframe, damit es auch in Hintergrund-Tabs weiterläuft
-    setTimeout(() => veil.classList.remove("is-entering"), 220);
-  }
-
-  window.addEventListener("pageshow", (e) => {
-    if (e.persisted) {
-      root.classList.remove("is-leaving");
-      veil.classList.remove("is-entering");
+    let comingFromSite = false;
+    try {
+      comingFromSite = sessionStorage.getItem(NAV_FLAG_KEY) === "1";
+      sessionStorage.removeItem(NAV_FLAG_KEY);
+    } catch {
+      // Speicher gesperrt: bleibt bei false
     }
-  });
 
-  if (!calm) {
-    document.addEventListener("click", (e) => {
-      const a = e.target.closest("a[href]");
-      if (!a || e.defaultPrevented || e.button !== 0) return;
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (a.target && a.target !== "_self") return;
-      if (a.hasAttribute("download")) return;
+    // kam man von einer Seite dieser Website, steht das gefüllte Logo kurz da und blendet aus
+    if (comingFromSite && !prefersReducedMotion) {
+      veil.classList.add("is-entering");
+      // Timer statt Animationsframe, damit es auch in Hintergrund-Tabs weiterläuft
+      setTimeout(() => veil.classList.remove("is-entering"), ENTER_FADE_MS);
+    }
 
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin) return;
-      if (!/^https?:$/.test(url.protocol)) return;
-      if (/\.(pdf|zip|png|jpe?g|webp|svg)$/i.test(url.pathname)) return;
-      // gleiche Seite, nur anderer Anker
-      if (url.pathname === location.pathname && url.search === location.search) return;
-
-      e.preventDefault();
-      root.classList.add("is-leaving");
-      try {
-        sessionStorage.setItem("ddc-nav", "1");
-      } catch {
-        /* ohne Speicher geht es auch, nur ohne Einblenden */
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        root.classList.remove("is-leaving");
+        veil.classList.remove("is-entering");
       }
-      setTimeout(() => {
-        location.href = url.href;
-      }, LEAVE_MS);
     });
-  }
+
+    if (!prefersReducedMotion) {
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.button !== 0) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target && a.target !== "_self") return;
+        if (a.hasAttribute("download")) return;
+
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin) return;
+        if (!/^https?:$/.test(url.protocol)) return;
+        if (/\.(pdf|zip|png|jpe?g|webp|svg)$/i.test(url.pathname)) return;
+        // gleiche Seite, nur anderer Anker
+        if (url.pathname === location.pathname && url.search === location.search) return;
+
+        e.preventDefault();
+        root.classList.add("is-leaving");
+        try {
+          sessionStorage.setItem(NAV_FLAG_KEY, "1");
+        } catch {
+          /* ohne Speicher geht es auch, nur ohne Einblenden */
+        }
+        setTimeout(() => {
+          location.href = url.href;
+        }, LEAVE_MS);
+      });
+    }
+  };
+
+  // ===== Start, Reihenfolge wie bisher =====
+  initReveal();
+  initNavHighlight();
+  initProgress();
+  initCursorGlow();
+  initMonogramDepth();
+  initMarkRedraw();
+  initPriceCounters();
+  initCopyMail();
+  initHeaderScrolled();
+  initLabelDock();
+  initScreencast();
+  initPointerEffects();
+  initPageTransition();
 })();

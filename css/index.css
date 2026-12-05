@@ -16,8 +16,13 @@
   --sans: "Inter", system-ui, sans-serif;
   --head: var(--serif);   /* für Inter in Überschriften: var(--sans) */
   --wrap: 70rem;          /* = 1120px bei 16px, wächst mit der Grundschrift */
-  --pill-w: 70rem; /* so breit wie der Inhalt, damit das Menü mit Chip mittig bleibt */
+  --pill-w: var(--wrap); /* so breit wie der Inhalt, damit das Menü mit Chip mittig bleibt */
   --radius: 1.25rem;
+  --fg-soft: color-mix(in srgb, var(--fg) 78%, var(--bg));        /* Fließtext, etwas leiser als --fg */
+  --surface-faint: color-mix(in srgb, var(--fg) 4%, transparent);  /* ganz zarte Fläche */
+  --line-strong: color-mix(in srgb, var(--fg) 18%, var(--bg));     /* deutliche Linie */
+  --nav-solid: color-mix(in srgb, #15171d 90%, transparent);       /* Navigationsfläche */
+  --radius-pill: 999px;
   --radius-s: 0.75rem;
   --ease: cubic-bezier(.2, .8, .2, 1);
 
@@ -191,8 +196,8 @@ a:hover {
   gap: 0.55rem;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--surface-faint);
   font-size: var(--fs-xs);
   letter-spacing: 0.14em;
 }
@@ -220,7 +225,7 @@ a:hover {
   left: 0.75rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--fg);
   color: var(--bg);
   font-weight: 600;
@@ -264,8 +269,8 @@ a:hover {
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--surface-faint);
   color: var(--fg);
   font-family: var(--sans);
   font-size: var(--fs-base);
@@ -366,21 +371,11 @@ a:hover {
   align-items: center;
   gap: 0.15rem 0.5rem;
   width: 100%;
-  max-width: var(--pill-w);
   margin-inline: auto;
-  padding: 0.45rem 0.6rem 0.4rem 0.9rem;
+  position: relative; /* der Lesefortschritt (.progress) sitzt am unteren Rand der Leiste */
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(1.3);
-  backdrop-filter: blur(16px) saturate(1.3);
-  box-shadow: 0 10px 40px -14px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-
-.site-header.is-scrolled .nav {
-  background: color-mix(in srgb, #15171d 90%, transparent);
-  border-color: color-mix(in srgb, var(--fg) 18%, var(--bg));
+  /* Breite, Polster, Hintergrund und Übergänge: siehe "Kopfleiste: oben flach, beim Scrollen wird sie zur Pille" */
 }
 
 .nav__logo {
@@ -413,7 +408,7 @@ a:hover {
   align-items: center;
   min-height: 2.5rem;
   padding-inline: 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--mute);
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -454,7 +449,7 @@ a:hover {
   place-items: center;
   min-width: 2.75rem;
   min-height: 2.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--mute);
   font-family: var(--mono);
   font-size: var(--fs-sm);
@@ -477,7 +472,6 @@ a:hover {
   .nav {
     grid-template-areas: "logo links end";
     column-gap: 1rem;
-    padding-block: 0.4rem;
   }
 
   .nav__links {
@@ -614,7 +608,7 @@ a:hover {
   padding: 0.4rem 1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
-  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  background: var(--surface-faint);
   color: color-mix(in srgb, var(--fg) 80%, var(--bg));
   font-size: var(--fs-sm);
   font-weight: 500;
@@ -630,8 +624,7 @@ a:hover {
 @media (hover: hover) and (pointer: fine) {
   .chip:hover {
     transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    /* Farbe und Rand beim Drüberfahren: siehe "Signal-Orange" weiter unten */
     color: var(--fg);
   }
 }
@@ -686,7 +679,7 @@ a:hover {
   max-width: 20ch;
 }
 
-/* kein Seitenraster mehr, Inhalt mittig unter der Überschrift */
+/* damit lange Inhalte im Grid nicht über die Spalte laufen */
 .split > * {
   min-width: 0;
 }
@@ -705,7 +698,7 @@ a:hover {
 }
 
 .prose p + p {
-  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  color: var(--fg-soft);
 }
 
 .facts {
@@ -808,7 +801,7 @@ a:hover {
 }
 
 .card p:not(.label) {
-  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  color: var(--fg-soft);
   font-size: var(--fs-base);
 }
 
@@ -876,7 +869,7 @@ a:hover {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--fg) 18%, var(--bg));
+  background: var(--line-strong);
 }
 
 .shot__bar span {
@@ -1000,7 +993,7 @@ a:hover {
 .tags li {
   padding: 0.3rem 0.7rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--fg) 3%, transparent);
   color: var(--mute);
   font-family: var(--mono);
@@ -1096,7 +1089,7 @@ a:hover {
 
 .timeline p:not(.label):not(.timeline__org) {
   margin-top: 0.35rem;
-  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  color: var(--fg-soft);
   font-size: var(--fs-base);
 }
 
@@ -1219,8 +1212,8 @@ a:hover {
   min-height: 2.75rem;
   padding-inline: 1.1rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--fg) 4%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--surface-faint);
   color: var(--fg);
   font-weight: 600;
   text-decoration: none;
@@ -1319,7 +1312,7 @@ a:hover {
   gap: 0.25rem;
   padding: 0.3rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--glass);
 }
 
@@ -1329,7 +1322,7 @@ a:hover {
   justify-content: center;
   min-height: 2.75rem;
   padding-inline: 1.4rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--mute);
   font-weight: 600;
   font-size: var(--fs-base);
@@ -1426,13 +1419,12 @@ mark.ph {
 }
 
 /*===== Lichtschein am Mauszeiger =====*/
-/* wird von js/index.js angelegt, liegt hinter dem Inhalt */
+/* wird von js/index.js angelegt und liegt in .cursor-glow-layer (siehe unten), die hinter dem Inhalt liegt */
 .cursor-glow {
   --glow-size: 640px;
   position: absolute;
   top: 0;
   left: 0;
-  z-index: -1;
   width: var(--glow-size);
   height: var(--glow-size);
   margin: calc(var(--glow-size) / -2) 0 0 calc(var(--glow-size) / -2);
@@ -1457,13 +1449,16 @@ mark.ph {
 }
 
 /*===== Lesefortschritt =====*/
+/* der Balken wandert mit der Leiste mit und folgt ihrer Breite (.progress liegt im .nav) */
 .progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: absolute;
+  bottom: -1px;
+  left: 1.1rem;
+  right: 1.1rem;
+  z-index: 1;
   height: 2px;
-  z-index: 70;
+  border-radius: 2px;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -1473,6 +1468,8 @@ mark.ph {
   background: linear-gradient(90deg, var(--accent) 55%, var(--signal));
   transform: scaleX(0);
   transform-origin: left center;
+  /* blau, am Ende orange, mit leichtem Schein */
+  box-shadow: 0 0 10px color-mix(in srgb, var(--signal) 55%, transparent);
 }
 
 /*===== Seitenwechsel =====*/
@@ -1716,7 +1713,7 @@ html.is-leaving .site-footer {
 .hero__goal {
   max-width: 40ch;
   margin-top: 1rem;
-  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  color: var(--fg-soft);
   font-size: var(--fs-md);
   line-height: 1.5;
 }
@@ -1817,8 +1814,8 @@ html.is-leaving .site-footer {
 .site-header.is-scrolled .nav {
   max-width: var(--pill-w);
   padding: 0.45rem 0.6rem 0.4rem 0.9rem;
-  border-color: color-mix(in srgb, var(--fg) 18%, var(--bg));
-  background: color-mix(in srgb, #15171d 90%, transparent);
+  border-color: var(--line-strong);
+  background: var(--nav-solid);
   box-shadow: 0 10px 40px -14px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
   backdrop-filter: blur(16px) saturate(1.3);
@@ -1833,8 +1830,8 @@ html.is-leaving .site-footer {
   .nav {
     max-width: var(--pill-w);
     padding: 0.45rem 0.6rem 0.4rem 0.9rem;
-    border-color: color-mix(in srgb, var(--fg) 18%, var(--bg));
-    background: color-mix(in srgb, #15171d 90%, transparent);
+    border-color: var(--line-strong);
+    background: var(--nav-solid);
     box-shadow: 0 10px 40px -14px rgba(0, 0, 0, 0.7);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
@@ -1914,7 +1911,7 @@ html.is-leaving .page-logo path {
     max-width: 0;
     padding-inline: 0;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     overflow: hidden;
     opacity: 0;
     visibility: hidden;
@@ -1958,28 +1955,6 @@ html.is-leaving .page-logo path {
   }
 }
 
-
-/*===== Lesefortschritt sitzt am unteren Rand der Menüleiste =====*/
-/* der Balken wandert mit der Leiste mit und folgt ihrer Breite (siehe Tag im HTML: .progress liegt im .nav) */
-.nav {
-  position: relative;
-}
-
-.progress {
-  position: absolute;
-  top: auto;
-  bottom: -1px;
-  left: 1.1rem;
-  right: 1.1rem;
-  z-index: 1;
-  height: 2px;
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.progress__bar {
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent);
-}
 
 /*===== Große und breite Bildschirme =====*/
 /* Die Grundschrift wächst stufenweise mit. Breiten (--wrap, --pill-w) und alle Schriften
@@ -2036,7 +2011,7 @@ html.is-leaving .page-logo path {
   padding: 0 0.8rem;
   min-height: 2.25rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--fg);
   font-family: var(--sans);
   font-size: var(--fs-sm);
@@ -2060,17 +2035,12 @@ html.is-leaving .page-logo path {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 9rem), transparent);
 }
 
-.cursor-glow-layer > .cursor-glow {
-  z-index: auto;
-}
-
 /*===== Kopfleiste: Menü wirklich mittig, weniger Abstand nach oben =====*/
 .site-header {
   padding-top: 0.4rem;
 }
 
 @media (min-width: 768px) {
-  /* gleich breite Außenspalten, dadurch liegt das Menü in der Mitte der Leiste und nicht links davon */
   /* gleich breite Außenspalten: das Menü liegt genau in der Mitte der Leiste */
   .nav {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -2086,11 +2056,6 @@ html.is-leaving .page-logo path {
 ::selection {
   background: color-mix(in srgb, var(--signal) 70%, var(--bg));
   color: var(--bg);
-}
-
-/* Lesefortschritt: blau, am Ende orange, mit leichtem Schein */
-.progress__bar {
-  box-shadow: 0 0 10px color-mix(in srgb, var(--signal) 55%, transparent);
 }
 
 /* Kenntnisse-Chips: beim Drüberfahren leicht orange */
