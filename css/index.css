@@ -1306,17 +1306,30 @@ a:hover {
 }
 
 .legal-switch__inner {
+  --pad: 0.3rem;
+  --gap: 0.25rem;
+  /* deckende Farbe, der Weichzeichner-Filter braucht ein volles Alpha */
+  --blob: color-mix(in srgb, var(--fg) 14%, #181a20);
   position: relative;
+  isolation: isolate;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.25rem;
-  padding: 0.3rem;
+  gap: var(--gap);
+  padding: var(--pad);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--glass);
 }
 
+.legal-switch__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
 .legal-switch a {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1327,7 +1340,7 @@ a:hover {
   font-weight: 600;
   font-size: var(--fs-base);
   text-decoration: none;
-  transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
+  transition: color 0.25s var(--ease);
 }
 
 .legal-switch a:hover {
@@ -1335,8 +1348,84 @@ a:hover {
 }
 
 .legal-switch a[aria-current="page"] {
-  background: color-mix(in srgb, var(--fg) 12%, transparent);
   color: var(--fg);
+}
+
+/* Die Fläche hinter dem aktiven Reiter. Ruhig steht sie still, nur beim Wechsel läuft sie. */
+.legal-switch__blob {
+  position: absolute;
+  z-index: 0;
+  top: var(--pad);
+  left: var(--pad);
+  width: calc((100% - 2 * var(--pad) - var(--gap)) / 2);
+  height: calc(100% - 2 * var(--pad));
+  border-radius: var(--radius-pill);
+  background: var(--blob);
+  filter: url(#legal-goo);
+  pointer-events: none;
+}
+
+.legal-switch__inner.is-second .legal-switch__blob {
+  translate: calc(100% + var(--gap)) 0;
+}
+
+.legal-switch__blob::before,
+.legal-switch__blob::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border-radius: 100%;
+  background: inherit;
+}
+
+.legal-switch__blob::before { left: 0; }
+.legal-switch__blob::after { right: 0; }
+
+.legal-switch__inner[data-move="vor"] .legal-switch__blob {
+  transform-origin: left center;
+  animation: blob-vor 0.5s ease both;
+}
+
+.legal-switch__inner[data-move="zurueck"] .legal-switch__blob {
+  transform-origin: right center;
+  animation: blob-zurueck 0.5s ease both;
+}
+
+.legal-switch__inner[data-move] .legal-switch__blob::before,
+.legal-switch__inner[data-move] .legal-switch__blob::after {
+  animation: blob-puls 0.5s ease both;
+}
+
+.legal-switch__inner[data-move] .legal-switch__blob::before {
+  animation-delay: 0.1s;
+}
+
+@keyframes blob-vor {
+  0% { translate: 0 0; scale: 1 1; }
+  50% { translate: 0 0; scale: 2 1; }
+  100% { translate: calc(100% + var(--gap)) 0; scale: 1 1; }
+}
+
+@keyframes blob-zurueck {
+  0% { translate: calc(100% + var(--gap)) 0; scale: 1 1; }
+  50% { translate: calc(100% + var(--gap)) 0; scale: 2 1; }
+  100% { translate: 0 0; scale: 1 1; }
+}
+
+@keyframes blob-puls {
+  0%, 50%, 100% { transform: scaleX(1); }
+  25%, 75% { transform: scaleX(1.4); }
+}
+
+/* Inhalt nach dem Wechsel kurz einblenden */
+@keyframes legal-in {
+  from { opacity: 0.01; transform: translateY(8px); }
+}
+
+.legal.is-swapped > :not(.legal__head) {
+  animation: legal-in 0.3s var(--ease) backwards;
 }
 
 /*===== Rechtstexte =====*/

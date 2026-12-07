@@ -678,6 +678,115 @@
     }
   };
 
+  // ===== Impressum und Datenschutz: Umschalter ohne Seitenwechsel =====
+  // Der Klick lädt die andere Seite im Hintergrund und tauscht nur den Text aus. Es gibt keinen
+  // Ladebalken und kein Logo. Die Fläche hinter dem aktiven Reiter läuft einmal und bleibt stehen.
+  // Klappt etwas nicht (Netz, ältere Browser), öffnet der Link ganz normal die andere Seite.
+  const initLegalSwitch = () => {
+    const inner = document.querySelector(".legal-switch__inner");
+    const article = document.querySelector(".legal");
+    if (!inner || !article || !window.fetch || !window.DOMParser) return;
+
+    const MOVE_MS = 750; // etwas länger als die Animation in css/index.css
+    const links = [...inner.querySelectorAll("a")];
+    const pages = new Map(); // geladene Seiten, damit der zweite Wechsel sofort geht
+    let moveTimer = 0;
+
+    // Ansage für Screenreader: der Text ändert sich, ohne dass die Seite neu lädt
+    const status = document.createElement("p");
+    status.className = "visually-hidden";
+    status.setAttribute("role", "status");
+    document.body.append(status);
+
+    const loadPage = (url) => {
+      if (!pages.has(url)) {
+        pages.set(
+          url,
+          fetch(url, { credentials: "same-origin" })
+            .then((res) => {
+              if (!res.ok) throw new Error(res.status);
+              return res.text();
+            })
+            .then((html) => new DOMParser().parseFromString(html, "text/html"))
+        );
+        pages.get(url).catch(() => pages.delete(url));
+      }
+      return pages.get(url);
+    };
+
+    const pathOf = (href) => new URL(href, location.href).pathname;
+
+    const playMove = (toSecond) => {
+      clearTimeout(moveTimer);
+      delete inner.dataset.move;
+      void inner.offsetWidth; // Animation neu starten
+      inner.classList.toggle("is-second", toSecond);
+      inner.dataset.move = toSecond ? "vor" : "zurueck";
+      moveTimer = setTimeout(() => delete inner.dataset.move, MOVE_MS);
+    };
+
+    const swapText = (doc) => {
+      const next = doc.querySelector(".legal");
+      if (!next) throw new Error("kein Text");
+      const nextHead = next.querySelector(".legal__head");
+      const head = article.querySelector(".legal__head");
+      head.querySelector(".label").textContent = nextHead.querySelector(".label").textContent;
+      head
+        .querySelector("h1")
+        .replaceChildren(...document.importNode(nextHead.querySelector("h1"), true).childNodes);
+      [...article.children].filter((el) => el !== head).forEach((el) => el.remove());
+      [...next.children]
+        .filter((el) => !el.matches(".legal__head"))
+        .forEach((el) => article.append(document.importNode(el, true)));
+      article.className = next.className;
+      article.classList.add("is-swapped");
+      document.title = doc.title;
+    };
+
+    const markCurrent = () => {
+      document.querySelectorAll(".legal-switch a, .footer a[href$='.html']").forEach((a) => {
+        if (pathOf(a.href) === location.pathname) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
+    };
+
+    let busy = 0;
+    const show = async (url, push) => {
+      const ticket = ++busy;
+      const toSecond = links.findIndex((a) => pathOf(a.href) === pathOf(url)) === 1;
+      try {
+        const doc = await loadPage(url);
+        if (ticket !== busy) return; // inzwischen wurde ein anderer Reiter gewählt
+        if (push) history.pushState({}, "", url);
+        playMove(toSecond);
+        swapText(doc);
+        markCurrent();
+        if (scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
+        status.textContent = `${document.title.split("|")[0].trim()} geöffnet`;
+      } catch {
+        location.href = url;
+      }
+    };
+
+    links.forEach((a) => {
+      const warm = () => loadPage(a.href).catch(() => {});
+      a.addEventListener("pointerenter", warm, { once: true });
+      a.addEventListener("focus", warm, { once: true });
+      a.addEventListener("touchstart", warm, { once: true, passive: true });
+      a.addEventListener("click", (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault(); // verhindert auch den Seitenwechsel-Balken weiter unten
+        if (pathOf(a.href) === location.pathname) return;
+        show(a.href, true);
+      });
+    });
+
+    window.addEventListener("popstate", () => {
+      if (links.some((a) => pathOf(a.href) === location.pathname)) show(location.href, false);
+      else location.reload();
+    });
+  };
+
   // ===== Start, Reihenfolge wie bisher =====
   initReveal();
   initNavHighlight();
@@ -691,5 +800,6 @@
   initLabelDock();
   initScreencast();
   initPointerEffects();
+  initLegalSwitch();
   initPageTransition();
 })();

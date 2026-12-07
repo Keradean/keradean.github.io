@@ -72,9 +72,19 @@
           <h1>Impressum</h1>
           <div class="legal-switch">
             <div class="legal-switch__inner" role="group" aria-label="Rechtliche Seiten">
+              <span class="legal-switch__blob" aria-hidden="true"></span>
               <a href="impressum.html" aria-current="page">Impressum</a>
               <a href="datenschutz.html">Datenschutz</a>
             </div>
+            <svg class="legal-switch__defs" width="0" height="0" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="legal-goo" x="-20%" y="-40%" width="140%" height="180%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+                  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+                  <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                </filter>
+              </defs>
+            </svg>
           </div>
         </header>
 
