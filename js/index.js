@@ -8,7 +8,7 @@
 
   // Gemeinsame Abfragen für mehrere Abschnitte
   const FLY_MS = 750;
-  const LEAVE_MS = 600; // so lange läuft die Animation, bevor die nächste Seite geladen wird
+  const LEAVE_MS = 220; // kurzes Ausblenden, dann geht es sofort weiter (Apple HIG: Menschen nicht auf Animationen warten lassen)
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hero = document.querySelector(".hero");
@@ -536,6 +536,21 @@
     if (window.scrollY > HEADER_SCROLL_PX && wide.matches) { docked = true; instant(true); }
   };
 
+  // ===== Laufband der Kenntnisse: lässt sich anhalten =====
+  // Bewegung über 5 Sekunden braucht einen Pausenknopf (WCAG 2.2.2). Bei "Bewegung reduzieren" steht das Band ohnehin still.
+  const initMarqueeToggle = () => {
+    const marquee = document.querySelector(".marquee");
+    const button = marquee?.querySelector(".marquee__toggle");
+    if (!button || prefersReducedMotion) return;
+
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const paused = marquee.classList.toggle("is-paused");
+      button.classList.toggle("is-paused", paused);
+      button.setAttribute("aria-label", paused ? button.dataset.play : button.dataset.pause);
+    });
+  };
+
   // ===== Screencast auf der why.Lars-Karte =====
   // läuft nur im Sichtbereich, nicht bei "Bewegung reduzieren" oder Datensparmodus, lässt sich anhalten
   const initScreencast = () => {
@@ -610,16 +625,10 @@
   };
 
   // ===== Seitenwechsel =====
-  // Seite blendet aus, oben läuft ein Balken, dann geht es weiter.
+  // Seite blendet kurz aus, dann geht es weiter. Auf der neuen Seite blendet das gefüllte DDC-Logo aus.
   // Alles andere (Anker, PDF, externe Links, Strg+Klick) bleibt wie im Browser.
   const initPageTransition = () => {
-    const loader = document.createElement("div");
-    loader.className = "page-loader";
-    loader.setAttribute("aria-hidden", "true");
-    loader.innerHTML = "<span></span>";
-    document.body.append(loader);
-
-    // DDC-Logo in der Mitte: zeichnet sich beim Verlassen, blendet auf der neuen Seite aus
+    // DDC-Logo in der Mitte: steht auf der neuen Seite gefüllt da und blendet aus
     const logoSvg = document.querySelector(".nav__logo svg");
     const veil = document.createElement("div");
     veil.className = "page-logo";
@@ -844,6 +853,7 @@
   initCopyMail();
   initHeaderScrolled();
   initLabelDock();
+  initMarqueeToggle();
   initScreencast();
   initPointerEffects();
   initLegalSwitch();

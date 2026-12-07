@@ -112,6 +112,7 @@ body {
   font-family: var(--sans);
   font-size: var(--fs-md);
   line-height: 1.65;
+  overflow-wrap: break-word; /* sehr lange Wörter brechen bei großer Schrift um, statt die Seite breiter zu machen */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -516,6 +517,7 @@ a:hover {
 
 .hero__inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* bei 200 % Schrift nicht breiter als der Bildschirm */
   justify-items: center;
 }
 
@@ -534,6 +536,7 @@ a:hover {
 }
 
 .hero__title {
+  overflow-wrap: break-word; /* bei 200 % Schrift darf ein langes Wort umbrechen statt abgeschnitten zu werden */
   margin-left: -0.04em; /* optischer Ausgleich der Serife */
   font-weight: 350;
 }
@@ -584,9 +587,17 @@ a:hover {
 .marquee {
   position: relative;
   padding-block: 1.75rem;
+}
+
+/* Die Maske sitzt nur auf dem Band, damit sie den Pausenknopf nicht ausblendet */
+.marquee__view {
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee.is-paused .marquee__track {
+  animation-play-state: paused;
 }
 
 .marquee__track {
@@ -636,7 +647,7 @@ a:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
+  .marquee__view {
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -727,6 +738,7 @@ a:hover {
 /*===== Karten =====*/
 .cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Spalte darf schrumpfen, sonst weitet breiter Inhalt die Seite */
   gap: 1rem;
 }
 
@@ -892,7 +904,8 @@ a:hover {
 }
 
 /* Pause-Knopf für den Screencast, erst mit JavaScript sichtbar */
-.shot__toggle {
+.shot__toggle,
+.marquee__toggle {
   position: absolute;
   right: 0.6rem;
   bottom: 0.6rem;
@@ -907,7 +920,8 @@ a:hover {
   cursor: pointer;
 }
 
-.shot__toggle::before {
+.shot__toggle::before,
+.marquee__toggle::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -917,12 +931,21 @@ a:hover {
   background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%);
 }
 
-.shot__toggle.is-paused::before {
+.shot__toggle.is-paused::before,
+.marquee__toggle.is-paused::before {
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.shot__toggle[hidden] {
+.marquee__toggle {
+  top: 50%;
+  right: var(--gutter);
+  bottom: auto;
+  translate: 0 -50%;
+}
+
+.shot__toggle[hidden],
+.marquee__toggle[hidden] {
   display: none;
 }
 
@@ -1046,6 +1069,7 @@ a:hover {
 .timeline {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
   max-width: 46rem;
   margin-inline: auto;
@@ -1056,6 +1080,7 @@ a:hover {
 .timeline li {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem;
 }
 
@@ -1523,7 +1548,7 @@ mark.ph {
 }
 
 /*===== Seitenwechsel =====*/
-/* Seite blendet ein, beim Verlassen blendet sie aus und oben läuft ein Balken */
+/* Seite blendet ein, beim Verlassen blendet sie kurz aus */
 @keyframes page-in {
   from {
     /* nicht ganz 0, sonst zählt der Browser den Inhalt erst nach dem Einblenden als geladen */
@@ -1534,35 +1559,7 @@ mark.ph {
 
 main,
 .site-footer {
-  animation: page-in 0.5s var(--ease) backwards;
-}
-
-.page-loader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  height: 3px;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-}
-
-.page-loader span {
-  display: block;
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, var(--accent), transparent);
-}
-
-html.is-leaving .page-loader {
-  opacity: 1;
-}
-
-html.is-leaving .page-loader span {
-  animation: loader 0.8s ease-in-out infinite;
+  animation: page-in 0.3s var(--ease) backwards;
 }
 
 html.is-leaving main,
@@ -1570,11 +1567,6 @@ html.is-leaving .site-footer {
   opacity: 0;
   transform: translateY(-8px);
   transition: opacity 0.22s ease, transform 0.22s ease;
-}
-
-@keyframes loader {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(260%); }
 }
 
 /*===== Einblenden =====*/
@@ -1738,6 +1730,34 @@ html.is-leaving .site-footer {
   }
 }
 
+/* Große Schrift (bis 200 %): Die Links brechen um, statt die Seite breiter zu machen */
+@media (max-width: 767px) {
+  .nav {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .nav__links,
+  .nav__end {
+    flex-wrap: wrap;
+  }
+
+  .nav__end {
+    justify-content: flex-end;
+  }
+  /* Knöpfe, Mailadresse und Schlagwörter dürfen umbrechen, statt über den Rand zu laufen */
+  .btn,
+  .contact__mail,
+  .copy-mail {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .tags li {
+    overflow-wrap: anywhere;
+  }
+}
+
 /* schmale Handys: Navigationspille enger, damit alle vier Links hineinpassen */
 @media (max-width: 480px) {
   .nav__links {
@@ -1894,12 +1914,15 @@ html.is-leaving .site-footer {
 
 
 /*===== Seitenwechsel mit DDC-Logo =====*/
+/* Beim Verlassen blendet nur die Seite kurz aus. Das Logo steht erst auf der neuen Seite und blendet aus. */
 .page-logo {
   position: fixed;
   inset: 0;
   z-index: 90;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
+  overflow: hidden;
   background: var(--bg);
   opacity: 0;
   pointer-events: none;
@@ -1920,18 +1943,6 @@ html.is-leaving .site-footer {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   fill-opacity: 0;
-}
-
-/* beim Verlassen: Fläche blendet ein, Logo zeichnet sich */
-html.is-leaving .page-logo {
-  opacity: 1;
-  transition-duration: 0.2s;
-}
-
-html.is-leaving .page-logo path {
-  animation:
-    draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards,
-    fill-in 0.35s var(--ease) 0.4s forwards;
 }
 
 /* auf der neuen Seite: Logo steht gefüllt da und blendet dann aus */
