@@ -587,12 +587,12 @@ a:hover {
 /*===== Kenntnisse-Band =====*/
 .marquee {
   position: relative;
-  padding-block: 1.75rem;
 }
 
 /* Die Maske sitzt nur auf dem Band, damit sie den Pausenknopf nicht ausblendet */
 .marquee__view {
   overflow: hidden;
+  padding-block: 1.75rem; /* Platz, damit ein angehobener oder vergrößerter Chip nicht abgeschnitten wird */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
