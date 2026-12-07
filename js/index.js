@@ -687,10 +687,19 @@
     const article = document.querySelector(".legal");
     if (!inner || !article || !window.fetch || !window.DOMParser) return;
 
-    const MOVE_MS = 750; // etwas länger als die Animation in css/index.css
+    // Die Pille: Enden in halben Schalterbreiten, Animation per Skript (Werte aus der Vorlage)
+    const DURATION = 500;
+    const BULGE = 4; // Ausbuchtung an den Enden in px
+    const SQUEEZE = 3; // wie viel die Pille in der Mitte dünner wird in px
+    const PAD = 2; // Innenabstand des Schalters in px
+    const FADE_MS = 180; // Ausblenden des alten Textes, passt zu css/index.css
+    const thumb = inner.querySelector(".legal-switch__thumb");
+    const ease = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+    let left = 0;
+    let right = 1;
+    let frame = 0;
     const links = [...inner.querySelectorAll("a")];
     const pages = new Map(); // geladene Seiten, damit der zweite Wechsel sofort geht
-    let moveTimer = 0;
 
     // Ansage für Screenreader: der Text ändert sich, ohne dass die Seite neu lädt
     const status = document.createElement("p");
@@ -716,14 +725,43 @@
 
     const pathOf = (href) => new URL(href, location.href).pathname;
 
-    const playMove = (toSecond) => {
-      clearTimeout(moveTimer);
-      delete inner.dataset.move;
-      void inner.offsetWidth; // Animation neu starten
-      inner.classList.toggle("is-second", toSecond);
-      inner.dataset.move = toSecond ? "vor" : "zurueck";
-      moveTimer = setTimeout(() => delete inner.dataset.move, MOVE_MS);
+    const draw = (t) => {
+      const half = (inner.clientWidth - 2 * PAD) / 2;
+      const bulge = BULGE * Math.sin(4 * Math.PI * t) * (1 - t);
+      const squeeze = SQUEEZE * Math.sin(Math.PI * t);
+      thumb.style.left = `${PAD + left * half - bulge}px`;
+      thumb.style.width = `${(right - left) * half + 2 * bulge}px`;
+      thumb.style.top = thumb.style.bottom = `${PAD + squeeze}px`;
     };
+
+    // goal: 0 = linker Reiter, 1 = rechter Reiter. Ohne Animation springt die Pille.
+    const moveTo = (goal, animate) => {
+      cancelAnimationFrame(frame);
+      inner.classList.toggle("is-second", goal === 1);
+      if (!animate) {
+        left = goal;
+        right = goal + 1;
+        draw(0);
+        return;
+      }
+      const startLeft = left;
+      const startRight = right;
+      const toRight = goal > startLeft;
+      let begin;
+      const step = (now) => {
+        begin ??= now;
+        const t = Math.min((now - begin) / DURATION, 1);
+        const front = ease(Math.min(2 * t, 1)); // vorderes Ende: erste Hälfte
+        const back = ease(Math.max(2 * t - 1, 0)); // hinteres Ende: zweite Hälfte
+        left = startLeft + (goal - startLeft) * (toRight ? back : front);
+        right = startRight + (goal + 1 - startRight) * (toRight ? front : back);
+        draw(t);
+        frame = t < 1 ? requestAnimationFrame(step) : 0;
+      };
+      frame = requestAnimationFrame(step);
+    };
+
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const swapText = (doc) => {
       const next = doc.querySelector(".legal");
@@ -755,18 +793,26 @@
       const ticket = ++busy;
       const toSecond = links.findIndex((a) => pathOf(a.href) === pathOf(url)) === 1;
       try {
-        const doc = await loadPage(url);
+        moveTo(toSecond ? 1 : 0, !prefersReducedMotion);
+        article.classList.add("is-fading");
+        if (scrollY > 0) scrollTo({ top: 0, behavior: prefersReducedMotion ? "instant" : "smooth" });
+        const [doc] = await Promise.all([loadPage(url), prefersReducedMotion ? 0 : wait(FADE_MS)]);
         if (ticket !== busy) return; // inzwischen wurde ein anderer Reiter gewählt
         if (push) history.pushState({}, "", url);
-        playMove(toSecond);
         swapText(doc);
         markCurrent();
-        if (scrollY > 0) scrollTo({ top: 0, behavior: "instant" });
         status.textContent = `${document.title.split("|")[0].trim()} geöffnet`;
       } catch {
         location.href = url;
       }
     };
+
+    // beim Laden steht die Pille ohne Animation auf der aktiven Seite, und sie sitzt auch nach Größenänderungen
+    const settle = () => moveTo(inner.classList.contains("is-second") ? 1 : 0, false);
+    settle();
+    new ResizeObserver(() => {
+      if (!frame) settle(); // läuft gerade eine Animation, bleibt sie ungestört
+    }).observe(inner);
 
     links.forEach((a) => {
       const warm = () => loadPage(a.href).catch(() => {});
