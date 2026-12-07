@@ -589,7 +589,7 @@ a:hover {
   position: relative;
 }
 
-/* Die Maske sitzt nur auf dem Band, damit sie den Pausenknopf nicht ausblendet */
+/* Ausschnitt und Ausblendung an den Rändern */
 .marquee__view {
   overflow: hidden;
   padding-block: 1.75rem; /* Platz, damit ein angehobener oder vergrößerter Chip nicht abgeschnitten wird */
@@ -597,8 +597,11 @@ a:hover {
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
-.marquee.is-paused .marquee__track {
-  animation-play-state: paused;
+/* Beim Drüberfahren steht das Band still: Chips lassen sich in Ruhe ansehen */
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
 }
 
 .marquee__track {
@@ -905,8 +908,7 @@ a:hover {
 }
 
 /* Pause-Knopf für den Screencast, erst mit JavaScript sichtbar */
-.shot__toggle,
-.marquee__toggle {
+.shot__toggle {
   position: absolute;
   right: 0.6rem;
   bottom: 0.6rem;
@@ -921,8 +923,7 @@ a:hover {
   cursor: pointer;
 }
 
-.shot__toggle::before,
-.marquee__toggle::before {
+.shot__toggle::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -932,21 +933,12 @@ a:hover {
   background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%);
 }
 
-.shot__toggle.is-paused::before,
-.marquee__toggle.is-paused::before {
+.shot__toggle.is-paused::before {
   background: currentColor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.marquee__toggle {
-  top: 50%;
-  right: var(--gutter);
-  bottom: auto;
-  translate: 0 -50%;
-}
-
-.shot__toggle[hidden],
-.marquee__toggle[hidden] {
+.shot__toggle[hidden] {
   display: none;
 }
 

@@ -536,21 +536,6 @@
     if (window.scrollY > HEADER_SCROLL_PX && wide.matches) { docked = true; instant(true); }
   };
 
-  // ===== Laufband der Kenntnisse: lässt sich anhalten =====
-  // Bewegung über 5 Sekunden braucht einen Pausenknopf (WCAG 2.2.2). Bei "Bewegung reduzieren" steht das Band ohnehin still.
-  const initMarqueeToggle = () => {
-    const marquee = document.querySelector(".marquee");
-    const button = marquee?.querySelector(".marquee__toggle");
-    if (!button || prefersReducedMotion) return;
-
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      const paused = marquee.classList.toggle("is-paused");
-      button.classList.toggle("is-paused", paused);
-      button.setAttribute("aria-label", paused ? button.dataset.play : button.dataset.pause);
-    });
-  };
-
   // ===== Screencast auf der why.Lars-Karte =====
   // läuft nur im Sichtbereich, nicht bei "Bewegung reduzieren" oder Datensparmodus, lässt sich anhalten
   const initScreencast = () => {
@@ -853,7 +838,6 @@
   initCopyMail();
   initHeaderScrolled();
   initLabelDock();
-  initMarqueeToggle();
   initScreencast();
   initPointerEffects();
   initLegalSwitch();
