@@ -565,9 +565,10 @@ a:hover {
 }
 
 .hero__meta {
-  max-width: none;
+  max-width: 60ch;
   margin-top: clamp(2.5rem, 7vh, 4.5rem);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+  text-align: center;
 }
 
 /* Monogramm als ruhiger Hintergrund hinter dem Namen */
@@ -579,7 +580,7 @@ a:hover {
   translate: -50% -50%;
   width: auto;
   height: min(88%, 38rem);
-  fill: color-mix(in srgb, var(--fg) 9%, var(--bg));
+  fill: color-mix(in srgb, var(--fg) 5%, var(--bg));
   pointer-events: none;
 }
 
@@ -1618,7 +1619,7 @@ html.is-leaving .site-footer {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero__mark path {
-    stroke: color-mix(in srgb, var(--fg) 30%, var(--bg));
+    stroke: color-mix(in srgb, var(--fg) 20%, var(--bg));
     stroke-width: 1.4;
     vector-effect: non-scaling-stroke;
     stroke-dasharray: 1;
@@ -1726,7 +1727,7 @@ html.is-leaving .site-footer {
 @media (max-width: 767px) {
   .hero__mark {
     height: min(70%, 26rem);
-    fill: color-mix(in srgb, var(--fg) 7%, var(--bg));
+    fill: color-mix(in srgb, var(--fg) 4%, var(--bg));
   }
 }
 
@@ -1777,15 +1778,6 @@ html.is-leaving .site-footer {
     font-size: var(--fs-xs);
     letter-spacing: 0.1em;
   }
-}
-
-/* Zielzeile unter dem Einleitungssatz */
-.hero__goal {
-  max-width: 40ch;
-  margin-top: 1rem;
-  color: var(--fg-soft);
-  font-size: var(--fs-md);
-  line-height: 1.5;
 }
 
 
