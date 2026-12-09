@@ -2202,48 +2202,89 @@ html.is-leaving .site-footer {
   }
 }
 
-/* Laptop statt Browserfenster: Metalldeckel, Bildschirm 16:10, Basis */
-.shot--laptop {
-  --bezel: #0a0b0e;
-  --metal: linear-gradient(145deg, #a9adb6 0%, #4a4d55 22%, #2b2d33 48%, #6c7079 70%, #34363c 100%);
-  container-type: inline-size;
+/* Geräte-Vorschau in den Projektkarten (Rahmen kommen aus css/geraete.css, Umschalter js/showcase.js) */
+.showcase {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  margin: 0;
+  min-width: 0;
+}
+
+.showcase .devices__stage {
+  max-width: none;
+}
+
+.showcase__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+}
+
+/* dezente Leiste unter dem Gerät: Pfeil, Name, Pfeil */
+.showcase__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.showcase__name {
+  min-width: 5.5em;
+  text-align: center;
+}
+
+.showcase__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 0;
-  border-radius: 0;
-  overflow: visible;
+  border-radius: 50%;
   background: none;
-  filter: drop-shadow(0 4cqw 4cqw rgba(0, 0, 0, 0.35));
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.25s var(--ease), color 0.25s var(--ease);
 }
 
-.shot__lid {
-  width: 88%;
-  margin-inline: auto;
-  padding: 0.5cqw 0.5cqw 0;
-  border-radius: 2cqw 2cqw 0 0;
-  background: var(--metal);
+.showcase__btn svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.shot__screen {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1.4cqw solid var(--bezel);
-  border-bottom-width: 1.8cqw;
-  border-radius: 1.6cqw 1.6cqw 0 0;
-  background: #000;
+.showcase__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  opacity: 1;
 }
 
-.shot__screen .shot__link,
-.shot__screen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
+@media (hover: hover) {
+  .showcase__btn:hover {
+    color: var(--fg);
+    opacity: 1;
+  }
 }
 
-.shot__base {
-  height: 2.6cqw;
-  border-radius: 0.4cqw 0.4cqw 3cqw 3cqw / 0.4cqw 0.4cqw 1.6cqw 1.6cqw;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0, rgba(255, 255, 255, 0) 7%),
-    linear-gradient(180deg, #8d9099 0%, #4b4e56 45%, #25272c 100%);
+/* In den schmaleren Karten dürfen Tablet und Handy etwas größer stehen */
+@media (min-width: 701px) {
+  .showcase .devices__scene[data-fokus="tablet"] .device--tablet {
+    left: 26%;
+    width: 48%;
+  }
+
+  .showcase .devices__scene[data-fokus="phone"] .device--phone {
+    left: 33.5%;
+    width: 33%;
+  }
 }

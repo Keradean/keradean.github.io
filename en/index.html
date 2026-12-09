@@ -51,11 +51,13 @@
       type="font/woff2"
       crossorigin
     />
+    <link rel="stylesheet" href="../css/geraete.css" />
     <link rel="stylesheet" href="../css/index.css" />
     <link rel="icon" href="../assets/icons/svg/favicon.svg" type="image/svg+xml" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/png/favicon-32.png" />
     <link rel="apple-touch-icon" href="../assets/icons/png/apple-touch-icon.png" />
     <script src="../js/index.js" defer></script>
+    <script src="../js/showcase.js" defer></script>
 
     <link rel="alternate" hreflang="de" href="https://dennisdecol.de/" />
     <link rel="alternate" hreflang="en" href="https://dennisdecol.de/en/" />
@@ -256,11 +258,21 @@
           <ol class="cards cards--projects">
             <li class="card card--case tone-wl">
               <p class="label card__kind">Client project</p>
-              <figure class="shot shot--laptop">
-                <div class="shot__lid"><div class="shot__screen">
-                <a class="shot__link" href="https://whylars.com/" rel="noopener" aria-label="View the why.Lars site: whylars.com"><img src="../media/images/shot-why-lars.webp" alt="Start page of why.Lars on a laptop" width="1200" height="750" loading="lazy" /></a>
-                </div></div>
-                <div class="shot__base" aria-hidden="true"></div>
+              <figure class="showcase" data-names="Laptop,Tablet,Phone">
+                <div class="devices__stage">
+                  <div class="devices__scene" data-fokus="laptop">
+                  <div class="device device--laptop">
+                    <div class="device__screen"><a class="showcase__link" href="https://whylars.com/" rel="noopener" aria-label="View the why.Lars site: whylars.com"><img class="device__poster" src="../media/images/shot-why-lars.webp" alt="Start page of why.Lars on the laptop" width="1200" height="750" loading="lazy" draggable="false" /></a></div>
+                    <div class="device__base" aria-hidden="true"></div>
+                  </div>
+                  <div class="device device--tablet">
+                    <div class="device__screen"><a class="showcase__link" href="https://whylars.com/" rel="noopener" aria-label="View the why.Lars site: whylars.com"><img class="device__poster" src="../media/images/shot-why-lars-tablet.webp" alt="Start page of why.Lars on the tablet" width="480" height="640" loading="lazy" draggable="false" /></a></div>
+                  </div>
+                  <div class="device device--phone">
+                    <div class="device__screen"><a class="showcase__link" href="https://whylars.com/" rel="noopener" aria-label="View the why.Lars site: whylars.com"><img class="device__poster" src="../media/images/shot-why-lars-handy.webp" alt="Start page of why.Lars on the phone" width="260" height="520" loading="lazy" draggable="false" /></a></div>
+                  </div>
+                  </div>
+                </div>
               </figure>
               <div class="card__body">
                 <h3><img class="card__logo" src="../media/images/why-lars-logo.webp" alt="why.Lars" width="520" height="259" loading="lazy" /></h3>
@@ -357,11 +369,21 @@
             </li>
             <li class="card tone-ds">
               <p class="label card__kind">This site</p>
-              <figure class="shot shot--laptop">
-                <div class="shot__lid"><div class="shot__screen">
-                <img src="../media/images/shot-diese-seite.webp" alt="Start area of this site: the name “Dennis De Col” in large type on a dark background" width="1200" height="750" loading="lazy" />
-                </div></div>
-                <div class="shot__base" aria-hidden="true"></div>
+              <figure class="showcase" data-names="Laptop,Tablet,Phone">
+                <div class="devices__stage">
+                  <div class="devices__scene" data-fokus="laptop">
+                  <div class="device device--laptop">
+                    <div class="device__screen"><img class="device__poster" src="../media/images/shot-diese-seite.webp" alt="Start area of this site on the laptop" width="1200" height="750" loading="lazy" draggable="false" /></div>
+                    <div class="device__base" aria-hidden="true"></div>
+                  </div>
+                  <div class="device device--tablet">
+                    <div class="device__screen"><img class="device__poster" src="../media/images/shot-diese-seite-tablet.webp" alt="Start area of this site on the tablet" width="480" height="640" loading="lazy" draggable="false" /></div>
+                  </div>
+                  <div class="device device--phone">
+                    <div class="device__screen"><img class="device__poster" src="../media/images/shot-diese-seite-handy.webp" alt="Start area of this site on the phone" width="260" height="520" loading="lazy" draggable="false" /></div>
+                  </div>
+                  </div>
+                </div>
               </figure>
               <h3 class="card__title--mark"><img class="card__mark" src="../assets/icons/svg/ddc-monogramm.svg" alt="dennisdecol.de" width="40" height="59" loading="lazy" /></h3>
               <p>
