@@ -1,0 +1,364 @@
+/*===== Linktree: eigenständige Seite, ohne Verbindung zur Hauptseite =====*/
+/* Enthält nur, was die Seite braucht (Werte aus css/index.css der Hauptseite übernommen). Änderungen an der Hauptseite wirken hier nicht. */
+
+/*===== Tokens =====*/
+:root {
+  --bg: #111217;
+  --fg: #dfe5eb;
+  --accent: #7aa7f0;
+  --mute: color-mix(in srgb, var(--fg) 57%, var(--bg));
+  --line: color-mix(in srgb, var(--fg) 12%, var(--bg));
+  --card: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  --card-hover: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --radius: 1.25rem;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --fs-sm: 0.875rem;
+  --fs-md: 1.0625rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/*===== Fonts =====*/
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter/Inter_Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/Inter/Inter_SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/Fraunces/Fraunces-opsz.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/*===== Reset und Grundlagen =====*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: var(--fs-md);
+  line-height: 1.65;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+p {
+  max-width: 65ch;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/*===== Lichtschein am Mauszeiger =====*/
+.cursor-glow {
+  --glow-size: 640px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--glow-size);
+  height: var(--glow-size);
+  margin: calc(var(--glow-size) / -2) 0 0 calc(var(--glow-size) / -2);
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--accent) 15%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 11%, transparent) 15%,
+    color-mix(in srgb, var(--accent) 7%, transparent) 32%,
+    color-mix(in srgb, var(--accent) 4%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 1.5%, transparent) 72%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease);
+  will-change: transform;
+}
+
+.cursor-glow.is-on {
+  opacity: 1;
+}
+
+/*===== Linkseite (Visitenkarte, Discord) =====*/
+/* nutzt die Werte aus index.css: Farben, Schriften, Abstände */
+.links-page {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh;
+  padding: clamp(2rem, 8vh, 4.5rem) var(--gutter, 1.25rem) 1.5rem;
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
+    var(--bg);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.links__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.links__avatar {
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.links__avatar img {
+  width: auto;
+  height: 3.6rem;
+}
+
+.links__name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 7vw, 2.5rem);
+  font-weight: 350;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.links__tagline {
+  max-width: 30ch;
+  margin: 0;
+  color: color-mix(in srgb, var(--fg) 85%, var(--bg));
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.links__list,
+.links__social {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links__list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.links__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  translate: var(--mx, 0px) var(--my, 0px); /* Zug zum Zeiger, gesetzt von js/links.js */
+  transition:
+    background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    transform 0.16s var(--ease),
+    translate 0.2s ease-out;
+}
+
+.links__btn img {
+  flex: none;
+}
+
+.links__btn:hover {
+  background: var(--card-hover);
+  border-color: color-mix(in srgb, var(--fg) 25%, var(--bg));
+}
+
+.links__btn:active {
+  transform: scale(0.98);
+}
+
+/* Hauptknopf: Angebot, mit der Akzentfarbe (dunkler Text, Kontrast über 4,5 zu 1) */
+.links__btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #0d1514;
+}
+
+.links__btn--primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, #fff);
+  border-color: transparent;
+}
+
+.links__social {
+  grid-template-columns: repeat(3, 3rem);
+  justify-content: center;
+  gap: 1rem;
+}
+
+.links__social a {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  translate: var(--mx, 0px) var(--my, 0px); /* Zug zum Zeiger, gesetzt von js/links.js */
+  transition: transform 0.25s var(--ease), translate 0.2s ease-out;
+}
+
+/* Symbole werden beim Darüberfahren größer, ohne Hintergrund */
+@media (hover: hover) {
+  .links__social a:hover {
+    transform: scale(1.2);
+  }
+}
+
+.links__social a:active {
+  transform: scale(0.95);
+}
+
+.links a:focus-visible,
+.links__foot a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.links__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  padding-top: 2.5rem;
+}
+
+.links__foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--mute);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.links__foot a:hover {
+  color: var(--fg);
+}
+
+/* Mauslicht liegt fest im Fenster, hinter dem Inhalt (js/links.js) */
+.links-glow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Beim Öffnen kurz einblenden, einmal, mit versetztem Start */
+@media (prefers-reduced-motion: no-preference) {
+  .links__head,
+  .links__list li,
+  .links__social {
+    animation: links-in 0.6s var(--ease) both;
+  }
+
+  .links__list li:nth-child(1) { animation-delay: 0.08s; }
+  .links__list li:nth-child(2) { animation-delay: 0.14s; }
+  .links__list li:nth-child(3) { animation-delay: 0.2s; }
+  .links__social { animation-delay: 0.28s; }
+
+  @keyframes links-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+}

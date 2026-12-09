@@ -1,0 +1,4 @@
+# Linktree: zusätzlich zum Meta-Tag per Header aus Suchmaschinen heraushalten
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, follow"
+</IfModule>
