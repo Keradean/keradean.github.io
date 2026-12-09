@@ -32,6 +32,7 @@
       ".packages__note",
     ].join(",");
     const revealItems = document.querySelectorAll(REVEAL);
+    root.classList.add("reveal-on"); // erst jetzt versteckt das CSS die Elemente (css/index.css, Einblenden beim Scrollen)
 
     // Karten nacheinander einblenden
     revealItems.forEach((el) => {
@@ -804,8 +805,10 @@
     };
 
     let busy = 0;
+    let shownPath = location.pathname; // Seite, die gerade angezeigt wird oder gleich erscheint
     const show = async (url, push) => {
       const ticket = ++busy;
+      shownPath = pathOf(url);
       const toSecond = links.findIndex((a) => pathOf(a.href) === pathOf(url)) === 1;
       try {
         moveTo(toSecond ? 1 : 0, !prefersReducedMotion);
@@ -818,6 +821,7 @@
         markCurrent();
         status.textContent = `${document.title.split("|")[0].trim()} geöffnet`;
       } catch {
+        if (ticket !== busy) return; // ein anderer Wechsel hat übernommen
         location.href = url;
       }
     };
@@ -836,8 +840,8 @@
       a.addEventListener("touchstart", warm, { once: true, passive: true });
       a.addEventListener("click", (e) => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault(); // verhindert auch den Seitenwechsel-Balken weiter unten
-        if (pathOf(a.href) === location.pathname) return;
+        e.preventDefault(); // der Seitenwechsel von initPageTransition soll diesen Klick nicht übernehmen
+        if (pathOf(a.href) === shownPath) return; // nicht gegen location.pathname, denn die URL ändert sich erst nach dem Laden
         show(a.href, true);
       });
     });
@@ -849,18 +853,27 @@
   };
 
   // ===== Start, Reihenfolge wie bisher =====
-  initReveal();
-  initNavHighlight();
-  initProgress();
-  initCursorGlow();
-  initMonogramDepth();
-  initMarkRedraw();
-  initPriceCounters();
-  initCopyMail();
-  initHeaderScrolled();
-  initLabelDock();
-  initScreencast();
-  initPointerEffects();
-  initLegalSwitch();
-  initPageTransition();
+  // Jeder Abschnitt läuft für sich: Ein Fehler in einem stoppt die anderen nicht (zum Beispiel den Seitenwechsel)
+  [
+    initReveal,
+    initNavHighlight,
+    initProgress,
+    initCursorGlow,
+    initMonogramDepth,
+    initMarkRedraw,
+    initPriceCounters,
+    initCopyMail,
+    initHeaderScrolled,
+    initLabelDock,
+    initScreencast,
+    initPointerEffects,
+    initLegalSwitch,
+    initPageTransition,
+  ].forEach((init) => {
+    try {
+      init();
+    } catch (error) {
+      console.error(`${init.name} ist fehlgeschlagen`, error);
+    }
+  });
 })();

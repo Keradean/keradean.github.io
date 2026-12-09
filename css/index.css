@@ -488,6 +488,30 @@ a:hover {
   }
 }
 
+/* Breite Bildschirme: Menü liegt mittig in der Leiste, links und rechts gleich viel Platz */
+@media (min-width: 1280px) {
+  .nav {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .nav__end {
+    justify-self: end;
+    gap: 0.2rem;
+  }
+
+  .nav__links {
+    gap: 0;
+  }
+
+  .nav__links a {
+    padding-inline: 0.6rem;
+  }
+
+  .site-header.is-scrolled .nav__status {
+    padding-inline: 0.65rem;
+  }
+}
+
 /*===== Hero =====*/
 .hero {
   position: relative;
@@ -1320,7 +1344,8 @@ a:hover {
   position: relative;
   isolation: isolate;
   display: inline-grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  max-width: 100%; /* bei 200 % Schrift darf der Schalter nicht breiter als der Bildschirm werden */
   padding: 2px;
   border-radius: 999px;
   /* gleicher Look wie der Knopf "Zur Startseite" (.btn): Linie, schwache Fläche, 44 px hoch */
@@ -1342,7 +1367,8 @@ a:hover {
   font-size: var(--fs-sm);
   line-height: 1;
   text-decoration: none;
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: anywhere;
   color: var(--mute);
   transition: color 0.3s var(--ease);
 }
@@ -1425,10 +1451,12 @@ a:hover {
 .legal h1 {
   font-size: var(--fs-4xl);
   hyphens: manual;
+  overflow-wrap: anywhere; /* bei 200 % Schrift darf auch ein langes Wort wie Datenschutzerklärung umbrechen */
 }
 
 .legal section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   padding: 1.5rem 1.5rem;
   margin-bottom: 0.75rem;
@@ -1445,10 +1473,12 @@ a:hover {
 .legal li {
   color: color-mix(in srgb, var(--fg) 82%, var(--bg));
   font-size: var(--fs-base);
+  overflow-wrap: anywhere; /* lange Adressen und Wörter brechen um, statt die Seite breiter zu machen */
 }
 
 .legal__list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.4rem;
   padding-left: 1.1rem;
   list-style: disc;
@@ -1637,9 +1667,10 @@ html.is-leaving .site-footer {
   }
 }
 
-/* Einblenden beim Scrollen, Liste muss zu REVEAL in js/index.js passen */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  :is(
+/* Einblenden beim Scrollen, Liste muss zu REVEAL in js/index.js passen.
+   Versteckt wird erst, wenn das Skript die Klasse reveal-on gesetzt hat: Fällt das Skript aus, bleibt alles sichtbar. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on :is(
     .reveal,
     .section__head > .label,
     .prose > *,
@@ -1662,7 +1693,7 @@ html.is-leaving .site-footer {
       scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s);
   }
 
-  .cards > li.card {
+  .reveal-on .cards > li.card {
     transition:
       opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
       translate 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
@@ -1673,7 +1704,7 @@ html.is-leaving .site-footer {
   }
 
   /* dreifache Klasse, damit sie die Liste oben schlägt */
-  .is-visible.is-visible.is-visible {
+  .reveal-on .is-visible.is-visible.is-visible {
     opacity: 1;
     translate: none;
     scale: none;
@@ -1719,6 +1750,37 @@ html.is-leaving .site-footer {
   .hero__mark {
     height: min(70%, 26rem);
     fill: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  }
+}
+
+/* Mittlere Breiten: Der Menüpunkt zum Angebot wird kürzer, damit er nicht in die rechte Gruppe läuft */
+/* Angebot Webseiten */
+.offer__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 1.75rem;
+}
+
+.offer__lead {
+  max-width: 52ch;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+/* Schmale Tablets: Das Menü steht wie am Handy in einer zweiten Zeile, damit fünf Links nicht in die rechte Gruppe laufen */
+@media (min-width: 768px) and (max-width: 899px) {
+  .nav {
+    grid-template-areas:
+      "logo . end"
+      "links links links";
+    column-gap: 0.5rem;
+  }
+
+  .nav__links {
+    justify-content: space-around;
+    padding-top: 0.2rem;
+    border-top: 1px solid var(--line);
   }
 }
 
