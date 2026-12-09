@@ -19,6 +19,17 @@ ErrorDocument 403 /404.html
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
 </IfModule>
 
+# ===== Musterseiten einbetten (nur diese Website, nur unter /beispiele/) =====
+# Das Geräte-Schaubild auf webseiten.html zeigt die Musterseiten live in einem iframe.
+# Dafür darf nur dieser Ordner von der eigenen Domain eingebettet werden, überall sonst bleibt Einbetten verboten.
+# Alle übrigen Regeln der CSP sind dieselben wie oben, nur frame-ancestors ist 'self' statt 'none'.
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/beispiele/#">
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'"
+  </If>
+</IfModule>
+
 # ===== PDFs nicht in Suchmaschinen =====
 <IfModule mod_headers.c>
   <FilesMatch "\.pdf$">

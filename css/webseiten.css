@@ -323,6 +323,462 @@
   margin-top: 0.5rem;
 }
 
+/*===== Geräte-Schaubild (js/beispiele.js) =====*/
+.examples__list[hidden] {
+  display: none;
+}
+
+.devices {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  border-radius: var(--radius);
+}
+
+.devices:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.devices__stage {
+  position: relative;
+  container-type: inline-size; /* cqw-Maße der Geräte beziehen sich auf die Breite der Bühne */
+  width: 100%;
+  max-width: 62rem;
+}
+
+/* Bühne im Format 16:10, die Geräte sitzen in Prozent davon */
+.devices__scene {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  touch-action: pan-y; /* senkrecht scrollen bleibt, waagerecht wischt */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.device {
+  position: absolute;
+  --bezel: #0a0b0e;
+  --edge: color-mix(in srgb, var(--fg) 24%, var(--bg));
+  filter: drop-shadow(0 1.6cqw 2cqw rgba(0, 0, 0, 0.5));
+}
+
+.device__screen {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Vorschaubild bis die Live-Seite da ist, darüber die Musterseite im iframe (verkleinert auf Bildschirmbreite) */
+.device__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.device__frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--vw, 100%);
+  height: var(--vh, 100%);
+  border: 0;
+  background: #fff;
+  transform: scale(var(--s, 1));
+  transform-origin: 0 0;
+  opacity: 0;
+}
+
+.device__frame.is-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .device__frame.is-loaded {
+    transition: opacity 0.4s var(--ease);
+  }
+}
+
+/* Metall: Rahmen mit Lichtkante, Glas mit feiner Spiegelung */
+.device {
+  --metal: linear-gradient(145deg, #a9adb6 0%, #4a4d55 22%, #2b2d33 48%, #6c7079 70%, #34363c 100%);
+}
+
+.device__screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      112deg,
+      transparent 24%,
+      rgba(255, 255, 255, 0.11) 40%,
+      rgba(255, 255, 255, 0.03) 52%,
+      transparent 62%
+    );
+}
+
+/* Laptop: Aluminium-Deckel mit Bildschirm 16:10, Scharnier und Basis */
+.device--laptop {
+  left: 1%;
+  top: 4%;
+  width: 72%;
+  padding: 0.3cqw 0.3cqw 0;
+  border-radius: 1.6cqw 1.6cqw 0 0;
+  background: var(--metal);
+}
+
+.device--laptop .device__screen {
+  aspect-ratio: 16 / 10;
+  border: 0.9cqw solid var(--bezel);
+  border-bottom-width: 1.2cqw;
+  border-radius: 1.2cqw 1.2cqw 0 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Kamera im oberen Rand */
+.device--laptop .device__screen::after {
+  content: "";
+  position: absolute;
+  top: -0.55cqw;
+  left: 50%;
+  z-index: 4;
+  width: 0.35cqw;
+  height: 0.35cqw;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2c3a55 0 30%, #0a0b0e 70%);
+}
+
+.device__base {
+  position: relative;
+  height: 1.9cqw;
+  margin: 0 -3.6% -0.2cqw;
+  border-radius: 0.3cqw 0.3cqw 2cqw 2cqw / 0.3cqw 0.3cqw 1.1cqw 1.1cqw;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0, rgba(255, 255, 255, 0) 7%),
+    linear-gradient(180deg, #8d9099 0%, #4b4e56 45%, #25272c 100%);
+}
+
+/* Griffmulde */
+.device__base::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 15%;
+  height: 0.6cqw;
+  translate: -50% 0;
+  border-radius: 0 0 0.9cqw 0.9cqw;
+  background: linear-gradient(180deg, #14151a, #2f3138);
+}
+
+/* Tablet hochkant, 3:4, Metallrahmen */
+.device--tablet {
+  left: 58%;
+  bottom: 2%;
+  width: 21%;
+  padding: 0.3cqw;
+  border-radius: 2.2cqw;
+  background: var(--metal);
+}
+
+.device--tablet .device__screen {
+  aspect-ratio: 3 / 4;
+  border: 0.8cqw solid var(--bezel);
+  border-radius: 1.9cqw;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Handy hochkant, 1:2, Metallrahmen mit Tasten */
+.device--phone {
+  left: 82%;
+  bottom: 0;
+  width: 11.5%;
+  padding: 0.25cqw;
+  border-radius: 2.3cqw;
+  background: var(--metal);
+}
+
+.device--phone .device__screen {
+  aspect-ratio: 1 / 2;
+  border: 0.55cqw solid var(--bezel);
+  border-radius: 2cqw;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.device--phone .device__screen::after {
+  content: "";
+  position: absolute;
+  top: 1.4%;
+  left: 50%;
+  z-index: 4;
+  width: 22%;
+  aspect-ratio: 3.2 / 1;
+  translate: -50% 0;
+  border-radius: 99px;
+  background: #000;
+}
+
+/* Tasten an der Seite */
+.device--phone::before,
+.device--phone::after {
+  content: "";
+  position: absolute;
+  width: 0.25cqw;
+  border-radius: 0.2cqw;
+  background: #5b5f68;
+}
+
+.device--phone::before {
+  left: -0.25cqw;
+  top: 18%;
+  height: 9%;
+}
+
+.device--phone::after {
+  right: -0.25cqw;
+  top: 26%;
+  height: 13%;
+}
+
+/* Schatten auf der Fläche und ein zarter Schein hinter den Geräten */
+.devices__scene::before {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 4%;
+  bottom: -1%;
+  height: 7%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65), transparent 70%);
+  filter: blur(1.2cqw);
+  pointer-events: none;
+}
+
+.devices__stage::before {
+  content: "";
+  position: absolute;
+  inset: 6% 8%;
+  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* Geräteansicht: alle drei zusammen oder ein Gerät groß (data-fokus an .devices__scene) */
+.devices__switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+}
+
+.devices__mode {
+  min-height: 2.5rem;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--mute);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.devices__mode[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
+  color: var(--fg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .devices__mode:hover {
+    color: var(--fg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .device {
+    transition:
+      left 0.55s var(--ease),
+      top 0.55s var(--ease),
+      bottom 0.55s var(--ease),
+      width 0.55s var(--ease),
+      opacity 0.4s var(--ease),
+      visibility 0s;
+  }
+}
+
+.devices__scene[data-fokus="laptop"] .device--tablet,
+.devices__scene[data-fokus="laptop"] .device--phone,
+.devices__scene[data-fokus="tablet"] .device--laptop,
+.devices__scene[data-fokus="tablet"] .device--phone,
+.devices__scene[data-fokus="phone"] .device--laptop,
+.devices__scene[data-fokus="phone"] .device--tablet {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.devices__scene[data-fokus="laptop"] .device--laptop {
+  left: 7%;
+  top: 3%;
+  width: 86%;
+}
+
+.devices__scene[data-fokus="tablet"] .device--tablet {
+  left: 29.5%;
+  bottom: 3%;
+  width: 41%;
+}
+
+.devices__scene[data-fokus="phone"] .device--phone {
+  left: 36%;
+  bottom: 1%;
+  width: 28%;
+}
+
+/* auf kleinen Bildschirmen wird die Bühne bei Tablet und Handy höher, damit das Gerät groß genug ist */
+@media (max-width: 700px) {
+  .devices__scene[data-fokus="tablet"] {
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .devices__scene[data-fokus="phone"] {
+    aspect-ratio: 1 / 0.98;
+  }
+
+  .devices__scene[data-fokus="tablet"] .device--tablet {
+    left: 11%;
+    width: 78%;
+  }
+
+  .devices__scene[data-fokus="phone"] .device--phone {
+    left: 28%;
+    bottom: 1%;
+    width: 44%;
+  }
+}
+
+/* Steuerung und Beschriftung */
+.devices__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.devices__btn {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.devices__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+}
+
+.devices__btn--prev::before {
+  rotate: 135deg;
+  translate: 0.1rem 0;
+}
+
+.devices__btn--next::before {
+  rotate: -45deg;
+  translate: -0.1rem 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .devices__btn:hover {
+    background: var(--card-hover);
+    border-color: color-mix(in srgb, var(--fg) 40%, var(--bg));
+  }
+}
+
+.devices__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+/* Punkt klein, Trefferfläche groß genug (44 px) */
+.devices__dot {
+  position: relative;
+  width: 2.5rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.devices__dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 30%, var(--bg));
+  transition: background-color 0.25s var(--ease), scale 0.25s var(--ease);
+}
+
+.devices__dot[aria-current="true"]::before {
+  background: var(--accent);
+  scale: 1.35;
+}
+
+.devices__caption {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.devices__title {
+  margin: 0;
+}
+
+.devices__caption p:not(.label):not(.badge) {
+  color: var(--fg-soft);
+  font-size: var(--fs-base);
+}
+
+@media (max-width: 600px) {
+  .devices__controls {
+    gap: 0.25rem;
+  }
+
+  .devices__dot {
+    width: 2rem;
+    height: 2.5rem;
+  }
+}
+
 /*===== FAQ als einzelne Karten =====*/
 .faq {
   display: grid;
