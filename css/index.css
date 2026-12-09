@@ -1390,6 +1390,12 @@ a:hover {
   transform: translateY(6px);
 }
 
+/* Höhenwechsel beim Umschalten: der Rest der Seite gleitet nach, statt zu springen */
+.legal.is-resizing {
+  overflow: clip;
+  transition: height 0.5s var(--ease);
+}
+
 @keyframes legal-in {
   from { opacity: 0.01; transform: translateY(10px); }
 }

@@ -757,9 +757,29 @@
 
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+    // Die Seitenhöhe wechselt weich auf die neue Höhe, sonst springt der Footer beim Wechsel zwischen kurzem und langem Text
+    const RESIZE_MS = 500; // passt zu css/index.css (.legal.is-resizing)
+    let resizeTimer = 0;
+    const glideHeight = (from) => {
+      clearTimeout(resizeTimer);
+      article.classList.remove("is-resizing");
+      article.style.height = "";
+      const to = article.getBoundingClientRect().height;
+      if (prefersReducedMotion || Math.abs(to - from) < 2) return;
+      article.style.height = `${from}px`;
+      article.classList.add("is-resizing");
+      void article.offsetHeight; // Startwert festschreiben, dann zum Ziel laufen
+      article.style.height = `${to}px`;
+      resizeTimer = setTimeout(() => {
+        article.style.height = "";
+        article.classList.remove("is-resizing");
+      }, RESIZE_MS + 60);
+    };
+
     const swapText = (doc) => {
       const next = doc.querySelector(".legal");
       if (!next) throw new Error("kein Text");
+      const fromHeight = article.getBoundingClientRect().height;
       const nextHead = next.querySelector(".legal__head");
       const head = article.querySelector(".legal__head");
       head.querySelector(".label").textContent = nextHead.querySelector(".label").textContent;
@@ -772,6 +792,7 @@
         .forEach((el) => article.append(document.importNode(el, true)));
       article.className = next.className;
       article.classList.add("is-swapped");
+      glideHeight(fromHeight);
       document.title = doc.title;
     };
 
