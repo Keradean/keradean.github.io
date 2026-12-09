@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light" />
+  <title>Bäckerei Muster, Musterstadt</title>
+  <meta name="description" content="Bäckerei Muster in Musterstadt: Brot, Brötchen, Kuchen und Gebäck. Öffnungszeiten, Sortiment und Anfahrt." />
+  <meta name="theme-color" content="#FFFBEB" />
+  <meta property="og:type" content="business.business" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="Bäckerei Muster" />
+  <meta property="og:title" content="Bäckerei Muster, Musterstadt" />
+  <meta property="og:description" content="Brot, Brötchen, Kuchen und Gebäck in Musterstadt. Öffnungszeiten, Sortiment und Anfahrt." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Bäckerei Muster",
+    "telephone": "+491234567890",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Musterstraße 12",
+      "postalCode": "12345",
+      "addressLocality": "Musterstadt",
+      "addressCountry": "DE"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="top">
+    <div class="wrap top__bar">
+      <a class="logo" href="#">Bäckerei <span>Muster</span></a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#karte">Sortiment</a>
+        <a href="#besuch">Besuch</a>
+        <a href="#vorbestellung">Vorbestellen</a>
+      </nav>
+      <div class="top__right">
+        <a class="btn btn--terra btn--sm" href="tel:+491234567890" target="_top">Anrufen</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero-sec">
+      <div class="wrap">
+        <div class="hero">
+          <div class="hero__body">
+            <p id="status" class="status" role="status" hidden></p>
+            <h1>Brot, Brötchen <span class="accent">und Kuchen.</span></h1>
+            <p class="hero__lead">[Hier ein Satz zum Haus einsetzen, in den Worten des Betriebs, zum Beispiel seit wann es die Bäckerei gibt.] [Vorbestellung von Torten und Mengen nur nennen, wenn der Betrieb das anbietet.]</p>
+            <div class="hero__actions">
+              <a class="btn btn--terra" href="tel:+491234567890" target="_top">Vorbestellen: 01234 567890</a>
+              <a class="btn btn--line" href="#karte">Zum Sortiment</a>
+            </div>
+            <p class="hero__ort">Musterstraße 12, 12345 Musterstadt</p>
+          </div>
+          <div class="hero__panel">
+            <h2>Besuch</h2>
+            <p>Musterstraße 12<br>12345 Musterstadt</p>
+            <p>Di bis Sa, 6:30 bis 13:00 Uhr<br>Sonntag und Montag geschlossen</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fav" aria-labelledby="h-fav">
+      <div class="wrap">
+        <p class="pill">Aus dem Sortiment</p>
+        <h2 id="h-fav">Drei Beispiele</h2>
+        <ul class="cards">
+          <li class="card">
+            <span class="tag">Brot</span>
+            <h3>Roggenbrot</h3>
+            <p>Beispieltext, Beschreibung folgt</p>
+            <span class="price">4,20&nbsp;€</span>
+          </li>
+          <li class="card">
+            <span class="tag">Brötchen</span>
+            <h3>Laugenbrezel</h3>
+            <p>Beispieltext, Beschreibung folgt</p>
+            <span class="price">1,10&nbsp;€</span>
+          </li>
+          <li class="card">
+            <span class="tag">Kuchen</span>
+            <h3>Butterkuchen</h3>
+            <p>Das Stück</p>
+            <span class="price">2,60&nbsp;€</span>
+          </li>
+        </ul>
+        <p class="menu__note">Produkte und Preise auf dieser Seite sind Beispiele und stammen nicht von einem echten Betrieb.</p>
+      </div>
+    </section>
+
+    <section id="karte" class="menu" aria-labelledby="h-karte">
+      <div class="wrap">
+        <p class="pill">Sortiment</p>
+        <h2 id="h-karte">Was es gibt</h2>
+
+        <div class="menu__tabs" role="tablist" aria-label="Kategorien" hidden>
+          <button type="button" role="tab" id="t-brot" aria-controls="m-brot" aria-selected="true">Brot</button>
+          <button type="button" role="tab" id="t-broetchen" aria-controls="m-broetchen" aria-selected="false">Brötchen</button>
+          <button type="button" role="tab" id="t-kuchen" aria-controls="m-kuchen" aria-selected="false">Kuchen</button>
+          <button type="button" role="tab" id="t-getraenke" aria-controls="m-getraenke" aria-selected="false">Getränke</button>
+        </div>
+
+        <div class="menu__panel" id="m-brot">
+          <h3>Brot</h3>
+          <ul class="dishes">
+            <li><div><h4>Roggenbrot</h4><p>750 g</p></div><span class="price">4,20&nbsp;€</span></li>
+            <li><div><h4>Mischbrot</h4><p>750 g</p></div><span class="price">3,90&nbsp;€</span></li>
+            <li><div><h4>Vollkornbrot</h4><p>500 g</p></div><span class="price">3,80&nbsp;€</span></li>
+            <li><div><h4>Baguette</h4></div><span class="price">1,90&nbsp;€</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__panel" id="m-broetchen">
+          <h3>Brötchen</h3>
+          <ul class="dishes">
+            <li><div><h4>Brötchen</h4></div><span class="price">0,60&nbsp;€</span></li>
+            <li><div><h4>Laugenbrezel</h4></div><span class="price">1,10&nbsp;€</span></li>
+            <li><div><h4>Körnerbrötchen</h4></div><span class="price">0,90&nbsp;€</span></li>
+            <li><div><h4>Croissant</h4></div><span class="price">1,50&nbsp;€</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__panel" id="m-kuchen">
+          <h3>Kuchen und Gebäck</h3>
+          <ul class="dishes">
+            <li><div><h4>Butterkuchen</h4><p>Das Stück</p></div><span class="price">2,60&nbsp;€</span></li>
+            <li><div><h4>Apfeltasche</h4></div><span class="price">2,20&nbsp;€</span></li>
+            <li><div><h4>Zimtschnecke</h4></div><span class="price">2,40&nbsp;€</span></li>
+            <li><div><h4>Torte nach Wunsch</h4><p>Nur auf Vorbestellung, Preis nach Absprache</p></div><span class="price">auf Anfrage</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__panel" id="m-getraenke">
+          <h3>Getränke</h3>
+          <ul class="dishes">
+            <li><div><h4>Kaffee</h4></div><span class="price">2,50&nbsp;€</span></li>
+            <li><div><h4>Cappuccino</h4></div><span class="price">3,20&nbsp;€</span></li>
+            <li><div><h4>Tee</h4><p>Kännchen</p></div><span class="price">3,20&nbsp;€</span></li>
+            <li><div><h4>Wasser</h4><p>0,25 l</p></div><span class="price">2,00&nbsp;€</span></li>
+          </ul>
+        </div>
+
+        <p class="menu__note">[Preishinweis, zum Beispiel zur Mehrwertsteuer, nur nach Angabe des Betriebs.] [Allergene und Zusatzstoffe: Angabe des Betriebs einsetzen, nichts selbst ergänzen.]</p>
+      </div>
+    </section>
+
+    <section class="atmo" aria-labelledby="h-atmo">
+      <div class="wrap">
+        <p class="pill">Das Haus</p>
+        <h2 id="h-atmo">Backstube, Theke, Sitzplätze</h2>
+        <div class="atmo__grid">
+          <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Backstube">Platzhalter:<br>Foto aus der Backstube</div>
+          <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Verkaufstheke">Platzhalter:<br>Foto von der Theke</div>
+          <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Sitzplätze">Platzhalter:<br>Foto von den Sitzplätzen</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="besuch" aria-labelledby="h-besuch">
+      <div class="wrap">
+        <p class="pill">Besuch</p>
+        <h2 id="h-besuch">Öffnungszeiten und Anfahrt</h2>
+        <div class="grid">
+          <div class="card">
+            <table class="hours">
+              <caption class="sr">Öffnungszeiten pro Wochentag</caption>
+              <tbody>
+                <tr data-day="1"><th scope="row">Montag</th><td>geschlossen</td></tr>
+                <tr data-day="2"><th scope="row">Dienstag</th><td>6:30 bis 13:00 Uhr</td></tr>
+                <tr data-day="3"><th scope="row">Mittwoch</th><td>6:30 bis 13:00 Uhr</td></tr>
+                <tr data-day="4"><th scope="row">Donnerstag</th><td>6:30 bis 13:00 Uhr</td></tr>
+                <tr data-day="5"><th scope="row">Freitag</th><td>6:30 bis 13:00 Uhr</td></tr>
+                <tr data-day="6"><th scope="row">Samstag</th><td>6:30 bis 13:00 Uhr</td></tr>
+                <tr data-day="0"><th scope="row">Sonntag</th><td>geschlossen</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="anfahrt" class="card">
+            <h3>Bäckerei Muster</h3>
+            <p>Musterstraße 12<br>12345 Musterstadt</p>
+            <p>Telefon: <a href="tel:+491234567890" target="_top">01234 567890</a></p>
+            <p><a href="https://www.openstreetmap.org/search?query=Musterstra%C3%9Fe%2012%20Musterstadt" rel="noopener noreferrer">Auf der Karte ansehen</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vorbestellung" class="cta-sec" aria-labelledby="h-book">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="h-book">Rufen Sie uns an</h2>
+          <p>[Was sich vorbestellen lässt, vom Betrieb bestätigen lassen, zum Beispiel Torten.] Wir freuen uns auf Ihren Besuch.</p>
+          <a class="btn btn--light" href="tel:+491234567890" target="_top">Jetzt anrufen: 01234 567890</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <h2>Bäckerei Muster</h2>
+          <p>Brot, Brötchen und Kuchen</p>
+        </div>
+        <div>
+          <h3>Besuchen Sie uns</h3>
+          <p>Musterstraße 12<br>12345 Musterstadt</p>
+        </div>
+        <div>
+          <h3>Öffnungszeiten</h3>
+          <p>Di bis Sa<br>6:30 bis 13:00 Uhr<br>So und Mo geschlossen</p>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
+          <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+        </div>
+      </div>
+      <p class="wordmark" aria-hidden="true">Muster</p>
+    </div>
+  </footer>
+
+  <a class="callbar" href="tel:+491234567890" target="_top">Anrufen: 01234 567890</a>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="light" />
+  <title>Bistro Muster, Musterstadt</title>
+  <meta name="description" content="Bistro Muster in Musterstadt: Frühstück, Mittagstisch und Kuchen. Öffnungszeiten, Speisekarte und Anfahrt." />
+  <meta name="theme-color" content="#FFFBEB" />
+  <meta property="og:type" content="restaurant.restaurant" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="Bistro Muster" />
+  <meta property="og:title" content="Bistro Muster, Musterstadt" />
+  <meta property="og:description" content="Frühstück, Mittagstisch und Kuchen in Musterstadt. Öffnungszeiten, Speisekarte und Anfahrt." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Bistro Muster",
+    "telephone": "+491234567890",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Musterstraße 12",
+      "postalCode": "12345",
+      "addressLocality": "Musterstadt",
+      "addressCountry": "DE"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="top">
+    <div class="wrap top__bar">
+      <a class="logo" href="#">Bistro <span>Muster</span></a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#karte">Karte</a>
+        <a href="#besuch">Besuch</a>
+        <a href="#reservierung">Reservieren</a>
+      </nav>
+      <div class="top__right">
+        <a class="btn btn--terra btn--sm" href="tel:+491234567890" target="_top">Anrufen</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero-sec">
+      <div class="wrap">
+        <div class="hero">
+          <div class="hero__body">
+            <p id="status" class="status" role="status" hidden></p>
+            <h1>Frühstück, Mittag <span class="accent">und Kuchen.</span></h1>
+            <p class="hero__lead">[Hier ein Satz zum Haus einsetzen, in den Worten des Betriebs.] Für einen Tisch rufen Sie uns am besten kurz an.</p>
+            <div class="hero__actions">
+              <a class="btn btn--terra" href="tel:+491234567890" target="_top">Tisch reservieren: 01234 567890</a>
+              <a class="btn btn--line" href="#karte">Zur Karte</a>
+            </div>
+          </div>
+          <div class="hero__panel">
+            <h2>Besuch</h2>
+            <p>Musterstraße 12<br>12345 Musterstadt</p>
+            <p>Di bis So, 9:00 bis 18:00 Uhr<br>Montag Ruhetag</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fav" aria-labelledby="h-fav">
+      <div class="wrap">
+        <p class="pill">Aus der Karte</p>
+        <h2 id="h-fav">Drei Beispiele</h2>
+        <ul class="cards">
+          <li class="card">
+            <span class="tag">Frühstück</span>
+            <h3>Shakshuka</h3>
+            <p>Eier in Tomaten und Paprika, mit Brot</p>
+            <span class="price">9,50&nbsp;€</span>
+          </li>
+          <li class="card card--terra">
+            <span class="tag">Mittag</span>
+            <h3>Bowl des Tages</h3>
+            <p>Mit Gemüse der Saison, Beschreibung folgt</p>
+            <span class="price">11,50&nbsp;€</span>
+          </li>
+          <li class="card card--orange">
+            <span class="tag">Kuchen</span>
+            <h3>Kuchen vom Blech</h3>
+            <p>Wechselt täglich</p>
+            <span class="price">3,80&nbsp;€</span>
+          </li>
+        </ul>
+        <p class="menu__note">Gerichte und Preise auf dieser Seite sind Beispiele und stammen nicht von einem echten Betrieb.</p>
+      </div>
+    </section>
+
+    <section id="karte" class="menu" aria-labelledby="h-karte">
+      <div class="wrap">
+        <p class="pill">Speisekarte</p>
+        <h2 id="h-karte">Was es gibt</h2>
+
+        <div class="menu__tabs" role="tablist" aria-label="Kategorien" hidden>
+          <button type="button" role="tab" id="t-fruehstueck" aria-controls="m-fruehstueck" aria-selected="true">Frühstück</button>
+          <button type="button" role="tab" id="t-mittag" aria-controls="m-mittag" aria-selected="false">Mittag</button>
+          <button type="button" role="tab" id="t-kuchen" aria-controls="m-kuchen" aria-selected="false">Kuchen</button>
+          <button type="button" role="tab" id="t-getraenke" aria-controls="m-getraenke" aria-selected="false">Getränke</button>
+        </div>
+
+        <div class="menu__panel" id="m-fruehstueck" role="tabpanel" aria-labelledby="t-fruehstueck">
+          <h3>Frühstück</h3>
+          <ul class="dishes">
+            <li><div><h4>Shakshuka</h4><p>Eier in Tomaten und Paprika, mit Brot</p></div><span class="price">9,50&nbsp;€</span></li>
+            <li><div><h4>Müslischale</h4><p>Joghurt, Obst, Haferflocken</p></div><span class="price">6,50&nbsp;€</span></li>
+            <li><div><h4>Rührei</h4><p>Mit Brot und Salat</p></div><span class="price">7,50&nbsp;€</span></li>
+            <li><div><h4>Brotkorb</h4><p>Verschiedene Sorten, Butter, Aufstrich</p></div><span class="price">5,50&nbsp;€</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__panel" id="m-mittag" role="tabpanel" aria-labelledby="t-mittag">
+          <h3>Mittag</h3>
+          <ul class="dishes">
+            <li><div><h4>Bowl des Tages</h4><p>Mit Gemüse der Saison</p></div><span class="price">11,50&nbsp;€</span></li>
+            <li><div><h4>Pasta des Tages</h4><p>Frische Soße, Beschreibung folgt</p></div><span class="price">10,50&nbsp;€</span></li>
+            <li><div><h4>Suppe des Tages</h4><p>Mit Brot</p></div><span class="price">6,50&nbsp;€</span></li>
+            <li><div><h4>Gemischter Salat</h4><p>Mit Hausdressing</p></div><span class="price">7,50&nbsp;€</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__panel" id="m-kuchen" role="tabpanel" aria-labelledby="t-kuchen">
+          <h3>Kuchen</h3>
+          <ul class="dishes">
+            <li><div><h4>Kuchen vom Blech</h4><p>Wechselt täglich</p></div><span class="price">3,80&nbsp;€</span></li>
+            <li><div><h4>Käsekuchen</h4></div><span class="price">4,20&nbsp;€</span></li>
+            <li><div><h4>Schokokuchen</h4></div><span class="price">4,20&nbsp;€</span></li>
+          </ul>
+        </div>
+
+        <div class="menu__panel" id="m-getraenke" role="tabpanel" aria-labelledby="t-getraenke">
+          <h3>Getränke</h3>
+          <ul class="dishes">
+            <li><div><h4>Kaffee</h4></div><span class="price">2,80&nbsp;€</span></li>
+            <li><div><h4>Cappuccino</h4></div><span class="price">3,50&nbsp;€</span></li>
+            <li><div><h4>Tee</h4><p>Kännchen</p></div><span class="price">3,50&nbsp;€</span></li>
+            <li><div><h4>Frisch gepresster Saft</h4><p>0,3 l</p></div><span class="price">4,50&nbsp;€</span></li>
+            <li><div><h4>Wasser</h4><p>0,25 l</p></div><span class="price">2,50&nbsp;€</span></li>
+          </ul>
+        </div>
+
+        <p class="menu__note">Die Preise verstehen sich inklusive Mehrwertsteuer. [Allergene und Zusatzstoffe: Angabe des Betriebs einsetzen, nichts selbst ergänzen.]</p>
+      </div>
+    </section>
+
+    <section class="atmo" aria-labelledby="h-atmo">
+      <div class="wrap">
+        <p class="pill">Das Haus</p>
+        <h2 id="h-atmo">Gastraum, Theke, Terrasse</h2>
+        <div class="atmo__grid">
+          <div class="photo" role="img" aria-label="Platzhalter für ein Foto des Gastraums">Platzhalter:<br>Foto vom Gastraum</div>
+          <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Theke">Platzhalter:<br>Foto von der Theke</div>
+          <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Terrasse">Platzhalter:<br>Foto von der Terrasse</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="besuch" aria-labelledby="h-besuch">
+      <div class="wrap">
+        <p class="pill">Besuch</p>
+        <h2 id="h-besuch">Öffnungszeiten und Anfahrt</h2>
+        <div class="grid">
+          <div class="card">
+            <table class="hours">
+              <caption class="sr">Öffnungszeiten pro Wochentag</caption>
+              <tbody>
+                <tr data-day="1"><th scope="row">Montag</th><td>Ruhetag</td></tr>
+                <tr data-day="2"><th scope="row">Dienstag</th><td>9:00 bis 18:00 Uhr</td></tr>
+                <tr data-day="3"><th scope="row">Mittwoch</th><td>9:00 bis 18:00 Uhr</td></tr>
+                <tr data-day="4"><th scope="row">Donnerstag</th><td>9:00 bis 18:00 Uhr</td></tr>
+                <tr data-day="5"><th scope="row">Freitag</th><td>9:00 bis 18:00 Uhr</td></tr>
+                <tr data-day="6"><th scope="row">Samstag</th><td>9:00 bis 18:00 Uhr</td></tr>
+                <tr data-day="0"><th scope="row">Sonntag</th><td>9:00 bis 18:00 Uhr</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="anfahrt" class="card">
+            <h3>Bistro Muster</h3>
+            <p>Musterstraße 12<br>12345 Musterstadt</p>
+            <p>Telefon: <a href="tel:+491234567890" target="_top">01234 567890</a></p>
+            <p><a href="https://www.openstreetmap.org/search?query=Musterstra%C3%9Fe%2012%20Musterstadt" rel="noopener noreferrer">Auf der Karte ansehen</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservierung" class="cta-sec" aria-labelledby="h-book">
+      <div class="wrap">
+        <div class="cta">
+          <h2 id="h-book">Rufen Sie uns an</h2>
+          <p>Einen Tisch reservieren Sie bei uns telefonisch. Wir freuen uns auf Ihren Besuch.</p>
+          <a class="btn btn--light" href="tel:+491234567890" target="_top">Jetzt anrufen: 01234 567890</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <h2>Bistro Muster</h2>
+          <p>Frühstück, Mittag und Kuchen</p>
+        </div>
+        <div>
+          <h3>Besuchen Sie uns</h3>
+          <p>Musterstraße 12<br>12345 Musterstadt</p>
+        </div>
+        <div>
+          <h3>Öffnungszeiten</h3>
+          <p>Di bis So<br>9:00 bis 18:00 Uhr<br>Mo Ruhetag</p>
+        </div>
+        <div>
+          <h3>Rechtliches</h3>
+          <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+        </div>
+      </div>
+      <p class="wordmark" aria-hidden="true">Muster</p>
+    </div>
+  </footer>
+
+  <a class="callbar" href="tel:+491234567890" target="_top">Anrufen: 01234 567890</a>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="Illustration: Rohre mit Wassertropfen">
+  <rect width="640" height="520" rx="28" fill="#DCEBFA"/>
+  <g fill="none" stroke="#0B63CE" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 150h230a60 60 0 0 1 60 60v90"/>
+    <path d="M360 300v70a50 50 0 0 0 50 50h160"/>
+  </g>
+  <g fill="#0A4FA6">
+    <rect x="30" y="120" width="30" height="60" rx="8"/>
+    <rect x="330" y="395" width="64" height="50" rx="8"/>
+    <rect x="560" y="395" width="40" height="50" rx="8"/>
+    <rect x="335" y="190" width="50" height="36" rx="8"/>
+  </g>
+  <g fill="#FFFFFF" opacity=".9">
+    <circle cx="150" cy="150" r="7"/><circle cx="220" cy="150" r="7"/><circle cx="360" cy="260" r="7"/><circle cx="470" cy="420" r="7"/>
+  </g>
+  <path d="M470 70c22 30 34 52 34 72a34 34 0 0 1-68 0c0-20 12-42 34-72z" fill="#0B63CE"/>
+  <path d="M510 210c11 15 17 26 17 36a17 17 0 0 1-34 0c0-10 6-21 17-36z" fill="#5AA9FF"/>
+</svg>

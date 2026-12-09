@@ -283,27 +283,96 @@ p {
 .links__social {
   grid-template-columns: repeat(3, 3rem);
   justify-content: center;
-  gap: 1rem;
+  gap: 1.75rem;
+  margin-bottom: 1.5rem; /* Platz für die Beschriftung unter den Symbolen */
 }
 
-.links__social a {
-  display: grid;
-  place-items: center;
+/* Symbole: Stapel aus fünf Rahmen, beim Darüberfahren oder Fokussieren fächert er sich schräg auf */
+/* Idee: Uiverse.io, "Social tooltip" von vikas7754, MIT-Lizenz, Copyright (c) vikas7754 (Vikas), https://uiverse.io/vikas7754/evil-mule-52 */
+.links__icon {
+  position: relative;
+  display: block;
   width: 3rem;
   height: 3rem;
-  translate: var(--mx, 0px) var(--my, 0px); /* Zug zum Zeiger, gesetzt von js/links.js */
-  transition: transform 0.25s var(--ease), translate 0.2s ease-out;
+  color: var(--accent);
 }
 
-/* Symbole werden beim Darüberfahren größer, ohne Hintergrund */
+.links__layer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s var(--ease);
+}
+
+.links__layer > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 0.35rem;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.links__layer > span:last-child {
+  background: var(--bg);
+}
+
+.links__label {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  opacity: 0;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: bottom 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+
+.links__icon:focus-visible .links__layer {
+  transform: rotate(-35deg) skew(20deg);
+}
+
+.links__icon:focus-visible .links__layer > span:nth-child(1) { opacity: 0.2; }
+.links__icon:focus-visible .links__layer > span:nth-child(2) { opacity: 0.4; transform: translate(0.3rem, -0.3rem); }
+.links__icon:focus-visible .links__layer > span:nth-child(3) { opacity: 0.6; transform: translate(0.6rem, -0.6rem); }
+.links__icon:focus-visible .links__layer > span:nth-child(4) { opacity: 0.8; transform: translate(0.9rem, -0.9rem); }
+.links__icon:focus-visible .links__layer > span:nth-child(5) { opacity: 1; transform: translate(1.2rem, -1.2rem); }
+
+.links__icon:focus-visible .links__label {
+  bottom: -2rem;
+  opacity: 1;
+}
+
 @media (hover: hover) {
-  .links__social a:hover {
-    transform: scale(1.2);
+  .links__icon:hover .links__layer {
+    transform: rotate(-35deg) skew(20deg);
+  }
+
+  .links__icon:hover .links__layer > span:nth-child(1) { opacity: 0.2; }
+  .links__icon:hover .links__layer > span:nth-child(2) { opacity: 0.4; transform: translate(0.3rem, -0.3rem); }
+  .links__icon:hover .links__layer > span:nth-child(3) { opacity: 0.6; transform: translate(0.6rem, -0.6rem); }
+  .links__icon:hover .links__layer > span:nth-child(4) { opacity: 0.8; transform: translate(0.9rem, -0.9rem); }
+  .links__icon:hover .links__layer > span:nth-child(5) { opacity: 1; transform: translate(1.2rem, -1.2rem); }
+
+  .links__icon:hover .links__label {
+    bottom: -2rem;
+    opacity: 1;
   }
 }
 
-.links__social a:active {
-  transform: scale(0.95);
+/* Bewegung reduzieren: keine Drehung und kein Versatz, nur die Beschriftung blendet ein */
+@media (prefers-reduced-motion: reduce) {
+  .links__layer,
+  .links__layer > span {
+    transform: none !important;
+    transition: none;
+  }
+
+  .links__label {
+    transition: opacity 0.2s linear;
+  }
 }
 
 .links a:focus-visible,

@@ -54,7 +54,7 @@
 
   document.documentElement.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
 
-  // Knöpfe und Symbole folgen dem Zeiger leicht (wie .btn in js/index.js)
+  // Knöpfe folgen dem Zeiger leicht (wie .btn in js/index.js)
   const pull = (el, maxPull) => {
     const MAGNET = 0.18; // Anteil des Abstands zur Mitte
     const clamp = (v) => Math.max(-maxPull, Math.min(maxPull, v));
@@ -74,5 +74,4 @@
   };
 
   document.querySelectorAll(".links__btn").forEach((el) => pull(el, 7));
-  document.querySelectorAll(".links__social a").forEach((el) => pull(el, 5));
 })();
