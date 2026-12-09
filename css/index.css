@@ -699,6 +699,11 @@ a:hover {
   padding-block: var(--section-space);
 }
 
+/* Beim Anspringen (Menü) zählt der Abschnittsinhalt, nicht der Leerraum darüber */
+.section[id] {
+  scroll-margin-top: calc(var(--section-space) * -1 + 0.5rem);
+}
+
 .section__head {
   display: grid;
   justify-items: center;

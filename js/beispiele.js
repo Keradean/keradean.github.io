@@ -102,32 +102,116 @@
   // Geräteansicht umschalten: alle drei oder ein Gerät groß
   const ANSICHTEN = [["alle", "Alle"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Handy"]];
   const switcher = el("div", "devices__switch", { role: "group", "aria-label": "Geräteansicht" });
+  const thumb = el("span", "devices__thumb", { "aria-hidden": "true" });
+  switcher.append(thumb);
+
+  // Pille wie beim Umschalter Impressum/Datenschutz: vorderes Ende läuft vor, hinteres folgt, Enden leicht ausgebuchtet
+  const DAUER = 500;
+  const BAUCH = 4; // Ausbuchtung an den Enden in px
+  const ENGE = 3; // so viel dünner wird die Pille in der Mitte in px
+  const RAND = 2; // Innenabstand des Schalters in px
+  const weich = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+  const reduziert = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let von = 0; // linkes und rechtes Ende in px
+  let bis = 0;
+  let lauf = 0;
+  const zeichne = (l, r, t = 0) => {
+    const bauch = BAUCH * Math.sin(4 * Math.PI * t) * (1 - t);
+    const enge = ENGE * Math.sin(Math.PI * t);
+    thumb.style.left = `${l - bauch}px`;
+    thumb.style.width = `${r - l + 2 * bauch}px`;
+    thumb.style.top = thumb.style.bottom = `${RAND + enge}px`;
+  };
+  const ziel = (b) => [b.offsetLeft, b.offsetLeft + b.offsetWidth];
+  const schiebeZu = (b, animiert) => {
+    cancelAnimationFrame(lauf);
+    const [l, r] = ziel(b);
+    if (!animiert || reduziert.matches || !bis) {
+      von = l;
+      bis = r;
+      zeichne(l, r);
+      return;
+    }
+    const l0 = von, r0 = bis;
+    const nachRechts = l > l0;
+    let start;
+    const schritt = (now) => {
+      start ??= now;
+      const t = Math.min((now - start) / DAUER, 1);
+      const vorn = weich(Math.min(2 * t, 1));
+      const hinten = weich(Math.max(2 * t - 1, 0));
+      von = l0 + (l - l0) * (nachRechts ? hinten : vorn);
+      bis = r0 + (r - r0) * (nachRechts ? vorn : hinten);
+      zeichne(von, bis, t);
+      lauf = t < 1 ? requestAnimationFrame(schritt) : 0;
+    };
+    lauf = requestAnimationFrame(schritt);
+  };
+
   const switchButtons = ANSICHTEN.map(([key, label]) => {
     const b = el("button", "devices__mode", { type: "button", "aria-pressed": key === "alle" ? "true" : "false" });
     b.textContent = label;
     b.addEventListener("click", () => {
       scene.dataset.fokus = key;
       switchButtons.forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      schiebeZu(b, true);
     });
     switcher.append(b);
     return b;
   });
+  const aktiverKnopf = () => switchButtons.find((x) => x.getAttribute("aria-pressed") === "true");
   scene.dataset.fokus = "alle";
 
   root.append(switcher, stage, controls, caption);
   list.after(root);
   list.hidden = true;
+  schiebeZu(aktiverKnopf(), false);
+  if ("ResizeObserver" in window) new ResizeObserver(() => schiebeZu(aktiverKnopf(), false)).observe(switcher);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => schiebeZu(aktiverKnopf(), false));
   section.classList.add("has-stage");
 
   // ===== Live-Seite im Gerät =====
   let live = false; // erst laden, wenn das Schaubild in die Nähe des Bildschirms kommt
   let index = 0;
 
+  // Was im Gerät passiert, darf die Seite außen nicht bewegen: Sprungmarken scrollen nur im Gerät,
+  // am Ende der Musterseite wird nicht an die Hauptseite weitergereicht, und springt trotzdem etwas
+  // (z. B. Fokus beim Öffnen eines Fensters), bleibt die Hauptseite kurz nach jeder Eingabe im Gerät an ihrer Stelle.
+  let haltBis = 0;
+  let haltY = 0;
+  window.addEventListener("scroll", () => {
+    if (performance.now() < haltBis && Math.abs(window.scrollY - haltY) > 1) {
+      window.scrollTo({ top: haltY, behavior: "instant" });
+    }
+  }, { passive: true });
+
+  const keepPageStill = (frame, doc) => {
+    const win = frame.contentWindow;
+    const merke = () => {
+      haltY = window.scrollY;
+      haltBis = performance.now() + 1500;
+    };
+    ["pointerdown", "keydown", "touchstart"].forEach((t) => doc.addEventListener(t, merke, { capture: true, passive: true }));
+    doc.documentElement.style.setProperty("overscroll-behavior", "contain");
+    doc.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented) return;
+      e.preventDefault();
+      const id = decodeURIComponent(a.getAttribute("href").slice(1));
+      const ziel = id ? doc.getElementById(id) : null;
+      if (id && !ziel) return;
+      const pad = parseFloat(win.getComputedStyle(doc.documentElement).scrollPaddingTop) || 0;
+      const top = ziel ? ziel.getBoundingClientRect().top + win.scrollY - pad : 0;
+      win.scrollTo({ top, behavior: "auto" });
+    });
+  };
+
   const onFrameLoad = (frame) => {
     let doc = null;
     try { doc = frame.contentDocument; } catch (e) { doc = null; }
     if (!doc || !doc.body) return;
     frame.classList.add("is-loaded");
+    keepPageStill(frame, doc);
     // Links nach außen öffnen in einem neuen Tab (fremde Seiten dürfen sich nicht einbetten lassen)
     doc.querySelectorAll('a[href^="http"]').forEach((a) => {
       a.target = "_blank";

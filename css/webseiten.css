@@ -569,35 +569,39 @@
   pointer-events: none;
 }
 
-/* Geräteansicht: alle drei zusammen oder ein Gerät groß (data-fokus an .devices__scene) */
+/* Geräteansicht: alle drei zusammen oder ein Gerät groß (data-fokus an .devices__scene).
+   Look und Bewegung wie der Umschalter Impressum/Datenschutz (.legal-switch), Pille per js/beispiele.js */
 .devices__switch {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 2px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  background: var(--card);
+  border-radius: 999px;
+  background: var(--surface-faint);
 }
 
 .devices__mode {
-  min-height: 2.5rem;
-  padding: 0.4rem 1.1rem;
+  position: relative;
+  z-index: 1;
+  min-height: calc(2.75rem - 6px);
+  padding: 0 1.1rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   background: none;
   color: var(--mute);
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  line-height: 1;
   cursor: pointer;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+  transition: color 0.3s var(--ease);
 }
 
 .devices__mode[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--accent) 18%, var(--bg));
   color: var(--fg);
 }
 
@@ -605,6 +609,20 @@
   .devices__mode:hover {
     color: var(--fg);
   }
+}
+
+/* Die Pille hinter dem aktiven Knopf, Lage und Breite setzt das Skript */
+.devices__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--fg) 35%, var(--bg));
+  background: color-mix(in srgb, var(--fg) 12%, var(--bg));
+  box-sizing: border-box;
 }
 
 @media (prefers-reduced-motion: no-preference) {
