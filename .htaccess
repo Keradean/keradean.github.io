@@ -39,6 +39,15 @@ ErrorDocument 403 /404.html
   RewriteRule ^ - [F]
 </IfModule>
 
+# ===== /index.html auf / umleiten =====
+# Die Startseiten haben nur eine Adresse: / und /en/ (passt zu den Canonical-Links).
+# Die Bedingung prüft die echte Anfrage, damit der Server nicht in eine Schleife läuft.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+</IfModule>
+
 # ===== Musterseiten einbetten (nur diese Website, nur unter /beispiele/) =====
 # Das Geräte-Schaubild auf webseiten.html zeigt die Musterseiten live in einem iframe.
 # Dafür darf nur dieser Ordner von der eigenen Domain eingebettet werden, überall sonst bleibt Einbetten verboten.
