@@ -278,7 +278,7 @@
 
     if (!counters.length || !("IntersectionObserver" in window) || prefersReducedMotion) return;
 
-    const format = new Intl.NumberFormat("de-DE");
+    const format = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "de-DE");
     const easeOut = (t) => 1 - Math.pow(1 - t, 4);
 
     const duration = 700;

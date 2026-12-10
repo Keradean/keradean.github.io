@@ -10,11 +10,45 @@
   const list = section && section.querySelector(".examples__list");
   if (!list) return;
 
+  // Texte der Oberfläche, je nach Sprache der Seite (en/webseiten.html ist die englische Fassung)
+  const EN = document.documentElement.lang === "en";
+  const T = EN
+    ? {
+        names: { laptop: "Laptop", tablet: "Tablet", phone: "Phone" },
+        tabletAlt: "The same sample site on the tablet",
+        region: "Sample sites on laptop, tablet and phone. Use the left and right arrow keys to browse.",
+        carousel: "Carousel",
+        prev: "Previous sample site",
+        next: "Next sample site",
+        show: (t) => `Show ${t}`,
+        badge: "Sample site",
+        views: [["alle", "All"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Phone"]],
+        viewLabel: "Device view",
+        frameTitle: (t, d) => `${t}, sample site live on the ${d}`,
+        count: (i, n) => `${i} of ${n}`,
+        open: (t) => `Open sample site ${t} (German)`,
+      }
+    : {
+        names: { laptop: "Laptop", tablet: "Tablet", phone: "Handy" },
+        tabletAlt: "Dieselbe Musterseite auf dem Tablet",
+        region: "Musterseiten auf Laptop, Tablet und Handy. Mit den Pfeiltasten links und rechts blättern.",
+        carousel: "Karussell",
+        prev: "Vorherige Musterseite",
+        next: "Nächste Musterseite",
+        show: (t) => `${t} anzeigen`,
+        badge: "Musterseite",
+        views: [["alle", "Alle"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Handy"]],
+        viewLabel: "Geräteansicht",
+        frameTitle: (t, d) => `${t}, Musterseite live auf dem ${d}`,
+        count: (i, n) => `${i} von ${n}`,
+        open: (t) => `Musterseite ${t} öffnen`,
+      };
+
   // Breite der Musterseite im Gerät (CSS-Pixel), danach wird auf die Bildschirmbreite verkleinert
   const GERAETE = {
-    laptop: { name: "Laptop", breite: 1440, bild: [1200, 750] },
-    tablet: { name: "Tablet", breite: 768, bild: [480, 640] },
-    phone: { name: "Handy", breite: 390, bild: [260, 520] },
+    laptop: { name: T.names.laptop, breite: 1440, bild: [1200, 750] },
+    tablet: { name: T.names.tablet, breite: 768, bild: [480, 640] },
+    phone: { name: T.names.phone, breite: 390, bild: [260, 520] },
   };
 
   // ===== Daten aus den Karten lesen =====
@@ -27,7 +61,7 @@
       text: card.querySelector("h3 + p").textContent.trim(),
       href: link.getAttribute("href"),
       laptop: { src: desktop.getAttribute("src"), alt: desktop.alt },
-      tablet: { src: card.dataset.tablet, alt: "Dieselbe Musterseite auf dem Tablet" },
+      tablet: { src: card.dataset.tablet, alt: T.tabletAlt },
       phone: { src: phone.getAttribute("src"), alt: phone.alt },
     };
   });
@@ -43,8 +77,8 @@
 
   const root = el("div", "devices", {
     role: "group",
-    "aria-roledescription": "Karussell",
-    "aria-label": "Musterseiten auf Laptop, Tablet und Handy. Mit den Pfeiltasten links und rechts blättern.",
+    "aria-roledescription": T.carousel,
+    "aria-label": T.region,
     tabindex: "0",
   });
   const stage = el("div", "devices__stage");
@@ -76,12 +110,12 @@
     fit();
   });
 
-  const prev = el("button", "devices__btn devices__btn--prev", { type: "button", "aria-label": "Vorherige Musterseite" });
-  const next = el("button", "devices__btn devices__btn--next", { type: "button", "aria-label": "Nächste Musterseite" });
+  const prev = el("button", "devices__btn devices__btn--prev", { type: "button", "aria-label": T.prev });
+  const next = el("button", "devices__btn devices__btn--next", { type: "button", "aria-label": T.next });
   const dots = el("ol", "devices__dots");
   const dotButtons = slides.map((s, i) => {
     const li = el("li");
-    const b = el("button", "devices__dot", { type: "button", "aria-label": `${s.title} anzeigen` });
+    const b = el("button", "devices__dot", { type: "button", "aria-label": T.show(s.title) });
     b.addEventListener("click", () => show(i));
     li.append(b);
     dots.append(li);
@@ -92,7 +126,7 @@
 
   const caption = el("div", "devices__caption", { "aria-live": "polite", "aria-atomic": "true" });
   const badge = el("p", "badge");
-  badge.textContent = "Musterseite";
+  badge.textContent = T.badge;
   const title = el("h3", "devices__title");
   const text = el("p", "devices__text");
   const count = el("p", "label devices__count");
@@ -100,8 +134,8 @@
   caption.append(badge, title, text, count, open);
 
   // Geräteansicht umschalten: alle drei oder ein Gerät groß
-  const ANSICHTEN = [["alle", "Alle"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Handy"]];
-  const switcher = el("div", "devices__switch", { role: "group", "aria-label": "Geräteansicht" });
+  const ANSICHTEN = T.views;
+  const switcher = el("div", "devices__switch", { role: "group", "aria-label": T.viewLabel });
   const thumb = el("span", "devices__thumb", { "aria-hidden": "true" });
   switcher.append(thumb);
 
@@ -225,7 +259,7 @@
     const s = slides[index];
     Object.values(devices).forEach((d) => {
       const frame = el("iframe", "device__frame", {
-        title: `${s.title}, Musterseite live auf dem ${GERAETE[d.kind].name}`,
+        title: T.frameTitle(s.title, GERAETE[d.kind].name),
         referrerpolicy: "no-referrer",
         // Der Bildschirm ist mit Maus und Finger bedienbar. Per Tastatur gibt es den Knopf "Musterseite öffnen".
         tabindex: "-1",
@@ -250,9 +284,9 @@
     dotButtons.forEach((b, n) => (n === index ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
     title.textContent = s.title;
     text.textContent = s.text;
-    count.textContent = `${index + 1} von ${slides.length}`;
+    count.textContent = T.count(index + 1, slides.length);
     open.setAttribute("href", s.href);
-    open.textContent = `Musterseite ${s.title} öffnen`;
+    open.textContent = T.open(s.title);
   };
   show(0);
 
