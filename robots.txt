@@ -1,3 +1,18 @@
+# KI-Training: Sammler ausgeschlossen. Suchmaschinen und Suchfunktionen (Google, Bing, OAI-SearchBot, PerplexityBot) bleiben erlaubt.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: ImagesiftBot
+User-agent: Omgilibot
+Disallow: /
+
 User-agent: *
 Allow: /
 

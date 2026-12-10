@@ -19,6 +19,26 @@ ErrorDocument 403 /404.html
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
 </IfModule>
 
+# ===== KI-Trainings-Sammler aussperren =====
+# Ergänzt robots.txt: Wer sich mit diesem Namen meldet, bekommt 403. Suchmaschinen und Suchfunktionen bleiben erlaubt.
+# Hilft nur gegen Bots, die ihren Namen nennen.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_USER_AGENT} GPTBot [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} ClaudeBot [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} anthropic-ai [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} CCBot [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} Google-Extended [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} Applebot-Extended [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} Bytespider [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} Meta-ExternalAgent [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} cohere-ai [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} Diffbot [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} ImagesiftBot [NC,OR]
+  RewriteCond %{HTTP_USER_AGENT} Omgilibot [NC]
+  RewriteRule ^ - [F]
+</IfModule>
+
 # ===== Musterseiten einbetten (nur diese Website, nur unter /beispiele/) =====
 # Das Geräte-Schaubild auf webseiten.html zeigt die Musterseiten live in einem iframe.
 # Dafür darf nur dieser Ordner von der eigenen Domain eingebettet werden, überall sonst bleibt Einbetten verboten.
