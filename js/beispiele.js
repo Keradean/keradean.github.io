@@ -121,8 +121,11 @@
     dots.append(li);
     return b;
   });
+  // Pfeile links und rechts vom Gerät, die Punkte darunter
   const controls = el("div", "devices__controls");
-  controls.append(prev, dots, next);
+  controls.append(dots);
+  const row = el("div", "devices__row");
+  row.append(prev, stage, next);
 
   const caption = el("div", "devices__caption", { "aria-live": "polite", "aria-atomic": "true" });
   const badge = el("p", "badge");
@@ -196,7 +199,7 @@
   const aktiverKnopf = () => switchButtons.find((x) => x.getAttribute("aria-pressed") === "true");
   scene.dataset.fokus = "alle";
 
-  root.append(switcher, stage, controls, caption);
+  root.append(switcher, row, controls, caption);
   list.after(root);
   list.hidden = true;
   schiebeZu(aktiverKnopf(), false);

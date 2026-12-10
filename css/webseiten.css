@@ -423,7 +423,22 @@
 .devices__controls {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  justify-content: center;
+}
+
+/* Pfeile stehen links und rechts vom Gerät */
+.devices__row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  width: 100%;
+  max-width: 72rem;
+}
+
+.devices__row .devices__stage {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
 }
 
 .devices__btn {
@@ -518,14 +533,63 @@
 }
 
 @media (max-width: 600px) {
-  .devices__controls {
-    gap: 0.25rem;
-  }
-
   .devices__dot {
     width: 2rem;
     height: 2.5rem;
   }
+}
+
+/* Schmale Fenster: Bühne in voller Breite, Pfeile und Punkte in einer Reihe darunter */
+@media (max-width: 899px) {
+  .devices {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "mode mode mode"
+      "stage stage stage"
+      "prev dots next"
+      "caption caption caption";
+    align-items: center;
+    column-gap: 0.25rem;
+  }
+
+  .devices__row {
+    display: contents;
+  }
+
+  .devices__switch { grid-area: mode; }
+  .devices__row .devices__stage { grid-area: stage; width: 100%; }
+  .devices__btn--prev { grid-area: prev; }
+  .devices__btn--next { grid-area: next; }
+  .devices__controls { grid-area: dots; }
+  .devices__caption { grid-area: caption; }
+}
+
+/* Beschriftung: eine ruhige Leiste unter dem Gerät, links Etikett, Name und Zähler, in der Mitte die Beschreibung, rechts der Knopf */
+@media (min-width: 900px) {
+  .devices__caption {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+    grid-template-areas:
+      "badge text open"
+      "title text open"
+      "count text open";
+    align-items: center;
+    justify-items: start;
+    column-gap: 2rem;
+    row-gap: 0.25rem;
+    width: 100%;
+    max-width: 62rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
+    text-align: left;
+  }
+
+  .devices__caption .badge { grid-area: badge; }
+  .devices__title { grid-area: title; font-size: var(--fs-lg, 1.35rem); }
+  .devices__text { grid-area: text; }
+  .devices__count { grid-area: count; margin: 0; }
+  .devices__open { grid-area: open; }
 }
 
 /*===== FAQ als einzelne Karten =====*/
