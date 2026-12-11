@@ -192,85 +192,6 @@
     );
   };
 
-  // ===== Monogramm mit Tiefe =====
-  // jeder Buchstabe bewegt sich unterschiedlich stark (data-depth)
-  const initMonogramDepth = () => {
-    const layers = hero ? [...hero.querySelectorAll(".mark__layer")] : [];
-
-    if (!layers.length || !finePointer || prefersReducedMotion) return;
-
-    const strength = 60; // max. Verschiebung
-    let nx = 0, ny = 0, cx = 0, cy = 0, moving = false;
-
-    const drift = () => {
-      cx += (nx - cx) * 0.08;
-      cy += (ny - cy) * 0.08;
-      layers.forEach((layer) => {
-        const depth = Number(layer.dataset.depth) || 0;
-        layer.style.transform = `translate(${cx * depth * strength}px, ${cy * depth * strength}px)`;
-      });
-      if (Math.abs(nx - cx) > 0.001 || Math.abs(ny - cy) > 0.001) {
-        window.requestAnimationFrame(drift);
-      } else {
-        moving = false;
-      }
-    };
-
-    const start = () => {
-      if (!moving) {
-        moving = true;
-        window.requestAnimationFrame(drift);
-      }
-    };
-
-    hero.addEventListener(
-      "pointermove",
-      (e) => {
-        const box = hero.getBoundingClientRect();
-        // -1 bis 1, Mitte = 0
-        nx = ((e.clientX - box.left) / box.width - 0.5) * 2;
-        ny = ((e.clientY - box.top) / box.height - 0.5) * 2;
-        start();
-      },
-      { passive: true }
-    );
-
-    hero.addEventListener("pointerleave", () => {
-      nx = 0;
-      ny = 0;
-      start();
-    });
-  };
-
-  // ===== Hero-Monogramm zeichnet sich neu, wenn man zum Anfang zurückscrollt =====
-  // wie beim Laden: erst die Umrisse, dann die Füllung
-  const initMarkRedraw = () => {
-    const heroMark = hero ? hero.querySelector(".hero__mark") : null;
-
-    if (!heroMark || prefersReducedMotion || !("IntersectionObserver" in window)) return;
-
-    const markPaths = [...heroMark.querySelectorAll("path")];
-    let wasAway = false;
-
-    const redrawMark = () => {
-      markPaths.forEach((path) => (path.style.animation = "none"));
-      void heroMark.getBoundingClientRect(); // erzwingt Layout, sonst startet die Animation nach dem Zurücksetzen nicht neu
-      markPaths.forEach((path) => (path.style.animation = ""));
-    };
-
-    new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio === 0) {
-          wasAway = true;
-        } else if (wasAway && entry.intersectionRatio >= 0.4) {
-          wasAway = false;
-          redrawMark();
-        }
-      },
-      { threshold: [0, 0.4] }
-    ).observe(heroMark);
-  };
-
   // ===== Preise hochzählen =====
   // ohne JS steht der echte Preis im HTML
   const initPriceCounters = () => {
@@ -859,8 +780,6 @@
     initNavHighlight,
     initProgress,
     initCursorGlow,
-    initMonogramDepth,
-    initMarkRedraw,
     initPriceCounters,
     initCopyMail,
     initHeaderScrolled,

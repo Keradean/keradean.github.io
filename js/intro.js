@@ -1,10 +1,10 @@
-// Hero-Intro: Das Monogramm zeichnet sich, die drei Buchstaben gleiten an die
-// Anfangsbuchstaben des Namens, der Rest des Namens blendet ein, dann der Hero.
-// Läuft nur beim ersten Besuch der Startseite pro Sitzung, nur ohne reduzierte Bewegung
-// und nie, wenn man mit Anker (#kontakt) kommt. Ohne dieses Skript steht der Hero sofort da.
+// Hero-Intro, bei jedem Laden der Startseite:
+// Das Monogramm zeichnet sich, die drei Buchstaben gleiten an die Anfangsbuchstaben des Namens,
+// der Rest des Namens blendet ein, dann der Hero.
+// Nicht mit reduzierter Bewegung und nicht, wenn man mit Anker (#kontakt) kommt.
+// Ohne dieses Skript steht der Hero sofort da.
 (() => {
   const root = document.documentElement;
-  const SEEN_KEY = "ddc-intro";
   const FAILSAFE_MS = 6000; // fällt etwas aus, wird der Hero nach dieser Zeit trotzdem sichtbar
 
   // Zeiten in Millisekunden, hier lässt sich der Ablauf einstellen
@@ -22,65 +22,96 @@
   const EASE_MOVE = "cubic-bezier(0.65, 0, 0.35, 1)";
   const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
-  let seen = false;
-  try {
-    seen = window.sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch (error) {
-    seen = false;
-  }
-
-  // Zum Testen: ?intro spielt das Intro immer ab, aber nur auf dem eigenen Rechner (localhost), nie auf der Live-Seite
+  // Zum Testen: ?intro spielt das Intro auch mit Anker ab, aber nur auf dem eigenen Rechner (localhost)
   const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
   const forced = isLocal && new URLSearchParams(window.location.search).has("intro");
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion || !("animate" in Element.prototype)) return;
-  if (!forced && (seen || window.location.hash)) return;
+
+  const playOnLoad = forced || !window.location.hash;
 
   // Versteckt den Hero schon vor dem ersten Zeichnen, siehe css/index.css
-  root.classList.add("intro");
+  if (playOnLoad) root.classList.add("intro");
 
   const animations = [];
-  let finished = false;
   let failsafe = 0;
+  let hero = null;
+  let mark = null;
   let title = null;
   let originalText = "";
 
-  const finish = () => {
-    if (finished) return;
-    finished = true;
-    window.clearTimeout(failsafe);
-    window.removeEventListener("pointerdown", finish);
-    window.removeEventListener("keydown", finish);
-    window.removeEventListener("wheel", finish);
+  const play = (element, keyframes, options) => {
+    const animation = element.animate(keyframes, { fill: "both", ...options });
+    animations.push(animation);
+    return animation;
+  };
 
-    // erst den Normalzustand herstellen, dann die Animationen entfernen: so gibt es kein Aufblitzen
-    if (title && originalText) {
-      title.replaceChildren(document.createTextNode(originalText));
-      title.removeAttribute("aria-label");
-      title.style.opacity = "";
-    }
-    root.classList.add("intro-done");
-    root.classList.remove("intro");
-    animations.forEach((animation) => {
+  const clearAnimations = () => {
+    animations.splice(0).forEach((animation) => {
       try {
         animation.cancel();
       } catch (error) {
         /* bereits beendet */
       }
     });
-
-    try {
-      window.sessionStorage.setItem(SEEN_KEY, "1");
-    } catch (error) {
-      /* Speicher gesperrt: Intro läuft dann bei jedem Besuch, das ist unkritisch */
-    }
   };
 
-  failsafe = window.setTimeout(() => {
+  const restElements = () =>
+    [...hero.querySelectorAll(".hero__inner > *")].filter((element) => element !== title && element !== mark);
+
+  // Name in Buchstaben zerlegen. Die Anfangsbuchstaben jedes Wortes sind die Ziele der drei Monogramm-Teile.
+  const splitTitle = () => {
+    const letters = [];
+    const initials = [];
+    const fragment = document.createDocumentFragment();
+    let wordStart = true;
+    for (const char of originalText) {
+      if (char === " " || char === "\u00A0") {
+        fragment.append(char);
+        wordStart = true;
+        continue;
+      }
+      const span = document.createElement("span");
+      span.textContent = char;
+      fragment.append(span);
+      if (wordStart) {
+        initials.push({ span, char });
+      } else {
+        letters.push(span);
+      }
+      wordStart = false;
+    }
+    title.setAttribute("aria-label", originalText); // Vorlesegeräte lesen den Namen als Ganzes
+    title.replaceChildren(fragment);
+    title.style.opacity = "1";
+    return { letters, initials };
+  };
+
+  const restoreTitle = () => {
+    title.replaceChildren(document.createTextNode(originalText));
+    title.removeAttribute("aria-label");
+    title.style.opacity = "";
+  };
+
+  // Normalzustand: Name steht, Hero ist sichtbar, Monogramm ist weg
+  const toHero = () => {
+    window.clearTimeout(failsafe);
+    window.removeEventListener("pointerdown", skip);
+    window.removeEventListener("keydown", skip);
+    window.removeEventListener("wheel", skip);
+
+    // erst den Normalzustand herstellen, dann die Animationen entfernen: so gibt es kein Aufblitzen
+    restoreTitle();
+    root.classList.add("intro-done");
     root.classList.remove("intro");
-    finished = true;
-  }, FAILSAFE_MS);
+    clearAnimations();
+  };
+
+  // jede Eingabe überspringt das Intro
+  function skip() {
+    toHero();
+  }
 
   // Position eines Großbuchstabens auf dem Bildschirm, aus den Schriftmaßen (der Kasten des Spans ist höher als der Buchstabe)
   const canvas = document.createElement("canvas").getContext("2d");
@@ -100,63 +131,38 @@
     };
   };
 
-  const run = () => {
-    const hero = document.querySelector(".hero");
-    const mark = hero && hero.querySelector(".hero__mark");
-    title = hero && hero.querySelector(".hero__title");
-    if (!hero || !mark || !title) {
-      finish();
-      return;
-    }
+  // Verschiebung und Größe, mit der ein Monogramm-Teil auf dem Anfangsbuchstaben liegt
+  const fitToLetter = (layer, span, char, unitsPerPx) => {
+    const target = glyphBox(span, char);
+    const box = layer.getBoundingClientRect();
+    const scale = Math.min((target.right - target.left) / box.width, (target.bottom - target.top) / box.height);
+    const dx = ((target.left + target.right) / 2 - (box.left + box.right) / 2) * unitsPerPx;
+    const dy = ((target.top + target.bottom) / 2 - (box.top + box.bottom) / 2) * unitsPerPx;
+    return `translate(${dx}px, ${dy}px) scale(${scale})`;
+  };
 
+  const unitsPerPixel = () => 1271 / mark.getBoundingClientRect().height; // Höhe der viewBox des Monogramms
+
+  // ===== Vorwärts: Monogramm zeichnen, zum Namen, Hero einblenden =====
+  const playIntro = () => {
     // Seite beim Laden nicht am Anfang (zum Beispiel nach Neuladen weiter unten): kein Intro
     if (hero.getBoundingClientRect().bottom < window.innerHeight * 0.5) {
-      finish();
+      toHero();
       return;
     }
 
-    originalText = title.textContent;
+    clearAnimations();
+    root.classList.add("intro");
 
-    // Name in Buchstaben zerlegen. Die Anfangsbuchstaben jedes Wortes sind die Ziele der drei Monogramm-Teile.
-    const letters = [];
-    const initials = [];
-    const fragment = document.createDocumentFragment();
-    let wordStart = true;
-    for (const char of originalText) {
-      if (char === " " || char === "\u00A0") {
-        fragment.append(char);
-        wordStart = true;
-        continue;
-      }
-      const span = document.createElement("span");
-      span.textContent = char;
-      span.style.opacity = "0";
-      fragment.append(span);
-      if (wordStart) {
-        initials.push({ span, char });
-      } else {
-        letters.push(span);
-      }
-      wordStart = false;
-    }
+    const { letters, initials } = splitTitle();
+    [...letters, ...initials.map((item) => item.span)].forEach((span) => (span.style.opacity = "0"));
 
     const layers = [...mark.querySelectorAll(".mark__layer")];
     if (initials.length !== layers.length) {
-      finish();
+      toHero();
       return;
     }
-
-    title.setAttribute("aria-label", originalText); // Vorlesegeräte lesen den Namen als Ganzes
-    title.replaceChildren(fragment);
-    title.style.opacity = "1";
-
-    const markRect = mark.getBoundingClientRect();
-    const unitsPerPx = 1271 / markRect.height; // Höhe der viewBox des Monogramms
-    const play = (element, keyframes, options) => {
-      const animation = element.animate(keyframes, { fill: "both", ...options });
-      animations.push(animation);
-      return animation;
-    };
+    const unitsPerPx = unitsPerPixel();
 
     // 1. Monogramm zeichnen, dann füllen
     layers.forEach((layer, index) => {
@@ -179,16 +185,9 @@
 
     // 2. Die drei Buchstaben gleiten zu den Anfangsbuchstaben, der echte Buchstabe blendet darüber ein
     layers.forEach((layer, index) => {
-      const target = glyphBox(initials[index].span, initials[index].char);
-      const box = layer.getBoundingClientRect();
-      const scale = Math.min(
-        (target.right - target.left) / box.width,
-        (target.bottom - target.top) / box.height
-      );
-      const dx = ((target.left + target.right) / 2 - (box.left + box.right) / 2) * unitsPerPx;
-      const dy = ((target.top + target.bottom) / 2 - (box.top + box.bottom) / 2) * unitsPerPx;
+      const { span, char } = initials[index];
+      const end = fitToLetter(layer, span, char, unitsPerPx);
       const flyDelay = FLY_AT_MS + index * FLY_GAP_MS;
-      const end = `translate(${dx}px, ${dy}px) scale(${scale})`;
 
       play(
         layer,
@@ -200,7 +199,7 @@
         { duration: FLY_MS, delay: flyDelay }
       );
 
-      play(initials[index].span, [{ opacity: 0 }, { opacity: 1 }], {
+      play(span, [{ opacity: 0 }, { opacity: 1 }], {
         duration: 300,
         delay: flyDelay + FLY_MS * 0.55,
         easing: "ease-out",
@@ -218,12 +217,9 @@
     });
 
     // 4. Rest des Hero, schon während die letzten Buchstaben erscheinen
-    const rest = [...hero.querySelectorAll(".hero__inner > *")].filter(
-      (element) => element !== title && element !== mark
-    );
     const restAt = typeAt + 150;
     let last = null;
-    rest.forEach((element, index) => {
+    restElements().forEach((element, index) => {
       last = play(
         element,
         [
@@ -235,21 +231,36 @@
     });
 
     const end = last || animations[animations.length - 1];
-    end.finished.then(finish, finish);
+    end.finished.then(toHero, () => {});
 
-    // jede Eingabe überspringt das Intro
-    window.addEventListener("pointerdown", finish, { once: true });
-    window.addEventListener("keydown", finish, { once: true });
-    window.addEventListener("wheel", finish, { once: true, passive: true });
+    window.addEventListener("pointerdown", skip, { once: true });
+    window.addEventListener("keydown", skip, { once: true });
+    window.addEventListener("wheel", skip, { once: true, passive: true });
+  };
+
+  const run = () => {
+    hero = document.querySelector(".hero");
+    mark = hero && hero.querySelector(".hero__mark");
+    title = hero && hero.querySelector(".hero__title");
+    if (!hero || !mark || !title) {
+      root.classList.remove("intro");
+      return;
+    }
+    originalText = title.textContent;
+    if (playOnLoad) {
+      failsafe = window.setTimeout(() => {
+        // Sicherheitsnetz: bleibt etwas hängen, wird der Hero einfach gezeigt
+        toHero();
+      }, FAILSAFE_MS);
+      playIntro();
+    }
   };
 
   // Schrift muss geladen sein, sonst stimmen die Maße der Buchstaben nicht
   const start = () => {
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     const timeout = new Promise((resolve) => window.setTimeout(resolve, 1500));
-    Promise.race([fontsReady, timeout]).then(() => {
-      if (!finished) run();
-    });
+    Promise.race([fontsReady, timeout]).then(run);
   };
 
   if (document.readyState === "loading") {
