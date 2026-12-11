@@ -1,7 +1,7 @@
 // Hero-Intro, bei jedem Laden der Startseite:
 // Das Monogramm zeichnet sich, die drei Buchstaben gleiten an die Anfangsbuchstaben des Namens,
 // der Rest des Namens blendet ein, dann der Hero.
-// Nicht mit reduzierter Bewegung und nicht, wenn man mit Anker (#kontakt) kommt.
+// Nicht mit reduzierter Bewegung und nicht, wenn man mit Anker zu einem Abschnitt (#kontakt) kommt.
 // Ohne dieses Skript steht der Hero sofort da.
 (() => {
   const root = document.documentElement;
@@ -29,7 +29,10 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion || !("animate" in Element.prototype)) return;
 
-  const playOnLoad = forced || !window.location.hash;
+  // Anker wie #kontakt führen zu einem Abschnitt, dort wartet niemand auf ein Intro.
+  // #top und ein leerer Anker bedeuten nur "ganz oben" und zählen nicht.
+  const jumpsToSection = window.location.hash !== "" && window.location.hash !== "#" && window.location.hash !== "#top";
+  const playOnLoad = forced || !jumpsToSection;
 
   // Versteckt den Hero schon vor dem ersten Zeichnen, siehe css/index.css
   if (playOnLoad) root.classList.add("intro");
