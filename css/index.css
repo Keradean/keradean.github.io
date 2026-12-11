@@ -2288,3 +2288,43 @@ html.is-leaving .site-footer {
     width: 33%;
   }
 }
+
+/*===== Hero-Intro =====*/
+/* Das große Monogramm gibt es nur im Intro (js/intro.js). Danach steht nichts mehr hinter dem Namen. */
+.hero__mark {
+  display: none;
+}
+
+/* Die Klasse intro setzt js/intro.js beim ersten Besuch pro Sitzung, noch bevor etwas gezeichnet wird.
+   Fällt das Skript aus, nimmt es die Klasse nach wenigen Sekunden wieder weg. */
+.intro .hero__mark {
+  display: block;
+  z-index: 1;
+  fill: var(--fg);
+}
+
+.intro .hero__mark path {
+  stroke: color-mix(in srgb, var(--fg) 60%, var(--bg));
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+  animation: none;
+}
+
+.intro .mark__layer {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.intro .hero__title,
+.intro .hero__inner > :not(.hero__title):not(.hero__mark) {
+  opacity: 0;
+  animation: none;
+}
+
+/* nach dem Intro: nichts spielt doppelt */
+.intro-done .hero__inner > * {
+  animation: none;
+}
