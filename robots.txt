@@ -11,6 +11,11 @@ User-agent: cohere-ai
 User-agent: Diffbot
 User-agent: ImagesiftBot
 User-agent: Omgilibot
+User-agent: Amazonbot
+User-agent: FacebookBot
+User-agent: Claude-Web
+User-agent: Timpibot
+User-agent: PetalBot
 Disallow: /
 
 User-agent: *
