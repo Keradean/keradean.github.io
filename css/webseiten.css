@@ -72,6 +72,13 @@
   transform: rotate(45deg);
 }
 
+.hero__note {
+  margin-top: 1rem;
+  color: var(--mute);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
 .packages__note {
   max-width: 60ch;
   margin: 1.75rem auto 0;
