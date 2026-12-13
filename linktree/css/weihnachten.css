@@ -13,7 +13,6 @@
     radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, #d9c7a0 14%, transparent), transparent 70%),
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
-    var(--sterne),
     var(--bg);
 }
 
@@ -23,4 +22,61 @@
   font-size: var(--fs-sm);
   letter-spacing: 0.08em;
   text-align: center;
+}
+
+/* Platz oben für die Lichterkette und den Kranz */
+.xmas .links-page {
+  padding-top: clamp(3.5rem, 11vh, 5.5rem);
+}
+
+/* Kranz um das Logo (Profilbild) */
+.xmas .links__avatar {
+  position: relative;
+  margin-bottom: 1.6rem;
+}
+
+.xmas-kranz {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12rem;
+  height: 12rem;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.xmas-kranz svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Lichterkette am oberen Rand */
+.xmas-lichter {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-lichter svg {
+  flex: none;
+  width: 10rem;
+  height: 2.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-kranz .tw,
+  .xmas-lichter .tw {
+    animation: xmas-tw 2.4s ease-in-out infinite;
+  }
+
+  @keyframes xmas-tw {
+    50% { opacity: 0.25; }
+  }
 }
