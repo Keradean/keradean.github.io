@@ -160,8 +160,6 @@ p {
   padding: clamp(2rem, 8vh, 4.5rem) var(--gutter, 1.25rem) 1.5rem;
   background:
     radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
-    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
     var(--bg);
 }
 
