@@ -8,7 +8,7 @@
   const root = document.documentElement;
 
   const start = () => {
-    if (!root.classList.contains("xmas") || document.getElementById("xmas-baum")) return;
+    if (!root.classList.contains("xmas") || root.classList.contains("feuerwerk") || document.getElementById("xmas-baum")) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const english = root.lang.startsWith("en");

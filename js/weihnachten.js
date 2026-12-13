@@ -24,7 +24,7 @@
     const meta = inner.querySelector(".hero__meta");
     meta ? meta.after(gruss) : inner.append(gruss);
 
-    if (reduceMotion) return;
+    if (reduceMotion || document.documentElement.classList.contains("feuerwerk")) return; // kein Schnee, solange Feuerwerk läuft
 
     const canvas = document.createElement("canvas");
     canvas.className = "xmas-snow";
