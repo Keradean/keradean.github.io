@@ -1,0 +1,25 @@
+/* Weihnachtlich: leiser Schneefall, warmer Schein, ein Gruß. Wird von js/weihnachten.js nur vom 1. Dezember bis 6. Januar aktiviert. */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.xmas .links-page {
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, #d9c7a0 14%, transparent), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 4.5rem 4.5rem,
+    var(--bg);
+}
+
+.links__gruss {
+  margin-top: 0.4rem;
+  color: #d9c7a0;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
