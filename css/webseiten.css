@@ -675,3 +675,11 @@
     font-variation-settings: "opsz" 84;
   }
 }
+
+/*===== Kontakt: nächster Schritt =====*/
+.contact__next {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: var(--fg-soft);
+  font-size: var(--fs-base);
+}

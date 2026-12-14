@@ -308,14 +308,28 @@
   };
 
   // ===== Label "Ab sofort verfügbar" fliegt beim Scrollen in die Kopfleiste =====
-  // Nur ab 1200 px Breite, dort gibt es den Chip in der Leiste.
+  // Ab 1200 px Breite und auf dem Handy (bis 767 px), dort gibt es den Chip in der Leiste.
   // Unterwegs wird die Label-Optik (Mono, Großbuchstaben) weich in die Chip-Optik (Inter) überblendet.
   const initLabelDock = () => {
     const heroLabel = document.querySelector(".hero__label");
-    const chip = document.querySelector(".nav__status");
-    const wide = window.matchMedia("(min-width: 1200px)");
+    const barChip = document.querySelector(".nav__status");
+    const phoneChip = document.querySelector(".nav__badge");
+    const toggle = document.querySelector(".nav__toggle");
+    // breit (ab 1200 px) oder Handy (bis 767 px); dazwischen gibt es keinen Chip
+    const wide = window.matchMedia("(min-width: 1200px), (max-width: 767px)");
+    const phone = window.matchMedia("(max-width: 767px)");
 
-    if (!header || !heroLabel || !chip) return;
+    if (!header || !heroLabel || !barChip) return;
+
+    // Handy: Chip links neben dem Menü-Knopf, sonst rechts neben dem Lebenslauf-Button
+    let chip = barChip;
+    let anchor = document.querySelector(".nav__cta");
+    const pickChip = () => {
+      const usePhone = phone.matches && phoneChip && toggle;
+      chip = usePhone ? phoneChip : barChip;
+      anchor = usePhone ? toggle : document.querySelector(".nav__cta");
+    };
+    pickChip();
 
     let docked = false;
     let token = 0;
@@ -329,8 +343,8 @@
 
     // Ziel des Flugs: rechts neben dem Lebenslauf-Button, in der Endgröße des Chips.
     // Der Chip selbst wächst beim Scrollen erst auf, daher wird sein Platz hier berechnet.
-    const cta = document.querySelector(".nav__cta");
     const rememberChip = () => {
+      const cta = anchor;
       if (!cta || !header.classList.contains("is-scrolled")) return;
       const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
       const gap = parseFloat(getComputedStyle(chip.parentElement).columnGap) || 0;
@@ -454,7 +468,7 @@
     };
 
     window.addEventListener("scroll", onDock, { passive: true });
-    wide.addEventListener("change", () => { docked = false; instant(false); onDock(); });
+    wide.addEventListener("change", () => { pickChip(); docked = false; instant(false); onDock(); });
     if (window.scrollY > HEADER_SCROLL_PX && wide.matches) { docked = true; instant(true); }
   };
 

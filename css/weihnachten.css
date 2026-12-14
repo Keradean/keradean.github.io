@@ -29,3 +29,11 @@
   letter-spacing: 0.08em;
   text-align: center;
 }
+
+/* Auf schmalen Bildschirmen steht der Weihnachtsbaum unten rechts im Hero (js/weihnachtsbaum.js).
+   Der Platz darunter bleibt frei, damit Stern und Baum nie über dem Text liegen. */
+@media (max-width: 900px) {
+  .xmas .hero {
+    padding-bottom: 7rem;
+  }
+}
