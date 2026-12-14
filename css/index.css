@@ -2320,3 +2320,142 @@ html.is-leaving .site-footer {
 .intro-done .hero__inner > * {
   animation: none;
 }
+
+
+/*===== Handy-Menü =====*/
+/* Ab 768 px bleibt die Leiste wie sie ist: die Hülle .nav__menu löst sich auf, ihre Kinder sitzen weiter im Raster der Leiste */
+.nav__toggle {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nav__menu {
+    display: contents;
+  }
+}
+
+/* Auf dem Handy klappt der Knopf die Links als Fläche unter der Leiste auf.
+   Ohne JavaScript (scripting: none) bleibt die Leiste wie bisher sichtbar. */
+@media (max-width: 767px) and (scripting: enabled) {
+  .nav {
+    grid-template-areas: "logo . toggle";
+  }
+
+  .nav__toggle {
+    grid-area: toggle;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+
+  .nav__toggle:active {
+    background: color-mix(in srgb, var(--fg) 10%, transparent);
+  }
+
+  /* zwei Striche, beim Öffnen werden sie zum Kreuz */
+  .nav__toggle-bars,
+  .nav__toggle-bars::before {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .nav__toggle-bars {
+    transform: translateY(-3px);
+  }
+
+  .nav__toggle-bars::before {
+    content: "";
+    transform: translateY(6px);
+  }
+
+  .is-menu-open .nav__toggle-bars {
+    transform: rotate(45deg);
+  }
+
+  .is-menu-open .nav__toggle-bars::before {
+    transform: rotate(-90deg);
+  }
+
+  .nav__menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    inset-inline: 0;
+    z-index: 2;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: #15171d;
+    box-shadow: 0 18px 50px -16px rgba(0, 0, 0, 0.75);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.2s var(--ease),
+      visibility 0s linear 0.2s;
+  }
+
+  .is-menu-open .nav__menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* die Raster-Bereiche der Leiste gelten im Menü nicht, sonst liegen Links und Knöpfe übereinander */
+  .site-header .nav .nav__links,
+  .site-header .nav .nav__end {
+    grid-area: auto;
+  }
+
+  .site-header .nav .nav__links {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .site-header .nav .nav__links a {
+    width: 100%;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    border-radius: calc(var(--radius) - 0.5rem);
+    color: var(--fg-soft);
+    font-size: var(--fs-base);
+  }
+
+  .site-header .nav .nav__end {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.5rem 0.25rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 767px) and (scripting: enabled) and (prefers-reduced-motion: reduce) {
+  .nav__menu,
+  .nav__toggle-bars,
+  .nav__toggle-bars::before {
+    transition: none;
+  }
+}
