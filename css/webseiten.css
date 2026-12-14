@@ -110,17 +110,17 @@
   color: var(--fg);
 }
 
-/* mittlere Karte in Blau abgesetzt, wie die Preiskarte der Vorlage */
+/* mittlere Karte in Champagner abgesetzt, wie die Preiskarte der Vorlage */
 .package--featured {
-  border-color: color-mix(in srgb, var(--blue-hi) 60%, var(--bg));
+  border-color: color-mix(in srgb, var(--cta-hi) 60%, var(--bg));
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--blue) 42%, var(--bg)), color-mix(in srgb, var(--blue) 8%, var(--bg)) 75%),
+    linear-gradient(180deg, color-mix(in srgb, var(--cta) 26%, var(--bg)), color-mix(in srgb, var(--cta) 8%, var(--bg)) 75%),
     var(--bg);
-  box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--blue-hi) 55%, transparent), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+  box-shadow: 0 20px 50px -24px color-mix(in srgb, var(--cta-hi) 55%, transparent), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
 }
 
 .package--featured:hover {
-  border-color: var(--blue-hi);
+  border-color: var(--cta-hi);
 }
 
 .package--featured .label {

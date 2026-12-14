@@ -2,10 +2,10 @@
 :root {
   --bg: #111217;          /* Obsidian Black */
   --fg: #dfe5eb;          /* Ice Grey */
-  --accent: #7aa7f0;      /* ruhiges Blau für Text und Linien */
-  --blue: #004afd;        /* Electric Blue, Fläche für Hauptbuttons, weiß darauf etwa 6 zu 1 (als Text zu dunkel, dafür gibt es --accent) */
-  --blue-hi: #1f5cff;
-  --signal: #ff7a2f;      /* Signal-Orange, kleiner warmer Farbtupfer (Punkte, Balken, Auswahl), Kontrast auf dem Hintergrund etwa 7 zu 1 */
+  --accent: #d9c7a0;      /* Champagner für Text, Linien und Akzente, Kontrast auf dem Hintergrund etwa 11 zu 1 */
+  --cta: #c9b58c;         /* Champagner, Fläche für Hauptbuttons, dunkle Schrift darauf (Kontrast über 9 zu 1) */
+  --cta-hi: #e8dab8;
+  --signal: #d9c7a0;      /* Champagner, kleiner warmer Farbtupfer (Punkte, Balken, Auswahl), Kontrast auf dem Hintergrund etwa 11 zu 1 */
   --mute: color-mix(in srgb, var(--fg) 57%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 12%, var(--bg));
   --card: color-mix(in srgb, var(--fg) 4%, var(--bg));
@@ -188,9 +188,15 @@ a:hover {
   color: var(--mute);
 }
 
-/* Label als Pille, wie die Abschnittskennzeichen der Vorlage */
+/* Abschnitts-Labels: nur Text in Mono, ohne Pille und ohne Punkt */
 .section__head > .label,
-.legal__head > .label,
+.legal__head > .label {
+  color: var(--accent);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+}
+
+/* Label als Pille nur im Hero (Verfügbarkeit, Angebot) */
 .hero__label {
   display: inline-flex;
   align-items: center;
@@ -201,16 +207,6 @@ a:hover {
   background: var(--surface-faint);
   font-size: var(--fs-xs);
   letter-spacing: 0.14em;
-}
-
-.section__head > .label::before,
-.legal__head > .label::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--signal);
-  flex: none;
 }
 
 /*===== Fokus und Zugänglichkeit =====*/
@@ -319,17 +315,17 @@ a:hover {
 }
 
 .btn--primary {
-  border-color: color-mix(in srgb, var(--blue-hi) 70%, #fff 0%);
-  background: linear-gradient(180deg, var(--blue-hi), var(--blue));
-  color: #fff;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 24px -12px color-mix(in srgb, var(--blue-hi) 70%, transparent);
+  border-color: color-mix(in srgb, var(--cta-hi) 70%, #fff 0%);
+  background: linear-gradient(180deg, var(--cta-hi), var(--cta));
+  color: var(--bg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 24px -12px color-mix(in srgb, var(--cta-hi) 70%, transparent);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:hover {
-    border-color: var(--blue-hi);
-    background: linear-gradient(180deg, var(--blue-hi), var(--blue));
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 14px 34px -10px color-mix(in srgb, var(--blue-hi) 85%, transparent);
+    border-color: var(--cta-hi);
+    background: linear-gradient(180deg, var(--cta-hi), var(--cta));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 14px 34px -10px color-mix(in srgb, var(--cta-hi) 85%, transparent);
   }
 }
 
@@ -1133,7 +1129,7 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 0.5rem);
   background:
-    radial-gradient(60% 90% at 50% 125%, color-mix(in srgb, var(--blue-hi) 30%, transparent), transparent 70%),
+    radial-gradient(60% 90% at 50% 125%, color-mix(in srgb, var(--cta-hi) 18%, transparent), transparent 70%),
     linear-gradient(180deg, color-mix(in srgb, var(--fg) 5%, transparent), color-mix(in srgb, var(--fg) 1.5%, transparent)),
     var(--bg);
   text-align: center;
@@ -1562,7 +1558,7 @@ mark.ph {
   background: linear-gradient(90deg, var(--accent) 55%, var(--signal));
   transform: scaleX(0);
   transform-origin: left center;
-  /* blau, am Ende orange, mit leichtem Schein */
+  /* Champagner mit leichtem Schein */
   box-shadow: 0 0 10px color-mix(in srgb, var(--signal) 55%, transparent);
 }
 

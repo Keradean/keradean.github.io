@@ -11,7 +11,7 @@
   const LEAVE_MS = 220; // kurzes Ausblenden, dann geht es sofort weiter (Apple HIG: Menschen nicht auf Animationen warten lassen)
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const hero = document.querySelector(".hero");
+  const hero = document.querySelector(".hero, .fehler");
   const header = document.querySelector(".site-header");
 
   // ===== Einblenden beim Scrollen =====

@@ -5,7 +5,7 @@
 :root {
   --bg: #111217;
   --fg: #dfe5eb;
-  --accent: #7aa7f0;
+  --accent: #d9c7a0; /* Champagner, wie auf der Hauptseite */
   --mute: color-mix(in srgb, var(--fg) 57%, var(--bg));
   --line: color-mix(in srgb, var(--fg) 12%, var(--bg));
   --card: color-mix(in srgb, var(--fg) 4%, var(--bg));

@@ -1,4 +1,4 @@
-// Kleiner Weihnachtsbaum unten rechts, nur zusammen mit dem weihnachtlichen Hero (siehe js/weihnachten.js).
+// Kleiner Weihnachtsbaum unten rechts im Hero (scrollt mit, nicht fixiert), nur zusammen mit dem weihnachtlichen Hero (siehe js/weihnachten.js).
 // Ein Klick lässt es um den Baum schneien, beim Hovern zeigt eine Blase den Countdown bis Weihnachten.
 //
 // Die Zeichnung "With presents" und die Grundidee stammen von sitechristmastree.com, MIT-Lizenz:
@@ -54,7 +54,7 @@
 
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(`
-      :host { position: fixed; right: 16px; bottom: 0; z-index: 60; line-height: 0; }
+      :host { position: absolute; right: clamp(12px, 3vw, 32px); bottom: 0; z-index: 2; line-height: 0; }
       .t { all: unset; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
       .t:focus-visible { outline: 2px solid #5fb3a1; outline-offset: 3px; border-radius: 8px; }
       .b {
@@ -66,11 +66,12 @@
       }
       .t:hover ~ .b, .t:focus-visible ~ .b, .b.on { opacity: 1; transform: none; }
       .w { display: block; transform-origin: 50% 100%; }
-      .w svg { display: block; width: 104px; height: auto; overflow: visible; }
+      .w svg { display: block; width: 112px; height: auto; overflow: visible; }
+      @media (max-width: 900px) { .w svg { width: 92px; } }
       .snow { position: absolute; background: #fff; border-radius: 50%; pointer-events: none; }
       @media (max-width: 480px) {
-        :host { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); right: 8px; }
-        .w svg { width: 72px; }
+        :host { right: 8px; }
+        .w svg { width: 68px; }
       }
       @media print { :host { display: none; } }
       @keyframes tw { 50% { opacity: 0.25; } }
@@ -144,7 +145,8 @@
     };
     button.addEventListener("click", snow);
 
-    document.body.append(host);
+    // im Hero, damit der Baum beim Scrollen mit nach oben wandert (nicht sticky)
+    (document.querySelector(".hero") || document.body).append(host);
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

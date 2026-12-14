@@ -1,0 +1,79 @@
+/*===== 404-Seite =====*/
+.fehler {
+  --champagner: #d9c7a0; /* wie der Weihnachts-Hero */
+  position: relative;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 9vw, 6rem) var(--section-space);
+  isolation: isolate;
+}
+
+/* Der Lichtschein am Mauszeiger kommt aus js/index.js, wie im Hero. */
+
+/* große blasse Zahl hinter der Überschrift, rein dekorativ */
+.fehler__zahl {
+  margin: 0 0 -0.2em;
+  font-family: var(--serif);
+  font-size: clamp(7.5rem, 28vw, 17rem);
+  line-height: 0.85;
+  text-align: center;
+  color: color-mix(in srgb, var(--champagner) 18%, var(--bg));
+  user-select: none;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 45%, transparent 100%);
+  mask: linear-gradient(#000 45%, transparent 100%);
+}
+
+.fehler__head {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+}
+
+.fehler h1 {
+  font-size: var(--fs-4xl);
+  overflow-wrap: anywhere;
+}
+
+.fehler__text {
+  max-width: 32rem;
+  color: var(--fg-soft);
+  font-size: var(--fs-md);
+}
+
+.fehler__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fehler .card {
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.fehler .card h2 {
+  font-size: var(--fs-xl);
+}
+
+@media (min-width: 768px) {
+  .fehler__liste {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+/* feine Champagner-Linie unter dem Kopfbereich */
+.fehler__head::after {
+  content: "";
+  width: min(70%, 28rem);
+  height: 1px;
+  margin-top: 1rem;
+  background: linear-gradient(90deg, transparent, var(--champagner) 50%, transparent);
+  box-shadow: 0 0 40px 6px color-mix(in srgb, var(--champagner) 16%, transparent);
+}

@@ -34,6 +34,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="/css/index.css" />
+    <link rel="stylesheet" href="/css/fehler.css" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/png/favicon-32.png" />
     <link rel="icon" href="/assets/icons/svg/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/icons/png/apple-touch-icon.png" />
@@ -72,21 +73,42 @@
 
     <main id="inhalt" tabindex="-1">
       <!-- Fehlerseite, Pfade absolut für Unterordner -->
-      <article class="legal legal--center">
-        <header class="legal__head">
-          <p class="label">Fehler 404</p>
-          <h1>Seite nicht gefunden.</h1>
+      <section class="fehler" aria-labelledby="fehler-title">
+        <p class="fehler__zahl" aria-hidden="true">404</p>
+        <header class="fehler__head">
+          <h1 id="fehler-title">Seite nicht gefunden.</h1>
+          <p class="fehler__text">
+            Hier ist nichts, aber der Rest der Seite lohnt sich. Diese Adresse
+            gibt es nicht oder nicht mehr.
+          </p>
+          <a class="btn btn--primary" href="/">Zur Startseite</a>
         </header>
-        <section>
-          <p>
-            Diese Adresse gibt es nicht oder nicht mehr. Vielleicht hilft
-            Ihnen die Startseite weiter.
-          </p>
-          <p>
-            <a class="btn btn--primary" href="/">Zur Startseite</a>
-          </p>
-        </section>
-      </article>
+        <nav class="fehler__wege" aria-label="Weiter geht es hier">
+          <ul class="cards fehler__liste">
+            <li>
+              <a class="card" href="/#projekte">
+                <span class="card__num">01</span>
+                <h2>Projekte</h2>
+                <p>Spiele, Website und Heimserver. Echte Arbeit zum Ansehen.</p>
+              </a>
+            </li>
+            <li>
+              <a class="card" href="/webseiten.html">
+                <span class="card__num">02</span>
+                <h2>Webseiten für Betriebe</h2>
+                <p>Individuelle Seiten für Betriebe und Vereine in Viernheim.</p>
+              </a>
+            </li>
+            <li>
+              <a class="card" href="/#kontakt">
+                <span class="card__num">03</span>
+                <h2>Kontakt</h2>
+                <p>Schreiben Sie mir, ich antworte persönlich.</p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </section>
     </main>
 
     <footer class="site-footer">
