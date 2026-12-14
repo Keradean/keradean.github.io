@@ -17,7 +17,7 @@
   --head: var(--serif);   /* für Inter in Überschriften: var(--sans) */
   --wrap: 70rem;          /* = 1120px bei 16px, wächst mit der Grundschrift */
   --pill-w: var(--wrap); /* so breit wie der Inhalt, damit das Menü mit Chip mittig bleibt */
-  --radius: 1.25rem;
+  --radius: 2rem;
   --fg-soft: color-mix(in srgb, var(--fg) 78%, var(--bg));        /* Fließtext, etwas leiser als --fg */
   --surface-faint: color-mix(in srgb, var(--fg) 4%, transparent);  /* ganz zarte Fläche */
   --line-strong: color-mix(in srgb, var(--fg) 18%, var(--bg));     /* deutliche Linie */
@@ -383,6 +383,7 @@ a:hover {
   grid-area: logo;
   display: inline-flex;
   align-items: center;
+  min-width: 2.75rem;
   min-height: 2.75rem;
   color: var(--fg);
 }
@@ -407,7 +408,7 @@ a:hover {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding-inline: 0.7rem;
   border-radius: var(--radius-pill);
   color: var(--mute);
@@ -417,13 +418,6 @@ a:hover {
   transition: color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
-/* Tippfläche 44 px hoch, ohne dass die Leiste größer wird */
-.nav__links a::after,
-.nav__lang::after {
-  content: "";
-  position: absolute;
-  inset: -2px 0;
-}
 
 .nav__links a:hover {
   color: var(--fg);
@@ -449,7 +443,7 @@ a:hover {
   display: inline-grid;
   place-items: center;
   min-width: 2.75rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   border-radius: var(--radius-pill);
   color: var(--mute);
   font-family: var(--mono);

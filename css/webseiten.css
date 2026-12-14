@@ -402,6 +402,13 @@
   transition: color 0.3s var(--ease);
 }
 
+/* Tippfläche 44 px hoch, ohne dass der Umschalter größer wird */
+.devices__mode::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
+
 .devices__mode[aria-pressed="true"] {
   color: var(--fg);
 }
@@ -541,8 +548,8 @@
 
 @media (max-width: 600px) {
   .devices__dot {
-    width: 2rem;
-    height: 2.5rem;
+    width: 2.25rem;
+    height: 2.75rem;
   }
 }
 
