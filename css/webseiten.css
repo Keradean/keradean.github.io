@@ -683,3 +683,13 @@
   color: var(--fg-soft);
   font-size: var(--fs-base);
 }
+
+
+/*===== Einführungspreis im Paket Start =====*/
+/* Normalpreis steht durchgestrichen und kleiner vor dem Preis, die Zeile bleibt so gleich hoch wie bei den anderen Paketen */
+.package__was {
+  margin-right: 0.35em;
+  color: var(--mute);
+  font-size: 0.5em;
+  font-weight: 400;
+}
