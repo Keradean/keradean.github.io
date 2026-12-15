@@ -25,7 +25,6 @@
         views: [["alle", "All"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Phone"]],
         viewLabel: "Device view",
         frameTitle: (t, d) => `${t}, sample site live on the ${d}`,
-        count: (i, n) => `${i} of ${n}`,
         open: (t) => `Open sample site ${t} (German)`,
       }
     : {
@@ -40,7 +39,6 @@
         views: [["alle", "Alle"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Handy"]],
         viewLabel: "Geräteansicht",
         frameTitle: (t, d) => `${t}, Musterseite live auf dem ${d}`,
-        count: (i, n) => `${i} von ${n}`,
         open: (t) => `Musterseite ${t} öffnen`,
       };
 
@@ -132,9 +130,8 @@
   badge.textContent = T.badge;
   const title = el("h3", "devices__title");
   const text = el("p", "devices__text");
-  const count = el("p", "label devices__count");
   const open = el("a", "btn btn--primary devices__open");
-  caption.append(badge, title, text, count, open);
+  caption.append(badge, title, text, open);
 
   // Geräteansicht umschalten: alle drei oder ein Gerät groß
   const ANSICHTEN = T.views;
@@ -287,7 +284,6 @@
     dotButtons.forEach((b, n) => (n === index ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
     title.textContent = s.title;
     text.textContent = s.text;
-    count.textContent = T.count(index + 1, slides.length);
     open.setAttribute("href", s.href);
     open.textContent = T.open(s.title);
   };

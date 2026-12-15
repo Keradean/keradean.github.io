@@ -584,8 +584,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
     grid-template-areas:
       "badge text open"
-      "title text open"
-      "count text open";
+      "title text open";
     align-items: center;
     justify-items: start;
     column-gap: 2rem;
@@ -602,7 +601,6 @@
   .devices__caption .badge { grid-area: badge; }
   .devices__title { grid-area: title; font-size: var(--fs-lg, 1.35rem); }
   .devices__text { grid-area: text; }
-  .devices__count { grid-area: count; margin: 0; }
   .devices__open { grid-area: open; }
 }
 
