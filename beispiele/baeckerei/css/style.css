@@ -98,14 +98,16 @@ p { margin: 0 0 1rem; }
 .hero__panel p { margin: 0; }
 .hero__panel a { color: var(--on-color); }
 @media (min-width: 56rem) { .hero { grid-template-columns: 1.15fr .85fr; } .hero__panel { min-height: 28rem; } }
+/* Am Handy steht die Karte unter dem Text, dort braucht sie keine Mindesthöhe */
+@media (max-width: 55.99rem) { .hero__panel { min-height: 0; } }
 
-/* Karten, Heute */
-.cards { display: grid; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
-@media (min-width: 40rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
+/* Saisonangebot */
+.saison__box { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 48rem) { .saison__box { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.saison .menu__note { margin-bottom: 0; }
+
+/* Karten */
 .card { background: var(--card); border: 2px solid var(--line); border-radius: var(--r-m); padding: 1.5rem; }
-.cards .card { display: flex; flex-direction: column; align-items: flex-start; }
-.cards .card .price { margin-top: auto; }
-.card .tag { display: inline-block; margin-bottom: 1rem; padding: .2rem .7rem; border-radius: var(--r-pill); background: var(--terra); color: var(--on-color); font-size: .85rem; font-weight: 600; }
 .card p { color: var(--mute); margin: .5rem 0 1rem; }
 .price { font-family: var(--body); font-weight: 700; font-size: 1.2rem; color: var(--terra); white-space: nowrap; }
 
@@ -154,6 +156,7 @@ footer h3 { font-family: var(--body); font-size: 1rem; font-weight: 600; letter-
 footer p { color: var(--on-dark-mute); margin: 0 0 .5rem; }
 footer a { color: var(--on-dark); }
 footer a:hover { color: var(--card); }
+footer p a { margin-right: 1.25rem; }
 footer :focus-visible { outline-color: var(--on-dark); }
 .foot { display: grid; gap: 2rem; }
 @media (min-width: 40rem) { .foot { grid-template-columns: repeat(4, 1fr); } }
@@ -173,6 +176,11 @@ footer :focus-visible { outline-color: var(--on-dark); }
 .note { padding: 1rem; border-radius: var(--r-s); background: var(--surface); border: 2px solid var(--line); }
 .err-main { padding: 5rem 0; }
 .err-main h1 { margin: 1rem 0; }
+
+/* Einblenden beim Scrollen. "wartet" setzt nur das Skript, ohne JavaScript ist alles sichtbar. */
+[data-einblenden] { transition: opacity .6s ease, translate .6s ease; }
+[data-einblenden].wartet { opacity: 0; translate: 0 2rem; }
+@media print { [data-einblenden].wartet { opacity: 1; translate: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

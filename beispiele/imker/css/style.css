@@ -1,0 +1,113 @@
+/* Vorlage Imkerei. Schrift Caprasimo + Nunito (lokal). Farben nur hier oben ändern. */
+@font-face { font-family: "Caprasimo"; src: url("../fonts/Caprasimo-Regular-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito-wght-latin.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+:root {
+  --bg: #FFFFFF;
+  --flaeche: #F2F3EC;
+  --fg: #22271A;
+  --leise: #55604A;
+  --dunkel: #262B1C;
+  --auf-dunkel: #F6F7F0;
+  --auf-dunkel-leise: #CBD1BC;
+  --honig: #EDA81C;
+  --honig-hell: #F7CE62;
+  --honig-tief: #7A4B00;
+  --wald: #6B3A0C;
+  --creme: #E9D49A;
+  --linie: #D9DCCD;
+  --radius: .75rem;
+  --wrap: 68rem;
+  --rand: clamp(1rem, 4vw, 2rem);
+  --abschnitt: clamp(3.5rem, 8vw, 6rem);
+  --kopf: "Caprasimo", Georgia, serif;
+  --text: "Nunito", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 1.0625rem/1.6 var(--text); }
+h1, h2, h3 { font-family: var(--kopf); font-weight: 400; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); }
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin-bottom: 1.25rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--honig-tief); text-underline-offset: .2em; }
+address { font-style: normal; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .75rem 1rem; background: var(--honig); color: var(--fg); border-radius: var(--radius); }
+.skip:focus { top: 1rem; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--rand); }
+.schmal { max-width: 48rem; }
+section { padding-block: var(--abschnitt); scroll-margin-top: 4.5rem; }
+.flaeche { background: var(--flaeche); }
+.lead { color: var(--leise); max-width: 36rem; }
+.hinweis { margin-top: 1.25rem; color: var(--leise); font-size: 1rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.4rem; border: 2px solid transparent; border-radius: var(--radius); font-weight: 800; text-decoration: none; }
+.btn--honig { background: var(--honig); color: var(--fg); }
+.btn--honig:hover { background: var(--honig-hell); }
+.btn--linie { border-color: var(--auf-dunkel); color: var(--auf-dunkel); }
+.btn--linie:hover { background: var(--auf-dunkel); color: var(--dunkel); }
+
+/* Kopf, bleibt beim Scrollen oben */
+.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--linie); }
+.top__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; }
+.logo { font: 400 1.3rem var(--kopf); color: var(--fg); text-decoration: none; padding-block: .5rem; }
+.nav { display: none; gap: .5rem; }
+.nav a { padding: .5rem .75rem; color: var(--fg); font-weight: 700; text-decoration: none; }
+.nav a:hover { text-decoration: underline; }
+@media (min-width: 48rem) { .nav { display: flex; } }
+
+.hero { background: var(--dunkel); color: var(--auf-dunkel); padding-block: clamp(2.5rem, 7vw, 5rem); }
+.hero__grid { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 56rem) { .hero__grid { grid-template-columns: 1fr 1fr; } }
+.hero__lead { margin: 1.25rem 0 1.75rem; color: var(--auf-dunkel-leise); font-size: 1.2rem; }
+.hero__knoepfe { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Waben: versetzte Reihen aus Sechsecken */
+.waben { --breite: clamp(5.5rem, 26vw, 9rem); --fuge: .4rem; }
+.waben__reihe { display: flex; justify-content: center; gap: var(--fuge); }
+.waben__reihe + .waben__reihe { margin-top: calc(var(--breite) * -.288 + var(--fuge)); }
+.wabe { display: grid; place-items: center; flex: none; width: var(--breite, 3rem); aspect-ratio: 1 / 1.1547; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); text-align: center; font-weight: 800; font-size: .95rem; }
+.wabe--foto { background: var(--auf-dunkel-leise); color: var(--fg); }
+.wabe--fruehtracht { background: var(--honig-hell); }
+.wabe--sommer { background: var(--honig); }
+.wabe--wald { background: var(--wald); }
+.wabe--creme { background: var(--creme); }
+
+.sorten { list-style: none; margin: 0; padding: 0; }
+.sorte { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .25rem 1.25rem; padding-block: 1.25rem; border-bottom: 1px solid var(--linie); }
+.sorte p { margin: 0; color: var(--leise); }
+.sorte .preis { grid-column: 2; }
+.preis strong { color: var(--fg); font-size: 1.2rem; }
+@media (min-width: 40rem) { .sorte { grid-template-columns: auto 1fr auto; } .sorte .preis { grid-column: 3; } }
+
+.jahr { list-style: none; margin: 2rem 0 0; padding: 0; border-left: 3px solid var(--linie); }
+.jahr li { padding: .75rem 1.25rem; margin-left: -3px; border-left: 3px solid transparent; }
+.jahr p { margin: .25rem 0 0; }
+.jahr li.ist-jetzt { border-left-color: var(--honig); background: var(--bg); }
+.jahr li.ist-jetzt h3::after { content: " (jetzt)"; font: 700 1rem var(--text); color: var(--honig-tief); }
+
+.abholen { display: grid; gap: 2rem; }
+@media (min-width: 48rem) { .abholen { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+details { border-bottom: 1px solid var(--linie); }
+summary { padding-block: 1rem; font-weight: 800; cursor: pointer; }
+
+footer { background: var(--dunkel); color: var(--auf-dunkel); padding-block: 2rem; }
+footer a { color: var(--auf-dunkel); display: inline-block; padding-block: .65rem; margin-right: 1.25rem; }
+.fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+.legal { max-width: 46rem; padding-block: 3rem 5rem; }
+.legal h2 { font-size: 1.4rem; margin-top: 2rem; }
+.note { padding: 1rem; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
+
+/* Einblenden beim Scrollen. "wartet" setzt nur das Skript, ohne JavaScript ist alles sichtbar. */
+[data-einblenden] { transition: opacity .6s ease, translate .6s ease; }
+[data-einblenden].wartet { opacity: 0; translate: 0 2rem; }
+@media print { [data-einblenden].wartet { opacity: 1; translate: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-einblenden] { transition: none; }
+}

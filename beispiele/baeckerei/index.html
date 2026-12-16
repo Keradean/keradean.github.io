@@ -71,30 +71,18 @@
       </div>
     </section>
 
-    <section class="fav" aria-labelledby="h-fav">
+    <section class="saison" aria-labelledby="h-saison">
       <div class="wrap">
-        <h2 id="h-fav">Drei Beispiele</h2>
-        <ul class="cards">
-          <li class="card">
-            <span class="tag">Brot</span>
-            <h3>Roggenbrot</h3>
-            <p>Beispieltext, Beschreibung folgt</p>
-            <span class="price">4,20&nbsp;€</span>
-          </li>
-          <li class="card">
-            <span class="tag">Brötchen</span>
-            <h3>Laugenbrezel</h3>
-            <p>Beispieltext, Beschreibung folgt</p>
-            <span class="price">1,10&nbsp;€</span>
-          </li>
-          <li class="card">
-            <span class="tag">Kuchen</span>
-            <h3>Butterkuchen</h3>
-            <p>Das Stück</p>
-            <span class="price">2,60&nbsp;€</span>
-          </li>
-        </ul>
-        <p class="menu__note">Produkte und Preise auf dieser Seite sind Beispiele und stammen nicht von einem echten Betrieb.</p>
+        <div class="saison__box" data-einblenden>
+          <div class="photo" role="img" aria-label="Platzhalter für ein Foto vom Christstollen">Platzhalter:<br>Foto vom Stollen</div>
+          <div>
+            <h2 id="h-saison">Jetzt im Advent: Christstollen</h2>
+            <p>[Ein Satz zum Stollen in den Worten des Betriebs.]</p>
+            <p><span class="price">12,00&nbsp;€</span> für 750 g</p>
+            <a class="btn btn--line" href="tel:+491234567890" target="_top">Stollen vorbestellen</a>
+            <p class="menu__note">Beispiel: Produkt und Preis stammen nicht von einem echten Betrieb.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -156,7 +144,7 @@
     <section class="atmo" aria-labelledby="h-atmo">
       <div class="wrap">
         <h2 id="h-atmo">Backstube, Theke, Sitzplätze</h2>
-        <div class="atmo__grid">
+        <div class="atmo__grid" data-einblenden>
           <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Backstube">Platzhalter:<br>Foto aus der Backstube</div>
           <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Verkaufstheke">Platzhalter:<br>Foto von der Theke</div>
           <div class="photo" role="img" aria-label="Platzhalter für ein Foto der Sitzplätze">Platzhalter:<br>Foto von den Sitzplätzen</div>
@@ -167,7 +155,7 @@
     <section id="besuch" aria-labelledby="h-besuch">
       <div class="wrap">
         <h2 id="h-besuch">Öffnungszeiten und Anfahrt</h2>
-        <div class="grid">
+        <div class="grid" data-einblenden>
           <div class="card">
             <table class="hours">
               <caption class="sr">Öffnungszeiten pro Wochentag</caption>
@@ -194,7 +182,7 @@
 
     <section id="vorbestellung" class="cta-sec" aria-labelledby="h-book">
       <div class="wrap">
-        <div class="cta">
+        <div class="cta" data-einblenden>
           <h2 id="h-book">Rufen Sie uns an</h2>
           <p>[Was sich vorbestellen lässt, vom Betrieb bestätigen lassen, zum Beispiel Torten.] Wir freuen uns auf Ihren Besuch.</p>
           <a class="btn btn--light" href="tel:+491234567890" target="_top">Jetzt anrufen: 01234 567890</a>
@@ -220,7 +208,7 @@
         </div>
         <div>
           <h3>Rechtliches</h3>
-          <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+          <p><a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></p>
         </div>
       </div>
       <p class="wordmark" aria-hidden="true">Muster</p>

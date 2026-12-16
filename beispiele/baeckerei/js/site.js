@@ -1,4 +1,4 @@
-// Vorlage Bäckerei. Zwei kleine Aufgaben: Öffnungsstatus und Reiter der Speisekarte.
+// Vorlage Bäckerei. Drei kleine Aufgaben: Öffnungsstatus, Reiter der Speisekarte, Einblenden beim Scrollen.
 // Ohne JavaScript steht alles trotzdem auf der Seite (Tabelle der Zeiten, alle Kategorien der Karte).
 
 // ===== Öffnungszeiten und Status =====
@@ -95,4 +95,25 @@
 
   list.hidden = false;
   show(0);
+})();
+
+// ===== Einblenden beim Scrollen =====
+// Nur Blöcke unterhalb des ersten Bildschirms warten, damit beim Laden nichts aufblitzt.
+(() => {
+  const bewegungReduziert = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (bewegungReduziert || !("IntersectionObserver" in window)) return;
+
+  const beobachter = new IntersectionObserver((eintraege) => {
+    for (const eintrag of eintraege) {
+      if (!eintrag.isIntersecting) continue;
+      eintrag.target.classList.remove("wartet");
+      beobachter.unobserve(eintrag.target);
+    }
+  }, { rootMargin: "0px 0px -8% 0px" });
+
+  document.querySelectorAll("[data-einblenden]").forEach((block) => {
+    if (block.getBoundingClientRect().top < window.innerHeight) return;
+    block.classList.add("wartet");
+    beobachter.observe(block);
+  });
 })();
