@@ -75,7 +75,7 @@
 .hero__note {
   margin-top: 1rem;
   color: var(--mute);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   text-align: center;
 }
 
@@ -89,7 +89,7 @@
 
 .packages__tax {
   margin: 1rem auto 0;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-base);
   text-align: center;
 }
 
@@ -345,6 +345,8 @@
   position: relative;
   isolation: isolate;
   display: flex;
+  flex-wrap: wrap; /* bei 200 % Textgröße umbrechen statt aus dem Fenster laufen */
+  justify-content: center;
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
@@ -474,7 +476,7 @@
 /* Punkt klein, Trefferfläche groß genug (44 px) */
 .devices__dot {
   position: relative;
-  width: 2.5rem;
+  width: 2.75rem;
   height: 2.75rem;
   border: 0;
   background: none;
@@ -513,13 +515,6 @@
 .devices__caption p:not(.label):not(.badge) {
   color: var(--fg-soft);
   font-size: var(--fs-base);
-}
-
-@media (max-width: 600px) {
-  .devices__dot {
-    width: 2.25rem;
-    height: 2.75rem;
-  }
 }
 
 /* Schmale Fenster: Bühne in voller Breite, Pfeile und Punkte in einer Reihe darunter */

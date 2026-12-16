@@ -685,6 +685,7 @@ a:hover {
 /*===== Über mich =====*/
 .prose {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* Spalte darf schmaler sein als ihr Inhalt, sonst läuft die Seite bei großer Schrift über */
   gap: 1.25rem;
   max-width: 46rem;
   margin-inline: auto;
@@ -701,6 +702,7 @@ a:hover {
 
 .facts {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin-top: 1.5rem;
   font-size: var(--fs-base);
@@ -1104,6 +1106,7 @@ a:hover {
 .contact h2 {
   font-size: var(--fs-4xl);
   max-width: 18ch;
+  overflow-wrap: anywhere; /* bei 200 % Textgröße darf auch ein langes Wort umbrechen */
 }
 
 .contact__lead {
@@ -2158,6 +2161,7 @@ html.is-leaving .site-footer {
 /* Geräte-Vorschau in den Projektkarten (Rahmen kommen aus css/geraete.css, Umschalter js/showcase.js) */
 .showcase {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.25rem;
   justify-items: center;
   margin: 0;
