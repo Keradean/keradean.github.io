@@ -19,15 +19,22 @@
 }
 
 /*===== Pakete =====*/
-/* Kopf mittig, Liste linksbündig */
+/* Alles linksbündig: ein gemeinsamer Ausrichtungsanker für Etikett, Name, Preis und Liste */
 .package > .label,
 .package > h3,
 .package > .package__price {
-  text-align: center;
+  text-align: left;
 }
 
 .package > .label {
-  align-self: center;
+  align-self: flex-start;
+}
+
+/* Das Etikett der Start-Karte hat zwei Zeilen. Ab zwei Spalten bekommen alle Etiketten diese Höhe, damit die Überschriften auf einer Linie stehen. */
+@media (min-width: 768px) {
+  .package > .label {
+    min-height: 2.6rem;
+  }
 }
 
 .package h3 {
@@ -72,6 +79,20 @@
   transform: rotate(45deg);
 }
 
+/* Champagner-Linie am unteren Rand des Heros, mittig, wie im Weihnachts-Hero der Startseite */
+.hero--offer::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: -1;
+  width: min(70%, 56rem);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+  box-shadow: 0 0 40px 6px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
 .hero__note {
   margin-top: 1rem;
   color: var(--mute);
@@ -84,13 +105,14 @@
   margin: 1.75rem auto 0;
   color: var(--mute);
   font-size: var(--fs-base);
-  text-align: center;
+  text-align: left;
 }
 
 .packages__tax {
+  max-width: 60ch;
   margin: 1rem auto 0;
   font-size: var(--fs-base);
-  text-align: center;
+  text-align: left;
 }
 
 .extras {
@@ -209,11 +231,11 @@
 .steps li {
   position: relative;
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: 0.75rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  text-align: center;
+  text-align: left;
 }
 
 .steps p {
