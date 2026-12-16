@@ -21,7 +21,6 @@
         prev: "Previous sample site",
         next: "Next sample site",
         show: (t) => `Show ${t}`,
-        badge: "Sample site",
         views: [["alle", "All"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Phone"]],
         viewLabel: "Device view",
         frameTitle: (t, d) => `${t}, sample site live on the ${d}`,
@@ -35,7 +34,6 @@
         prev: "Vorherige Musterseite",
         next: "Nächste Musterseite",
         show: (t) => `${t} anzeigen`,
-        badge: "Musterseite",
         views: [["alle", "Alle"], ["laptop", "Laptop"], ["tablet", "Tablet"], ["phone", "Handy"]],
         viewLabel: "Geräteansicht",
         frameTitle: (t, d) => `${t}, Musterseite live auf dem ${d}`,
@@ -126,12 +124,10 @@
   row.append(prev, stage, next);
 
   const caption = el("div", "devices__caption", { "aria-live": "polite", "aria-atomic": "true" });
-  const badge = el("p", "badge");
-  badge.textContent = T.badge;
   const title = el("h3", "devices__title");
   const text = el("p", "devices__text");
   const open = el("a", "btn btn--primary devices__open");
-  caption.append(badge, title, text, open);
+  caption.append(title, text, open);
 
   // Geräteansicht umschalten: alle drei oder ein Gerät groß
   const ANSICHTEN = T.views;

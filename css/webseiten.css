@@ -257,20 +257,6 @@
 }
 
 /*===== Beispiele =====*/
-.badge {
-  align-self: flex-start;
-  max-width: 100%; /* bei 200 % Schrift nicht breiter als die Karte */
-  overflow-wrap: anywhere;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-pill);
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .examples__lead {
   max-width: 60ch;
   margin: calc(-1 * clamp(0.75rem, 2vw, 1.5rem)) auto clamp(1.75rem, 4vw, 2.5rem);
@@ -534,7 +520,7 @@
   margin: 0;
 }
 
-.devices__caption p:not(.label):not(.badge) {
+.devices__caption p:not(.label) {
   color: var(--fg-soft);
   font-size: var(--fs-base);
 }
@@ -564,13 +550,11 @@
   .devices__caption { grid-area: caption; }
 }
 
-/* Beschriftung: eine ruhige Leiste unter dem Gerät, links Etikett, Name und Zähler, in der Mitte die Beschreibung, rechts der Knopf */
+/* Beschriftung: eine ruhige Leiste unter dem Gerät, links der Name, in der Mitte die Beschreibung, rechts der Knopf */
 @media (min-width: 900px) {
   .devices__caption {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
-    grid-template-areas:
-      "badge text open"
-      "title text open";
+    grid-template-areas: "title text open";
     align-items: center;
     justify-items: start;
     column-gap: 2rem;
@@ -584,7 +568,6 @@
     text-align: left;
   }
 
-  .devices__caption .badge { grid-area: badge; }
   .devices__title { grid-area: title; font-size: var(--fs-lg, 1.35rem); }
   .devices__text { grid-area: text; }
   .devices__open { grid-area: open; }
