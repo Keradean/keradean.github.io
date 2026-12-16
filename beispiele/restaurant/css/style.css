@@ -20,7 +20,7 @@
   --container:64rem; --gutter:clamp(1rem,4vw,2rem);
   --section:clamp(3rem,8vw,6rem);
   /* Typografie-Skala: Faktor 1,25 ab 1.0625rem. Stufen: 1.0625, 1.33, 1.66, 2.08, 2.6, 3.25, 4.06, 5.08rem. Dazu .95rem für Kleines. */
-  --fs-sm:.95rem; --fs-base:1.0625rem; --fs-3:1.33rem; --fs-4:1.66rem;
+  --fs-sm:1rem; --fs-base:1.0625rem; --fs-3:1.33rem; --fs-4:1.66rem;
   --fs-h2:clamp(2.08rem,4.5vw,3.25rem); --fs-h1:clamp(2.6rem,7vw,5.08rem);
   --ease:.2s ease;
   --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
@@ -55,7 +55,7 @@ section{padding-block:var(--section)}
 .pill::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--ok);flex:none}
 
 /*===== KOPF =====*/
-.top{position:sticky;top:0;z-index:30;background:rgba(var(--bgc),.92);backdrop-filter:blur(8px)}
+.top{position:sticky;top:0;z-index:30;background:rgba(var(--bgc),.92)}
 .top__bar{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
   gap:.5rem 1rem;padding-block:.75rem;
@@ -88,7 +88,7 @@ section{padding-block:var(--section)}
 }
 .btn--light{background:var(--fg);color:var(--on-fg);border-color:var(--fg)}
 .btn--light:hover{background:var(--fg-hover);color:var(--on-fg)}
-.btn--glass{background:rgba(var(--tint),.1);color:var(--fg);border-color:var(--line-2);backdrop-filter:blur(6px)}
+.btn--glass{background:rgba(var(--tint),.1);color:var(--fg);border-color:var(--line-2)}
 .btn--glass:hover{background:rgba(var(--tint),.2);color:var(--fg)}
 .btn--sm{min-height:2.75rem;padding:.5rem 1.25rem}
 
@@ -483,7 +483,7 @@ html:has(dialog[open]){overflow:hidden}
 .themebtn--fix{
   position:fixed;z-index:40;left:max(1rem,env(safe-area-inset-left));
   bottom:calc(var(--callbar-hoehe) + 1rem + env(safe-area-inset-bottom,0px));
-  width:2.75rem;height:2.75rem;background:rgba(var(--bgc),.88);backdrop-filter:blur(6px);border-color:var(--line-2);
+  width:2.75rem;height:2.75rem;background:rgba(var(--bgc),.88);border-color:var(--line-2);
   box-shadow:0 .25rem 1rem rgba(0,0,0,.35)
 }
 .themebtn--fix svg{width:1.4rem;height:1.4rem}

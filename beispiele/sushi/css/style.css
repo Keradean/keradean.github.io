@@ -297,10 +297,7 @@ ul {
   place-items: center;
   padding: calc(var(--header-height) + var(--notice-height) + 2rem) var(--gutter) 9.5rem;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 78% 40%, rgba(210, 56, 26, 0.35), transparent 55%),
-    radial-gradient(ellipse at 15% 90%, rgba(23, 48, 45, 0.9), transparent 60%),
-    var(--color-ink);
+  background: var(--color-ink);
   color: var(--color-paper);
   text-align: center;
 }
@@ -417,14 +414,6 @@ ul {
 .section-head {
   text-align: center;
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
-}
-
-.eyebrow {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--color-accent-text);
 }
 
 .section-title {
@@ -631,9 +620,7 @@ ul {
   display: grid;
   place-items: center;
   min-height: 20rem;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 255, 255, 0.05) 14px 15px),
-    linear-gradient(135deg, #7a1f0c, #2b0f0a);
+  background: #3a0f09;
   color: rgba(255, 255, 255, 0.75);
   font-size: 0.875rem;
   letter-spacing: 0.2em;
@@ -811,9 +798,7 @@ ul {
 /* Reservierung */
 .reservierung {
   padding-block: clamp(3rem, 8vw, 6rem);
-  background:
-    radial-gradient(ellipse at 20% 30%, rgba(255, 106, 69, 0.28), transparent 55%),
-    linear-gradient(160deg, #8e2410, #3a0f09);
+  background: #7a1f0c;
 }
 
 .reservierung__karte {

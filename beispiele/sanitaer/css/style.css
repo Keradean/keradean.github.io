@@ -16,7 +16,7 @@
   --r-s:.6rem; --r-m:1rem; --r-l:1.5rem; --r-pill:999px;
   --container:72rem; --gutter:clamp(1rem,4vw,2rem);
   --section:clamp(3rem,8vw,6rem);
-  --fs-sm:.95rem; --fs-base:1.0625rem; --fs-3:1.33rem; --fs-4:1.66rem;
+  --fs-sm:1rem; --fs-base:1.0625rem; --fs-3:1.33rem; --fs-4:1.66rem;
   --fs-h2:clamp(1.9rem,4.2vw,2.9rem); --fs-h1:clamp(2.3rem,6vw,4.1rem);
   --ease:.18s ease;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
