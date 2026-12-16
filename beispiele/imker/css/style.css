@@ -1,21 +1,23 @@
-/* Vorlage Imkerei. Schrift Caprasimo + Nunito (lokal). Farben nur hier oben ändern. */
+/* Vorlage Imkerei. Schrift Caprasimo + Nunito (lokal). Farben nur hier oben ändern.
+   60 % Creme als Grund, 30 % Waldgrün (Kopf, Bienenjahr, Abholen, Fuß), 10 % Honig (Knöpfe, Links). */
 @font-face { font-family: "Caprasimo"; src: url("../fonts/Caprasimo-Regular-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("../fonts/Nunito-wght-latin.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
 
 :root {
-  --bg: #FFFFFF;
-  --flaeche: #F2F3EC;
+  --bg: #F8F1DE;
+  --flaeche: #F0E7CC;
   --fg: #22271A;
-  --leise: #55604A;
-  --dunkel: #262B1C;
-  --auf-dunkel: #F6F7F0;
-  --auf-dunkel-leise: #CBD1BC;
+  --leise: #545A44;
+  --dunkel: #24452F;
+  --dunkel-hell: #2F563C;
+  --auf-dunkel: #F8F1DE;
+  --auf-dunkel-leise: #CFDAC4;
   --honig: #EDA81C;
   --honig-hell: #F7CE62;
   --honig-tief: #7A4B00;
   --wald: #6B3A0C;
   --creme: #E9D49A;
-  --linie: #D9DCCD;
+  --linie: #DDD1AE;
   --radius: .75rem;
   --wrap: 68rem;
   --rand: clamp(1rem, 4vw, 2rem);
@@ -41,6 +43,8 @@ address { font-style: normal; }
 .schmal { max-width: 48rem; }
 section { padding-block: var(--abschnitt); scroll-margin-top: 4.5rem; }
 .flaeche { background: var(--flaeche); }
+.gruen { background: var(--dunkel); color: var(--auf-dunkel); }
+.gruen .lead { color: var(--auf-dunkel-leise); }
 .lead { color: var(--leise); max-width: 36rem; }
 .hinweis { margin-top: 1.25rem; color: var(--leise); font-size: 1rem; }
 
@@ -51,12 +55,12 @@ section { padding-block: var(--abschnitt); scroll-margin-top: 4.5rem; }
 .btn--linie:hover { background: var(--auf-dunkel); color: var(--dunkel); }
 
 /* Kopf, bleibt beim Scrollen oben */
-.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--linie); }
+.top { position: sticky; top: 0; z-index: 10; background: var(--dunkel); color: var(--auf-dunkel); border-bottom: 1px solid var(--dunkel-hell); }
 .top__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .6rem; }
-.logo { font: 400 1.3rem var(--kopf); color: var(--fg); text-decoration: none; padding-block: .5rem; }
+.logo { font: 400 1.3rem var(--kopf); color: var(--auf-dunkel); text-decoration: none; padding-block: .5rem; }
 .nav { display: none; gap: .5rem; }
-.nav a { padding: .5rem .75rem; color: var(--fg); font-weight: 700; text-decoration: none; }
-.nav a:hover { text-decoration: underline; }
+.nav a { padding: .5rem .75rem; color: var(--auf-dunkel); font-weight: 700; text-decoration: none; }
+.nav a:hover { color: var(--honig); text-decoration: underline; }
 @media (min-width: 48rem) { .nav { display: flex; } }
 
 .hero { background: var(--dunkel); color: var(--auf-dunkel); padding-block: clamp(2.5rem, 7vw, 5rem); }
@@ -86,21 +90,23 @@ section { padding-block: var(--abschnitt); scroll-margin-top: 4.5rem; }
 
 .jahr__spalten { display: grid; gap: 2rem; margin-top: 2rem; align-items: center; }
 @media (min-width: 56rem) { .jahr__spalten { grid-template-columns: 1.4fr 1fr; } }
-.jahr { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--linie); }
+.jahr { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--dunkel-hell); }
 .jahr li { padding: .75rem 1.25rem; margin-left: -3px; border-left: 3px solid transparent; }
 .jahr p { margin: .25rem 0 0; }
-.jahr li.ist-jetzt { border-left-color: var(--honig); background: var(--bg); }
-.jahr li.ist-jetzt h3::after { content: " (jetzt)"; font: 700 1rem var(--text); color: var(--honig-tief); }
+.jahr li.ist-jetzt { border-left-color: var(--honig); background: var(--dunkel-hell); }
+.jahr li.ist-jetzt h3::after { content: " (jetzt)"; font: 700 1rem var(--text); color: var(--honig-hell); }
 
 .abholen { display: grid; gap: 2rem; }
 .abholen address { margin-top: 1.5rem; }
+.abholen { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: calc(var(--radius) * 2); background: var(--dunkel); color: var(--auf-dunkel); }
+.abholen a:not(.btn) { color: var(--honig); }
 @media (min-width: 48rem) { .abholen { grid-template-columns: 1fr 1fr; align-items: center; } }
 
 details { border-bottom: 1px solid var(--linie); }
 summary { padding-block: 1rem; font-weight: 800; cursor: pointer; }
 
 footer { background: var(--dunkel); color: var(--auf-dunkel); padding-block: 2rem; }
-footer a { color: var(--auf-dunkel); display: inline-block; padding-block: .65rem; margin-right: 1.25rem; }
+footer a { color: var(--honig); display: inline-block; padding-block: .65rem; margin-right: 1.25rem; }
 .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
 .legal { max-width: 46rem; padding-block: 3rem 5rem; }
