@@ -38,10 +38,10 @@
             <a class="btn btn--linie" href="#honig">Sorten ansehen</a>
           </div>
         </div>
-        <div class="waben" role="img" aria-label="Wabenmuster mit Platzhaltern für Fotos von Bienen, Honig und Bienenstand">
-          <div class="waben__reihe"><span class="wabe wabe--foto">Foto Bienen</span><span class="wabe wabe--fruehtracht"></span></div>
-          <div class="waben__reihe"><span class="wabe wabe--sommer"></span><span class="wabe wabe--foto">Foto Imker</span><span class="wabe wabe--creme"></span></div>
-          <div class="waben__reihe"><span class="wabe wabe--wald"></span><span class="wabe wabe--foto">Foto Stand</span></div>
+        <div class="waben">
+          <div class="waben__reihe"><span class="wabe"><img src="img/wabe-biene.webp" alt="Biene auf einer Brombeerblüte" width="360" height="416" /></span><span class="wabe wabe--fruehtracht"></span></div>
+          <div class="waben__reihe"><span class="wabe wabe--sommer"></span><span class="wabe"><img src="img/wabe-honig.webp" alt="Glas Honig mit einem Stück Wabe" width="360" height="416" /></span><span class="wabe wabe--creme"></span></div>
+          <div class="waben__reihe"><span class="wabe wabe--wald"></span><span class="wabe"><img src="img/wabe-stand.webp" alt="Bienenkästen auf einer Wiese" width="360" height="416" /></span></div>
         </div>
       </div>
     </div>
@@ -79,7 +79,8 @@
       <div class="wrap">
         <h2 id="h-jahr">Das Bienenjahr</h2>
         <p class="lead">So läuft ein Jahr in der Imkerei ungefähr ab. Das Wetter verschiebt manches.</p>
-        <ol class="jahr" data-einblenden>
+        <div class="jahr__spalten" data-einblenden>
+        <ol class="jahr">
           <li data-monate="1 2">
             <h3>Januar und Februar</h3>
             <p><strong>Winterruhe.</strong> Die Bienen sitzen eng zusammen und wärmen sich. Der Imker stört sie möglichst wenig.</p>
@@ -105,21 +106,24 @@
             <p><strong>Ruhe im Stock.</strong> Zeit für Gläser, Kerzen und Reparaturen.</p>
           </li>
         </ol>
+          <img class="foto" src="img/bienenstand.webp" alt="Reihe von Bienenkästen vor Bäumen" width="760" height="823" loading="lazy" />
+        </div>
       </div>
     </section>
 
     <section id="abholen" aria-labelledby="h-abholen">
       <div class="wrap">
         <div class="abholen" data-einblenden>
+          <img class="foto" src="img/honigglas.webp" alt="Offenes Honigglas mit Wabenstück und Löffel" width="900" height="675" loading="lazy" />
           <div>
             <h2 id="h-abholen">Honig abholen</h2>
             <p>Bitte rufen Sie vorher kurz an, damit jemand da ist.</p>
             <a class="btn btn--honig" href="tel:+491234567890" target="_top">01234 567890</a>
-          </div>
           <address>
             Imkerei Muster<br>Musterstraße 12<br>12345 Musterstadt<br>
             <a href="https://www.openstreetmap.org/search?query=Musterstra%C3%9Fe%2012%20Musterstadt" rel="noopener noreferrer">Auf der Karte ansehen</a>
           </address>
+          </div>
         </div>
       </div>
     </section>
