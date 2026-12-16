@@ -19,7 +19,6 @@
   const initReveal = () => {
     const REVEAL = [
       ".reveal",
-      ".section__head > .label",
       ".prose > *",
       ".cards > li",
       ".timeline > li",

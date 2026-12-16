@@ -19,10 +19,6 @@
   background: linear-gradient(90deg, transparent, #d9c7a0 50%, transparent);
   box-shadow: 0 0 40px 6px rgba(217, 199, 160, 0.16);
 }
-.xmas .hero::before {
-  background:
-    radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, #d9c7a0 14%, transparent), transparent 70%);
-}
 .hero__gruss {
   margin-top: 0.9rem;
   color: #d9c7a0;

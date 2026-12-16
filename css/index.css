@@ -188,8 +188,7 @@ a:hover {
   color: var(--mute);
 }
 
-/* Abschnitts-Labels: nur Text in Mono, ohne Pille und ohne Punkt */
-.section__head > .label,
+/* Labels im Kopf der Rechtsseiten: nur Text in Mono */
 .legal__head > .label {
   color: var(--accent);
   font-size: var(--fs-xs);
@@ -326,19 +325,6 @@ a:hover {
     border-color: var(--cta-hi);
     background: linear-gradient(180deg, var(--cta-hi), var(--cta));
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 14px 34px -10px color-mix(in srgb, var(--cta-hi) 85%, transparent);
-  }
-}
-
-/* kleiner Pfeil, der beim Hover nach rechts rutscht */
-.btn--primary:not(.btn--small)::after {
-  content: "→";
-  font-weight: 400;
-  transition: transform 0.3s var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn--primary:not(.btn--small):hover::after {
-    transform: translateX(4px);
   }
 }
 
@@ -512,19 +498,6 @@ a:hover {
   min-height: calc(100svh - var(--nav-h));
   padding-block: clamp(3rem, 9vh, 6rem) clamp(3rem, 8vh, 5rem);
   text-align: center;
-}
-
-/* weicher Lichtschein oben und feines Raster, wie in der Vorlage */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(60% 55% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
-  opacity: 0.55;
 }
 
 .hero__inner {
@@ -813,13 +786,6 @@ a:hover {
   .card:hover::before {
     opacity: 1;
   }
-}
-
-.card__num {
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-  letter-spacing: 0.1em;
-  color: var(--mute);
 }
 
 .card__kind + h3 {
@@ -1665,7 +1631,6 @@ html.is-leaving .site-footer {
 @media (prefers-reduced-motion: no-preference) {
   .reveal-on :is(
     .reveal,
-    .section__head > .label,
     .prose > *,
     .cards > li,
     .timeline > li,
