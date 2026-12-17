@@ -61,128 +61,165 @@
     );
 }
 
-/* Laptop: Aluminium-Deckel mit Bildschirm 16:10, Scharnier und Basis */
+/* Laptop: vorgerendertes Bild (media/images/geraet-laptop.webp, Bildschirm durchsichtig) über der Live-Seite.
+   Der Bildschirm sitzt in Prozent des Bildes (Maße aus dem Bild gemessen: 1095 x 707 von 1484 x 1051 Pixeln). */
 .device--laptop {
+  container-type: inline-size;
   left: 1%;
   top: 4%;
   width: 72%;
-  padding: 0.3cqw 0.3cqw 0;
-  border-radius: 1.6cqw 1.6cqw 0 0;
-  background: var(--metal);
+  aspect-ratio: 1484 / 1051;
 }
 
+/* Die Seite beginnt unter der Menüleiste mit der Kerbe (Teil des Bildes, wie beim echten Gerät). */
 .device--laptop .device__screen {
-  aspect-ratio: 16 / 10;
-  border: 0.9cqw solid var(--bezel);
-  border-bottom-width: 1.2cqw;
-  border-radius: 1.2cqw 1.2cqw 0 0;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  position: absolute;
+  left: 13.4%;
+  top: 4.76%;
+  width: 73.27%;
+  height: 64.22%;
+  /* Der Deckel steht schräg: die Seite wird nach unten perspektivisch um 3,6 % schmaler (js/beispiele.js setzt --taper-a und --taper-c), passend zur Rahmenkante im Bild */
+  --taper: 0.0373;
 }
 
-/* Kamera im oberen Rand */
-.device--laptop .device__screen::after {
+/* Laufschrift durch die Menüleiste: von rechts (vor dem WLAN-Symbol) nach links (bis zum Monogramm).
+   Lage aus dem Bild gemessen. Hinter der Kerbe (Maske, 46,5 % bis 63,3 % der Breite) ist sie unsichtbar und taucht dahinter wieder auf. */
+.device__ticker {
+  position: absolute;
+  left: 16.44%;
+  top: 1.71%;
+  width: 61.32%;
+  height: 3.05%;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  font: 1.011cqw/1 Arial, "Liberation Sans", Helvetica, sans-serif;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 2%,
+    #000 46.5%,
+    transparent 46.9%,
+    transparent 62.9%,
+    #000 63.3%,
+    #000 98%,
+    transparent 100%
+  );
+}
+
+/* Der Text startet am rechten Rand (Innenabstand in % = Breite der Leiste) und läuft ganz nach links hinaus */
+.device__ticker-track {
+  flex: none;
+  padding-left: 100%;
+  animation: ticker-lauf 20s linear infinite;
+}
+
+@keyframes ticker-lauf {
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device__ticker { display: none; }
+}
+
+/* Uhrzeit (JS) in der Statusleiste, Lage und Schrift aus dem Bild gemessen, Größe in Prozent der Gerätebreite */
+.device__clock {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.device__clock--laptop {
+  right: 14.02%;
+  top: 1.71%;
+  height: 3.05%;
+  font: 1.011cqw/1 Arial, "Liberation Sans", Helvetica, sans-serif;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.device__clock--phone {
+  left: 14.53%;
+  top: 1.81%;
+  height: 6.43%;
+  font: 700 5.587cqw/1 Arial, "Liberation Sans", Helvetica, sans-serif;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* Bild liegt über der Seite, Maus und Finger gehen durch */
+.device--laptop::after {
   content: "";
   position: absolute;
-  top: -0.55cqw;
-  left: 50%;
-  z-index: 4;
-  width: 0.35cqw;
-  height: 0.35cqw;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, #2c3a55 0 30%, #0a0b0e 70%);
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: url("../media/images/geraet-laptop.webp") center / 100% 100% no-repeat;
 }
 
-.device__base {
-  position: relative;
-  height: 1.9cqw;
-  margin: 0 -3.6% -0.2cqw;
-  border-radius: 0.3cqw 0.3cqw 2cqw 2cqw / 0.3cqw 0.3cqw 1.1cqw 1.1cqw;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0, rgba(255, 255, 255, 0) 7%),
-    linear-gradient(180deg, #8d9099 0%, #4b4e56 45%, #25272c 100%);
+.device--laptop .device__base {
+  display: none;
 }
 
-/* Griffmulde */
-.device__base::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 15%;
-  height: 0.6cqw;
-  translate: -50% 0;
-  border-radius: 0 0 0.9cqw 0.9cqw;
-  background: linear-gradient(180deg, #14151a, #2f3138);
-}
-
-/* Tablet hochkant, 3:4, Metallrahmen */
+/* Tablet: vorgerendertes Bild (media/images/geraet-tablet.webp, Bildschirm durchsichtig) über der Live-Seite.
+   Bildschirm in Prozent des Bildes (678 x 985 von 761 x 1065 Pixeln). Das Bild stammt von Lars, nur für diese Seite. */
 .device--tablet {
   left: 58%;
   bottom: 2%;
   width: 21%;
-  padding: 0.3cqw;
-  border-radius: 2.2cqw;
-  background: var(--metal);
+  aspect-ratio: 761 / 1065;
 }
 
 .device--tablet .device__screen {
-  aspect-ratio: 3 / 4;
-  border: 0.8cqw solid var(--bezel);
-  border-radius: 1.9cqw;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  position: absolute;
+  left: 5.39%;
+  top: 3.85%;
+  width: 89.09%;
+  height: 92.49%;
 }
 
-/* Handy hochkant, 1:2, Metallrahmen mit Tasten */
+.device--tablet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: url("../media/images/geraet-tablet.webp") center / 100% 100% no-repeat;
+}
+
+/* Handy: vorgerendertes Bild (media/images/geraet-handy.webp, Bildschirm durchsichtig, Statusleiste und Insel im Bild) über der Live-Seite.
+   Die Seite beginnt unter der Statusleiste. Bildschirm in Prozent des Bildes (501 x 1006 von 537 x 1105 Pixeln). Das Bild stammt von Lars, nur für diese Seite. */
 .device--phone {
+  container-type: inline-size;
   left: 82%;
   bottom: 0;
   width: 11.5%;
-  padding: 0.25cqw;
-  border-radius: 2.3cqw;
-  background: var(--metal);
+  aspect-ratio: 537 / 1105;
 }
 
 .device--phone .device__screen {
-  aspect-ratio: 1 / 2;
-  border: 0.55cqw solid var(--bezel);
-  border-radius: 2cqw;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-.device--phone .device__screen::after {
-  content: "";
   position: absolute;
-  top: 1.4%;
-  left: 50%;
-  z-index: 4;
-  width: 22%;
-  aspect-ratio: 3.2 / 1;
-  translate: -50% 0;
-  border-radius: 99px;
-  background: #000;
+  left: 3.35%;
+  top: 7.69%;
+  width: 93.3%;
+  height: 91.04%;
+  /* untere Ecken rund wie im Bild (Radius 71 px von 501 x 1006), sonst ragt der Anrufen-Streifen der Musterseite über den Rand */
+  border-radius: 0 0 14.2% 14.2% / 0 0 7.1% 7.1%;
 }
 
-/* Tasten an der Seite */
-.device--phone::before,
 .device--phone::after {
   content: "";
   position: absolute;
-  width: 0.25cqw;
-  border-radius: 0.2cqw;
-  background: #5b5f68;
-}
-
-.device--phone::before {
-  left: -0.25cqw;
-  top: 18%;
-  height: 9%;
-}
-
-.device--phone::after {
-  right: -0.25cqw;
-  top: 26%;
-  height: 13%;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: url("../media/images/geraet-handy.webp") center / 100% 100% no-repeat;
 }
 
 /* Schatten auf der Fläche und ein zarter Schein hinter den Geräten */

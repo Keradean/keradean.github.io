@@ -15,6 +15,8 @@
   const T = EN
     ? {
         names: { laptop: "Laptop", tablet: "Tablet", phone: "Phone" },
+        ticker: "Draft: all texts, prices and offers are placeholders",
+        zeitSprache: "en-GB",
         tabletAlt: "The same sample site on the tablet",
         region: "Sample sites on laptop, tablet and phone. Use the left and right arrow keys to browse.",
         carousel: "Carousel",
@@ -28,6 +30,8 @@
       }
     : {
         names: { laptop: "Laptop", tablet: "Tablet", phone: "Handy" },
+        ticker: "Entwurf: Alle Texte, Preise und Angebote sind Platzhalter",
+        zeitSprache: "de-DE",
         tabletAlt: "Dieselbe Musterseite auf dem Tablet",
         region: "Musterseiten auf Laptop, Tablet und Handy. Mit den Pfeiltasten links und rechts blättern.",
         carousel: "Karussell",
@@ -89,7 +93,17 @@
     const poster = el("img", "device__poster", { width: g.bild[0], height: g.bild[1], draggable: "false" });
     screen.append(poster);
     device.append(screen);
-    if (kind === "laptop") device.append(el("div", "device__base", { "aria-hidden": "true" }));
+    if (kind === "laptop") {
+      device.append(el("div", "device__base", { "aria-hidden": "true" }));
+      // Laufschrift durch die ganze schwarze Menüleiste (vom WLAN-Symbol zum Monogramm), kurz hinter der Kamera versteckt (Zierde, der Hinweis steht auch auf der Musterseite)
+      const ticker = el("div", "device__ticker", { "aria-hidden": "true" });
+      const track = el("span", "device__ticker-track");
+      track.textContent = T.ticker;
+      ticker.append(track);
+      device.append(ticker);
+    }
+    // Uhrzeit in der Statusleiste von Laptop und Handy (Tablet hat keine), wird unten mit der echten Uhrzeit gefüllt
+    if (kind === "laptop" || kind === "phone") device.append(el("span", `device__clock device__clock--${kind}`, { "aria-hidden": "true" }));
     scene.append(device);
     devices[kind] = { device, screen, poster, frame: null, kind, scale: 1 };
 
@@ -100,7 +114,14 @@
       devices[kind].scale = s;
       screen.style.setProperty("--s", s.toFixed(4));
       screen.style.setProperty("--vw", `${g.breite}px`);
-      screen.style.setProperty("--vh", `${Math.round(screen.clientHeight / s)}px`);
+      const vh = Math.round(screen.clientHeight / s);
+      screen.style.setProperty("--vh", `${vh}px`);
+      // Laptop: Deckel steht schräg, die Seite läuft nach unten perspektivisch zusammen (Stärke --taper aus geraete.css)
+      const taper = parseFloat(getComputedStyle(screen).getPropertyValue("--taper"));
+      if (taper) {
+        screen.style.setProperty("--taper-a", (1 + taper).toFixed(4));
+        screen.style.setProperty("--taper-c", (taper / vh).toFixed(8));
+      }
     };
     if ("ResizeObserver" in window) new ResizeObserver(fit).observe(screen);
     fit();
@@ -200,6 +221,17 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => schiebeZu(aktiverKnopf(), false));
   section.classList.add("has-stage");
 
+  // ===== Uhrzeit in den Geräten: die echte Uhrzeit des Besuchers, jede Minute neu =====
+  const zeige = () => {
+    const jetzt = new Date().toLocaleTimeString(T.zeitSprache, { hour: "2-digit", minute: "2-digit" });
+    root.querySelectorAll(".device__clock").forEach((c) => { c.textContent = jetzt; });
+  };
+  const takt = () => {
+    zeige();
+    setTimeout(takt, 60000 - (Date.now() % 60000) + 50); // genau zum Minutenwechsel
+  };
+  takt();
+
   // ===== Live-Seite im Gerät =====
   let live = false; // erst laden, wenn das Schaubild in die Nähe des Bildschirms kommt
   let index = 0;
@@ -241,6 +273,8 @@
     try { doc = frame.contentDocument; } catch (e) { doc = null; }
     if (!doc || !doc.body) return;
     frame.classList.add("is-loaded");
+    // Scrollen geht weiter, der Balken wird ausgeblendet (wie auf Handy und Tablet, und am schrägen Laptop-Rand würde er sonst im Rahmen verschwinden)
+    doc.documentElement.style.setProperty("scrollbar-width", "none");
     keepPageStill(frame, doc);
     // Links nach außen öffnen in einem neuen Tab (fremde Seiten dürfen sich nicht einbetten lassen)
     doc.querySelectorAll('a[href^="http"]').forEach((a) => {
