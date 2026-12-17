@@ -221,18 +221,36 @@
       window.requestAnimationFrame(step);
     };
 
+    // Reihenfolge je Gruppe immer wie im HTML (Start, Standard, Plus), auch wenn beim Scrollen eine spätere Zahl zuerst sichtbar wird:
+    // eine Zahl startet erst, wenn sie sichtbar ist und alle davor schon gestartet sind
+    const groups = new Map(); // Gruppe -> { els: [...], next: Index der nächsten Zahl }
+    const groupOf = (el) => el.closest("ol, .care") || el;
+    counters.forEach((el) => {
+      const g = groupOf(el);
+      if (!groups.has(g)) groups.set(g, { els: [], next: 0 });
+      groups.get(g).els.push(el);
+    });
+    const seen = new WeakSet();
+
+    const pump = (g) => {
+      const state = groups.get(g);
+      while (state.next < state.els.length && seen.has(state.els[state.next])) {
+        const now = performance.now();
+        const startAt = Math.max(now, groupEnds.get(g) || 0);
+        groupEnds.set(g, startAt + duration);
+        run(state.els[state.next], startAt - now);
+        state.next += 1;
+      }
+    };
+
     const countObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target;
           countObserver.unobserve(el);
-          // eine Zahl nach der anderen
-          const group = el.closest("ol, .care") || el;
-          const now = performance.now();
-          const startAt = Math.max(now, groupEnds.get(group) || 0);
-          groupEnds.set(group, startAt + duration);
-          run(el, startAt - now);
+          seen.add(el);
+          pump(groupOf(el));
         }
       },
       { threshold: 0.6 }
