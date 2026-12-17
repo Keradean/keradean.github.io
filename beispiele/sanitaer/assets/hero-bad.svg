@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520">
+  <!-- Eigene Zeichnung: Bad mit Fliesenwand, Dusche, Waschtisch und Handtuchheizkörper -->
+  <defs>
+    <pattern id="fliese" width="64" height="48" patternUnits="userSpaceOnUse">
+      <rect width="64" height="48" fill="#DCE8F2"/>
+      <path d="M0 0H64M0 0V48" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="520" fill="url(#fliese)"/>
+  <rect y="430" width="640" height="90" fill="#B9C7D3"/>
+  <path d="M0 462H640M110 430l-30 90M300 430v90M490 430l30 90" stroke="#DCE8F2" stroke-width="3" fill="none"/>
+
+  <!-- Dusche -->
+  <rect x="40" y="60" width="200" height="370" fill="#C3DDF0" opacity=".55"/>
+  <path d="M240 60V430" stroke="#4C6478" stroke-width="6"/>
+  <path d="M62 392V96a26 26 0 0 1 26-26h44a26 26 0 0 1 26 26v8" stroke="#4C6478" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M130 104h56v14h-56z" fill="#4C6478"/>
+  <path d="M138 134v26M158 138v34M178 134v26M148 184v24M168 190v30M140 232v20" stroke="#2F86D6" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="62" cy="270" r="13" fill="#4C6478"/>
+  <rect x="40" y="422" width="206" height="14" rx="4" fill="#FFFFFF"/>
+
+  <!-- Spiegel und Waschtisch -->
+  <circle cx="366" cy="164" r="74" fill="#F4F9FD" stroke="#13324F" stroke-width="10"/>
+  <path d="M330 140l34-34M340 176l60-60" stroke="#C3DDF0" stroke-width="9" stroke-linecap="round"/>
+  <path d="M366 292v-20a14 14 0 0 1 28 0" stroke="#4C6478" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M308 292h116c0 24-22 36-58 36s-58-12-58-36z" fill="#FFFFFF"/>
+  <rect x="284" y="322" width="164" height="78" rx="6" fill="#A9754B"/>
+  <path d="M366 322v78M346 356v14M386 356v14" stroke="#6F4A2C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M302 400v30M430 400v30" stroke="#6F4A2C" stroke-width="9"/>
+
+  <!-- Handtuchheizkörper -->
+  <path d="M500 104v292M584 104v292" stroke="#4C6478" stroke-width="10" stroke-linecap="round"/>
+  <path d="M500 128h84M500 160h84M500 192h84M500 224h84M500 320h84M500 352h84M500 384h84" stroke="#4C6478" stroke-width="7"/>
+  <path d="M512 224h60v112a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z" fill="#C8321F"/>
+  <path d="M512 312h60" stroke="#FFFFFF" stroke-width="5" opacity=".7"/>
+</svg>

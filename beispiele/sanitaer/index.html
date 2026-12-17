@@ -41,176 +41,179 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
         Haustechnik Muster
       </a>
+      <a class="status" id="status" href="#zeiten" hidden></a>
       <nav class="nav" aria-label="Hauptnavigation">
+        <a href="#anliegen">Anfrage</a>
         <a href="#leistungen">Leistungen</a>
-        <a href="#gebiet">Einsatzgebiet</a>
+        <a href="#gebiet">Gebiet</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
-      <div class="top__right">
-        <p id="status-kopf" class="status status--kurz status--versteckt">Zeiten</p>
-        <a class="btn btn--alarm btn--sm top__call" href="tel:+491234567890" target="_top">Notdienst anrufen</a>
-      </div>
     </div>
   </header>
 
   <main id="inhalt">
     <section class="hero-sec">
+      <div class="wrap hero">
+        <div>
+          <h1>Neues Bad, warme Wohnung. <span class="brand">Alles aus einem Betrieb.</span></h1>
+          <p class="hero__lead">Sanitär und Heizung für Musterstadt und Umgebung. Wir planen, bauen ein und kommen wieder, wenn etwas nicht läuft.</p>
+          <div class="hero__actions">
+            <a class="btn" href="#anliegen">Anfrage vorbereiten</a>
+            <a class="btn btn--ghost" href="#leistungen">Leistungen ansehen</a>
+          </div>
+        </div>
+        <img class="hero__bild" src="img/bad.webp" alt="Bad mit bodengleicher Dusche, Waschtisch auf Holz und rundem Spiegel" width="960" height="1008" />
+      </div>
+    </section>
+
+    <section id="anliegen" class="flaeche" aria-labelledby="h-anliegen">
+      <div class="wrap anliegen">
+        <h2 id="h-anliegen">Worum geht es?</h2>
+        <p class="lead">Wählen Sie aus. Dann sehen Sie, was Sie für den Anruf bereitlegen sollten.</p>
+        <fieldset class="wahl">
+          <legend class="sr">Art des Anliegens</legend>
+          <label><input type="radio" name="anliegen" id="a-bad" checked />Neues Bad</label>
+          <label><input type="radio" name="anliegen" id="a-heizung" />Heizung</label>
+          <label><input type="radio" name="anliegen" id="a-defekt" />Etwas ist kaputt</label>
+        </fieldset>
+        <div class="antwort antwort--bad">
+          <ul>
+            <li>Ungefähre Größe des Raums</li>
+            <li>Baujahr des Hauses oder der letzten Sanierung</li>
+            <li>Wunsch: Dusche, Wanne oder beides, barrierearm ja oder nein</li>
+            <li>Ein paar Fotos vom jetzigen Bad</li>
+          </ul>
+        </div>
+        <div class="antwort antwort--heizung">
+          <ul>
+            <li>Art und Baujahr der Anlage, steht meist auf dem Typenschild</li>
+            <li>Womit geheizt wird: Gas, Öl, Strom oder Fernwärme</li>
+            <li>Wohnfläche und Zahl der Heizkörper</li>
+            <li>Letzter Wartungstermin, wenn bekannt</li>
+          </ul>
+        </div>
+        <div class="antwort antwort--defekt">
+          <ul>
+            <li>Was genau passiert und seit wann</li>
+            <li>Ob noch Wasser läuft oder die Heizung ganz aus ist</li>
+            <li>Fehlercode an der Anlage, falls einer angezeigt wird</li>
+            <li>Adresse und wo wir klingeln sollen</li>
+          </ul>
+        </div>
+        <button type="button" class="btn" popovertarget="anruf">Anrufen</button>
+      </div>
+    </section>
+
+    <section id="leistungen" aria-labelledby="h-leist">
       <div class="wrap">
-        <div class="hero">
-          <div>
-            <p id="status" class="status" role="status" hidden></p>
-            <h1>Heizung, Bad und Rohrbruch. <span class="brand">Wir sind schnell da.</span></h1>
-            <p class="hero__lead">Ihr Betrieb für Sanitär und Heizung in Musterstadt und Umgebung. Bei einem Notfall rufen Sie uns direkt an, wir sagen Ihnen sofort, wie es weitergeht.</p>
-            <div class="hero__actions">
-              <a class="btn btn--alarm" href="tel:+491234567890" target="_top">Notdienst anrufen</a>
-              <a class="btn btn--ghost" href="#leistungen">Unsere Leistungen</a>
-            </div>
-            <ul class="hero__facts">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Notdienst rund um die Uhr</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Festes Angebot vor Arbeitsbeginn</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ein Ansprechpartner</li>
-            </ul>
-          </div>
-          <div class="hero__bild">
-            <img src="assets/hero-rohre.svg" alt="Illustration: Rohre mit Wassertropfen" width="640" height="520" />
-          </div>
+        <h2 id="h-leist">Was wir für Sie machen</h2>
+        <div class="leistungen">
+          <article>
+            <img src="img/waschtisch.webp" alt="Weißer Waschtisch mit Armatur vor dunkelgrünen Fliesen" width="480" height="320" loading="lazy" />
+            <h3>Bad</h3>
+            <p>Komplett neu oder nur die Dusche. Wir planen mit Ihnen, koordinieren die anderen Gewerke und übergeben ein fertiges Bad. Auch bodengleich und mit Haltegriffen.</p>
+          </article>
+          <article>
+            <img src="img/heizung.webp" alt="Blaue Gasflamme im Dunkeln" width="480" height="320" loading="lazy" />
+            <h3>Heizung</h3>
+            <p>Austausch, Einbau und Wartung. Wir sehen uns Haus und Anlage an und erklären, welche Möglichkeiten sinnvoll sind und was sie kosten.</p>
+          </article>
+          <article>
+            <img src="img/wasser.webp" alt="Zwei Wasserhähne aus Messing" width="480" height="320" loading="lazy" />
+            <h3>Wasser und Leitungen</h3>
+            <p>Neue Leitungen, Anschlüsse und Armaturen, Abfluss verstopft oder Leck in der Wand. Sauber verlegt und auf Dichtheit geprüft.</p>
+          </article>
+          <article>
+            <img src="img/werkzeug.webp" alt="Werkzeugwand in einer Werkstatt" width="480" height="320" loading="lazy" />
+            <h3>Kundendienst</h3>
+            <p>Reparatur und regelmäßige Wartung. Auf Wunsch melden wir uns, wenn der nächste Termin ansteht.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="leistungen" class="leist" aria-labelledby="h-leist">
-      <div class="wrap">
-        <h2 id="h-leist">Was wir für Sie machen</h2>
-        <p class="lead">Von der kleinen Reparatur bis zum ganzen Bad. Alles aus einer Hand.</p>
-        <div class="grid">
-          <article class="card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/></svg>
-            <h3>Heizung</h3>
-            <p>Einbau, Austausch und Wartung von Heizungen. Wir beraten Sie zu Ihren Möglichkeiten.</p>
-          </article>
-          <article class="card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3z"/><path d="M6 12V7a2 2 0 0 1 4 0"/></svg>
-            <h3>Badsanierung</h3>
-            <p>Vom ersten Entwurf bis zum fertigen Bad. Wir koordinieren die Arbeiten für Sie.</p>
-          </article>
-          <article class="card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
-            <h3>Rohrbruch und Notdienst</h3>
-            <p>Wasser läuft, Heizung fällt aus? Rufen Sie an, wir kommen so schnell wie möglich.</p>
-          </article>
-          <article class="card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-.6-.6-2.2z"/></svg>
-            <h3>Wartung und Reparatur</h3>
-            <p>Regelmäßige Wartung hält Ihre Anlage zuverlässig. Wir reparieren, was kaputt ist.</p>
-          </article>
-          <article class="card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h8v6H3z"/><path d="M11 12h6a3 3 0 0 1 3 3v5"/></svg>
-            <h3>Wasserinstallation</h3>
-            <p>Neue Leitungen, Anschlüsse und Armaturen, sauber und dicht verlegt.</p>
-          </article>
-          <article class="card">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><path d="M12 8v6l-3 5M12 14l3 5M8 10h8"/></svg>
-            <h3>Barrierefreies Bad</h3>
-            <p>Bodengleiche Duschen und Haltegriffe, damit Ihr Bad lange sicher bleibt.</p>
-          </article>
+    <section class="notfall" aria-labelledby="h-notfall">
+      <div class="wrap notfall__box">
+        <div>
+          <h2 id="h-notfall">Wasser läuft?</h2>
+          <p>Drehen Sie zuerst den Haupthahn zu, meist im Keller beim Wasserzähler. Bei Wasser nahe an Steckdosen auch die Sicherung ausschalten. Dann rufen Sie an.</p>
         </div>
+        <button type="button" class="btn btn--alarm" popovertarget="anruf">Notdienst anrufen</button>
       </div>
     </section>
 
     <section aria-labelledby="h-ablauf">
       <div class="wrap">
-        <h2 id="h-ablauf">In drei Schritten zur Lösung</h2>
+        <h2 id="h-ablauf">Vom Anruf bis zur Abnahme</h2>
         <ol class="schritte">
-          <li><h3>Sie rufen an</h3><p>Sie schildern uns kurz das Problem. Im Notfall sagen wir sofort, was Sie tun können.</p></li>
-          <li><h3>Wir machen ein Angebot</h3><p>Wir kommen vorbei, sehen uns alles an und nennen Ihnen einen festen Preis.</p></li>
-          <li><h3>Wir erledigen es</h3><p>Wir arbeiten sauber und räumen auf. Sie wissen jederzeit, wie weit wir sind.</p></li>
+          <li><h3>Anruf</h3><p>Sie schildern kurz, worum es geht. Wir vereinbaren einen Termin.</p></li>
+          <li><h3>Besuch vor Ort</h3><p>Wir messen, sehen uns die Leitungen an und fragen, was Ihnen wichtig ist.</p></li>
+          <li><h3>Angebot</h3><p>Sie bekommen den Preis schriftlich, bevor etwas beginnt.</p></li>
+          <li><h3>Ausführung</h3><p>Wir arbeiten, räumen auf und gehen am Ende alles mit Ihnen durch.</p></li>
         </ol>
       </div>
     </section>
 
-    <section id="gebiet" class="gebiet" aria-labelledby="h-gebiet">
+    <section id="gebiet" class="flaeche" aria-labelledby="h-gebiet">
       <div class="wrap zweispalt">
         <div>
-          <h2 id="h-gebiet">Wir sind in Ihrer Nähe</h2>
-          <p class="lead">Musterstadt und Umgebung. Die Orte unten sind Platzhalter, hier trägt der Betrieb sein echtes Gebiet ein.</p>
+          <h2 id="h-gebiet">Hier sind wir unterwegs</h2>
+          <p>Musterstadt und Umgebung. Die Orte sind Platzhalter, hier trägt der Betrieb sein echtes Gebiet ein.</p>
           <ul class="orte">
             <li>Musterstadt</li><li>Beispieldorf</li><li>Neustadt</li><li>Altenhausen</li><li>Kleinbach</li><li>Mittelberg</li>
           </ul>
-          <ul class="vertrauen">
-            <li><strong>Meisterbetrieb</strong><span>Platzhalter: Nachweis vom Betrieb</span></li>
-            <li><strong>Seit [Jahr]</strong><span>Platzhalter: Gründungsjahr</span></li>
-            <li><strong>Versichert</strong><span>Platzhalter: nur mit Nachweis</span></li>
-          </ul>
         </div>
-        <div class="photo" role="img" aria-label="Platzhalter für ein Foto des Teams oder des Firmenwagens">Platzhalter:<br>Foto vom Team oder Firmenwagen</div>
-      </div>
-    </section>
-
-    <section id="kontakt" aria-labelledby="h-kontakt">
-      <div class="wrap">
-        <h2 id="h-kontakt">Erreichbarkeit und Adresse</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Büro</h3>
-            <table class="hours">
-              <caption class="sr">Bürozeiten pro Wochentag</caption>
-              <tbody>
-                <tr data-day="1"><th scope="row">Montag</th><td>7:30 bis 12:00 und 13:00 bis 17:00 Uhr</td></tr>
-                <tr data-day="2"><th scope="row">Dienstag</th><td>7:30 bis 12:00 und 13:00 bis 17:00 Uhr</td></tr>
-                <tr data-day="3"><th scope="row">Mittwoch</th><td>7:30 bis 12:00 und 13:00 bis 17:00 Uhr</td></tr>
-                <tr data-day="4"><th scope="row">Donnerstag</th><td>7:30 bis 12:00 und 13:00 bis 17:00 Uhr</td></tr>
-                <tr data-day="5"><th scope="row">Freitag</th><td>7:30 bis 12:00 Uhr</td></tr>
-                <tr data-day="6"><th scope="row">Samstag</th><td>Nur Notdienst</td></tr>
-                <tr data-day="0"><th scope="row">Sonntag</th><td>Nur Notdienst</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div id="anfahrt" class="card">
-            <h3>Haustechnik Muster</h3>
-            <p>Musterstraße 12<br>12345 Musterstadt</p>
-            <p>Telefon: <a href="tel:+491234567890" target="_top">01234 567890</a></p>
-            <p><a href="https://www.openstreetmap.org/search?query=Musterstra%C3%9Fe%2012%20Musterstadt" rel="noopener noreferrer">Auf der Karte ansehen</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="h-notfall" class="cta-sec">
-      <div class="wrap">
-        <div class="cta">
-          <h2 id="h-notfall">Rohrbruch oder Heizungsausfall?</h2>
-          <p>Rufen Sie sofort an. Wir sagen Ihnen, was Sie bis zu unserem Eintreffen tun können.</p>
-          <a class="btn" href="tel:+491234567890" target="_top">Jetzt anrufen: 01234 567890</a>
+        <div>
+          <h2>Für Hausverwaltungen und Gewerbe</h2>
+          <p>Wartung für mehrere Objekte, feste Ansprechperson und ein kurzer Bericht nach jedem Einsatz. Sprechen Sie uns an.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer id="kontakt">
     <div class="wrap">
       <div class="foot">
         <div>
-          <h2>Haustechnik Muster</h2>
-          <p>Sanitär und Heizung</p>
+          <h2>Kontakt</h2>
+          <p>Haustechnik Muster<br>Musterstraße 12<br>12345 Musterstadt</p>
+          <p>Telefon: <a href="tel:+491234567890" target="_top">01234 567890</a></p>
+          <p><a href="https://www.openstreetmap.org/search?query=Musterstra%C3%9Fe%2012%20Musterstadt" rel="noopener noreferrer">Auf der Karte ansehen</a></p>
+        </div>
+        <div id="zeiten">
+          <h2>Öffnungszeiten</h2>
+          <p class="foot__stand" id="status-fuss" hidden></p>
+          <h3>Büro</h3>
+          <dl class="zeiten" id="buero" data-tage="1,2,3,4,5" data-von="08:00" data-bis="13:00">
+            <div><dt>Montag bis Freitag</dt><dd>08:00 bis 13:00</dd></div>
+          </dl>
+          <h3>Service</h3>
+          <dl class="zeiten">
+            <div><dt>Montag bis Donnerstag</dt><dd>07:30 bis 16:00</dd></div>
+            <div><dt>Freitag</dt><dd>07:30 bis 14:00</dd></div>
+          </dl>
         </div>
         <div>
-          <h3>Adresse</h3>
-          <p>Musterstraße 12<br>12345 Musterstadt</p>
-        </div>
-        <div>
-          <h3>Erreichbar</h3>
-          <p>Büro Montag bis Freitag<br>Notdienst rund um die Uhr</p>
-        </div>
-        <div>
-          <h3>Rechtliches</h3>
-          <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+          <h2>Rechtliches</h2>
+          <p><a href="impressum.html">Impressum</a></p>
+          <p><a href="datenschutz.html">Datenschutz</a></p>
         </div>
       </div>
       <p class="copy">Vorlage mit Platzhaltern, alle Angaben sind erfunden.</p>
     </div>
   </footer>
 
-  <a class="callbar" href="tel:+491234567890" target="_top">Notdienst anrufen: 01234 567890</a>
+  <button type="button" class="telknopf" popovertarget="anruf" aria-label="Telefonnummer anzeigen">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+  </button>
+  <div class="anruf" id="anruf" popover role="dialog" aria-labelledby="h-anruf">
+    <h2 id="h-anruf">Telefon und Notdienst</h2>
+    <p class="anruf__nummer" id="nummer">01234 567890</p>
+    <a class="btn btn--alarm" href="tel:+491234567890" target="_top">Jetzt anrufen</a>
+    <button type="button" class="btn btn--ghost" id="kopieren">Nummer kopieren</button>
+    <p class="anruf__meldung" id="meldung" role="status"></p>
+    <button type="button" class="anruf__zu" popovertarget="anruf" popovertargetaction="hide">Schließen</button>
+  </div>
   <button type="button" class="themebtn themebtn--fix" id="themebtn" aria-label="Zum dunklen Modus wechseln" title="Hell oder dunkel">
     <svg class="t-mond" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     <svg class="t-sonne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
