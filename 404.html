@@ -40,6 +40,7 @@
     <link rel="apple-touch-icon" href="/assets/icons/png/apple-touch-icon.png" />
     <script src="/js/index.js" defer></script>
     <script src="/js/menue.js" defer></script>
+    <script src="/js/invaders.js" defer></script>
     <title>Seite nicht gefunden | Dennis De Col</title>
   </head>
   <body>
@@ -72,39 +73,27 @@
     </header>
 
     <main id="inhalt" tabindex="-1">
-      <!-- Fehlerseite, Pfade absolut für Unterordner -->
+      <!-- Fehlerseite: das Spiel füllt die Seite unter dem Menü, die Zahl 404 greift an -->
       <section class="fehler" aria-labelledby="fehler-title">
-        <p class="fehler__zahl" aria-hidden="true">404</p>
-        <header class="fehler__head">
-          <h1 id="fehler-title">Seite nicht gefunden.</h1>
-          <p class="fehler__text">
-            Hier ist nichts, aber der Rest der Seite lohnt sich. Diese Adresse
-            gibt es nicht oder nicht mehr.
-          </p>
-          <a class="btn btn--primary" href="/">Zur Startseite</a>
-        </header>
-        <nav class="fehler__wege" aria-label="Weiter geht es hier">
-          <ul class="cards fehler__liste">
-            <li>
-              <a class="card" href="/#projekte">
-                <h2>Projekte</h2>
-                <p>Spiele, Website und Heimserver. Echte Arbeit zum Ansehen.</p>
-              </a>
-            </li>
-            <li>
-              <a class="card" href="/webseiten.html">
-                <h2>Webseiten für Betriebe</h2>
-                <p>Individuelle Seiten für Betriebe und Vereine in Viernheim.</p>
-              </a>
-            </li>
-            <li>
-              <a class="card" href="/#kontakt">
-                <h2>Kontakt</h2>
-                <p>Schreiben Sie mir, ich antworte persönlich.</p>
-              </a>
-            </li>
-          </ul>
-        </nav>
+        <h1 id="fehler-title" class="visually-hidden">Seite nicht gefunden.</h1>
+        <p class="visually-hidden">
+          Hier ist nichts, aber der Rest der Seite lohnt sich. Diese Adresse gibt es nicht oder nicht mehr.
+          Darunter ein Spiel für Maus und Tastatur: Die Zahl 404 greift an. Über das Menü oben kommst du zur Startseite.
+        </p>
+        <canvas id="spiel" class="spiel__feld" role="img" aria-label="Spielfeld: Die Zahl 404 greift als Space Invaders an"></canvas>
+        <div class="spiel__tasten">
+          <button type="button" class="spiel__taste" data-spiel="left" aria-label="Nach links">&larr;</button>
+          <button type="button" class="spiel__taste spiel__taste--schuss" data-spiel="fire">Schießen</button>
+          <button type="button" class="spiel__taste" data-spiel="right" aria-label="Nach rechts">&rarr;</button>
+        </div>
+        <div id="spiel-aktionen" class="spiel__aktionen">
+          <div class="spiel__wege">
+            <a class="btn" href="/">Portfolio</a>
+            <a class="btn" href="/webseiten.html">Work with me</a>
+          </div>
+          <button type="button" id="spiel-start" class="btn btn--primary">Spiel starten</button>
+        </div>
+        <p id="spiel-status" class="visually-hidden" role="status" aria-live="polite"></p>
       </section>
     </main>
 

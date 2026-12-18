@@ -1,79 +1,84 @@
-/*===== 404-Seite =====*/
+/*===== 404-Seite: das Spiel füllt die Fläche unter dem Menü =====*/
 .fehler {
-  --champagner: #d9c7a0; /* wie der Weihnachts-Hero */
+  --menue-h: 4.25rem; /* sticky Kopfleiste */
   position: relative;
-  width: calc(100% - 2 * var(--gutter));
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-block: clamp(3rem, 9vw, 6rem) var(--section-space);
+  height: calc(100svh - var(--menue-h));
+  min-height: 26rem;
+  overflow: hidden;
   isolation: isolate;
 }
 
-/* Der Lichtschein am Mauszeiger kommt aus js/index.js, wie im Hero. */
-
-/* große blasse Zahl hinter der Überschrift, rein dekorativ */
-.fehler__zahl {
-  margin: 0 0 -0.2em;
-  font-family: var(--serif);
-  font-size: clamp(7.5rem, 28vw, 17rem);
-  line-height: 0.85;
-  text-align: center;
-  color: color-mix(in srgb, var(--champagner) 18%, var(--bg));
-  user-select: none;
-  pointer-events: none;
-  -webkit-mask: linear-gradient(#000 45%, transparent 100%);
-  mask: linear-gradient(#000 45%, transparent 100%);
+.spiel__feld {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
 }
 
-.fehler__head {
-  position: relative;
+/* Wege und Start unten im Feld, verschwindet während des Spiels */
+.spiel__aktionen {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.25rem, 5vh, 3rem);
   display: grid;
   justify-items: center;
-  gap: 1.25rem;
-  margin-bottom: clamp(2.5rem, 6vw, 4rem);
-  text-align: center;
+  gap: 0.75rem;
+  transform: translateX(-50%);
 }
 
-.fehler h1 {
-  font-size: var(--fs-4xl);
-  overflow-wrap: anywhere;
+.spiel__aktionen[hidden] {
+  display: none;
 }
 
-.fehler__text {
-  max-width: 32rem;
-  color: var(--fg-soft);
-  font-size: var(--fs-md);
+.spiel__wege {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
-.fehler__liste {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Tasten nur auf Geräten mit Finger */
+.spiel__tasten {
+  display: none;
 }
 
-.fehler .card {
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-}
+@media (pointer: coarse) {
+  .spiel__tasten {
+    position: absolute;
+    inset: auto var(--gutter) 1rem;
+    display: flex;
+    gap: 0.75rem;
+  }
 
-.fehler .card h2 {
-  font-size: var(--fs-xl);
-}
-
-@media (min-width: 768px) {
-  .fehler__liste {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+  .spiel__aktionen {
+    bottom: 5.5rem;
   }
 }
 
-/* feine Champagner-Linie unter dem Kopfbereich */
-.fehler__head::after {
-  content: "";
-  width: min(70%, 28rem);
-  height: 1px;
-  margin-top: 1rem;
-  background: linear-gradient(90deg, transparent, var(--champagner) 50%, transparent);
-  box-shadow: 0 0 40px 6px color-mix(in srgb, var(--champagner) 16%, transparent);
+.spiel__taste {
+  flex: 1;
+  min-height: 3.25rem; /* Fingergröße */
+  color: var(--fg);
+  font: inherit;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.spiel__taste--schuss {
+  flex: 2;
+}
+
+.spiel__taste:active {
+  background: var(--card-hover);
+}
+
+.spiel__taste:focus-visible,
+.spiel__aktionen .btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
