@@ -1,6 +1,6 @@
 /* Film unter dem Hero mit Signatur von Lars. */
 .film {
-  padding-block: 0 clamp(2rem, 6vh, 4rem);
+  padding-block: clamp(1.5rem, 5vh, 3.5rem) clamp(2rem, 6vh, 4rem);
 }
 .film__rahmen {
   display: block;
@@ -12,7 +12,8 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--fg) 30%, var(--bg));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg) 70%, transparent), 0 18px 48px -24px rgb(0 0 0 / 0.6);
   border-radius: var(--radius);
   pointer-events: none;
 }
