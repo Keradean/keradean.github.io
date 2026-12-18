@@ -1,0 +1,85 @@
+/* Film unter dem Hero mit Signatur von Lars. */
+.film {
+  padding-block: 0 clamp(2rem, 6vh, 4rem);
+}
+.film__rahmen {
+  display: block;
+}
+.film__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .film__video {
+    border-radius: var(--radius-s);
+  }
+}
+
+/* Signatur von Lars in der Ecke, Dank beim Hover und Fokus */
+.film__rahmen {
+  position: relative;
+}
+.film__credit {
+  position: absolute;
+  right: clamp(0.75rem, 2.5vw, 1.75rem);
+  bottom: clamp(0.5rem, 2vw, 1.25rem);
+  width: clamp(5rem, 14vw, 9rem);
+  rotate: -9deg;
+  opacity: 0.9;
+  filter: drop-shadow(0 1px 6px rgb(0 0 0 / 0.55));
+  transition: opacity 0.3s var(--ease), scale 0.3s var(--ease);
+  cursor: default;
+}
+.film__credit img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.film__credit:hover,
+.film__credit:focus-visible {
+  opacity: 1;
+  scale: 1.04;
+}
+.film__credit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.film__danke {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  margin-bottom: 0.6rem;
+  rotate: 9deg;
+  transform-origin: right bottom;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  color: var(--fg);
+  font: 500 0.78rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 0.35rem;
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), translate 0.25s var(--ease);
+}
+.film__credit:hover .film__danke,
+.film__credit:focus-visible .film__danke {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film__credit,
+  .film__danke {
+    transition: none;
+  }
+}
