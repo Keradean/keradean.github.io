@@ -1,5 +1,6 @@
 /*===== Angebotsseite im Stil der Startseite =====*/
 .offer__title {
+  font-family: var(--head); /* Oswald, nur der Name auf der Startseite steht in Fraunces */
   max-width: 16ch;
   font-size: var(--fs-5xl);
 }
@@ -635,17 +636,6 @@
 .faq details p {
   padding: 0 1.25rem 1.25rem;
   color: var(--fg-soft);
-}
-
-/* opsz max. 84, wie beim Namen auf der Startseite */
-.offer__title {
-  font-variation-settings: normal;
-}
-
-@media (min-width: 1120px) {
-  .offer__title {
-    font-variation-settings: "opsz" 84;
-  }
 }
 
 /*===== Kontakt: nächster Schritt =====*/
