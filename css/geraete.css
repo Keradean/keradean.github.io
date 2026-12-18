@@ -74,9 +74,9 @@
 /* Die Seite beginnt unter der Menüleiste mit der Kerbe (Teil des Bildes, wie beim echten Gerät). */
 .device--laptop .device__screen {
   position: absolute;
-  left: 13.4%;
+  left: 12.9%;
   top: 4.76%;
-  width: 73.27%;
+  width: 74.27%; /* etwas breiter als die Öffnung im Bild: der Rahmen liegt darüber und verdeckt den Rand, so bleibt keine Lücke */
   height: 64.22%;
   /* Der Deckel steht schräg: die Seite wird nach unten perspektivisch um 3,6 % schmaler (js/beispiele.js setzt --taper-a und --taper-c), passend zur Rahmenkante im Bild */
   --taper: 0.0373;
